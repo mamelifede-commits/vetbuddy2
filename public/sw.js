@@ -1,9 +1,9 @@
 // VetBuddy Service Worker
-// Versione: 1.0.0
+// Versione: 2.0.0 (bumped to invalidate stale /admin pages cached by v1)
 
-const CACHE_NAME = 'vetbuddy-v1';
-const STATIC_CACHE = 'vetbuddy-static-v1';
-const DYNAMIC_CACHE = 'vetbuddy-dynamic-v1';
+const CACHE_NAME = 'vetbuddy-v2';
+const STATIC_CACHE = 'vetbuddy-static-v2';
+const DYNAMIC_CACHE = 'vetbuddy-dynamic-v2';
 
 // Risorse statiche da pre-cachare
 const STATIC_ASSETS = [
@@ -79,6 +79,13 @@ self.addEventListener('fetch', (event) => {
   
   // Skip non-GET requests
   if (request.method !== 'GET') {
+    return;
+  }
+
+  // ALWAYS bypass cache for admin pages and admin APIs — they must be fresh.
+  // This prevents the SW from serving a stale /admin/* page or API response.
+  if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/admin')) {
+    event.respondWith(fetch(request));
     return;
   }
   
