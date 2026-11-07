@@ -59,9 +59,13 @@ backup/
 *.backup.tar.gz
 *.backup.zip
 
+# Local-only secure folder (passwords, personal notes, never push)
+.secure/
+
 # Emergent platform handoff / state (may contain test credentials)
 .emergent/summary.txt
 .emergent/markers/
+.emergent/cron/
 
 # Logs and debug files
 npm-debug.log*

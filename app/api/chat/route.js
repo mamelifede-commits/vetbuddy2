@@ -44,6 +44,16 @@ Informazioni sul Pilot Milano:
 
 export async function POST(request) {
   try {
+    // Feature flag: AI temporaneamente disattivabile (es. durante pausa abbonamento)
+    // Se AI_FEATURES_ENABLED è esplicitamente "false", restituisce messaggio cortese senza chiamare LLM
+    if (process.env.AI_FEATURES_ENABLED === 'false') {
+      return NextResponse.json({
+        success: false,
+        disabled: true,
+        message: 'Le funzioni AI sono temporaneamente disattivate. Riattivale impostando AI_FEATURES_ENABLED=true nelle variabili ambiente.'
+      }, { status: 503 });
+    }
+
     const body = await request.json();
     const { messages, sessionId } = body;
 

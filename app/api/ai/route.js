@@ -255,6 +255,15 @@ async function callLLM(systemPrompt, userMessage, maxTokens = 500) {
 
 export async function POST(request) {
   try {
+    // Feature flag: AI temporaneamente disattivabile (es. durante pausa abbonamento)
+    if (process.env.AI_FEATURES_ENABLED === 'false') {
+      return NextResponse.json({
+        success: false,
+        disabled: true,
+        message: 'Le funzioni AI sono temporaneamente disattivate. Riattivale impostando AI_FEATURES_ENABLED=true nelle variabili ambiente.'
+      }, { status: 503 });
+    }
+
     const body = await request.json();
     const { tool, input, context } = body;
 
