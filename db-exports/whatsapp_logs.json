@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "698fe3aee8daa0449dd7ec8c",
+    "id": "ae708071-fb6b-4515-9eea-85556052e685",
+    "to": "+393887441417",
+    "template": "welcome",
+    "messageSid": "SM18226a9639c8cdd4688829863a46b936",
+    "status": "queued",
+    "sentAt": "2026-02-14T02:53:34.626Z",
+    "data": {
+      "ownerName": "Test VetBuddy"
+    }
+  },
+  {
+    "_id": "698fea4e4a355cb4c364dac3",
+    "id": "cced6558-3ecd-408e-8795-26ea7532b48b",
+    "to": "+393331234567",
+    "template": "welcome",
+    "messageSid": "SM435d0070679e9e8c374242bce5b545cd",
+    "status": "queued",
+    "sentAt": "2026-02-14T03:21:50.304Z",
+    "data": {
+      "ownerName": "Demo Proprietario"
+    }
+  },
+  {
+    "_id": "698fea5e4a355cb4c364dac4",
+    "id": "6cd1eead-50dd-4452-8631-dbd2e005ba19",
+    "to": "+393331234567",
+    "template": "welcome",
+    "messageSid": "SMb948e322fab0d093b07f5a3ab0e0a8d1",
+    "status": "queued",
+    "sentAt": "2026-02-14T03:22:06.633Z",
+    "data": {
+      "ownerName": "Demo Proprietario"
+    }
+  },
+  {
+    "_id": "698feab64a355cb4c364dac5",
+    "id": "efeed0d6-5931-42cb-a317-fa375a57d4dd",
+    "to": "+393887441417",
+    "template": "welcome",
+    "messageSid": "SMc762d46af0a3b7f61ce959ca4994b9bd",
+    "status": "queued",
+    "sentAt": "2026-02-14T03:23:34.413Z",
+    "data": {
+      "ownerName": "Demo Proprietario"
+    }
+  }
+]

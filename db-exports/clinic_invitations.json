@@ -1,0 +1,24 @@
+[
+  {
+    "_id": "69909c369ee6aa5715a24b12",
+    "id": "c57d9b68-822c-462d-9fb1-4abf2e4f5ca2",
+    "clinicName": "sosooso",
+    "clinicEmail": "mameli.fede@gmail.com",
+    "message": "ciao",
+    "inviterName": "Demo Proprietario",
+    "inviterEmail": "proprietario.demo@vetbuddy.it",
+    "status": "pending",
+    "createdAt": "2026-02-14T16:00:54.483Z"
+  },
+  {
+    "_id": "6990ffaa363d5515ccb17ca2",
+    "id": "5a376bac-6fe9-4115-9c30-9b4527ec47bf",
+    "clinicName": "HHH",
+    "clinicEmail": "MAMELI.FEDE@GMAIL.COM",
+    "message": "VBBBBBB",
+    "inviterName": "Demo Proprietario",
+    "inviterEmail": "proprietario.demo@vetbuddy.it",
+    "status": "pending",
+    "createdAt": "2026-02-14T23:05:14.087Z"
+  }
+]

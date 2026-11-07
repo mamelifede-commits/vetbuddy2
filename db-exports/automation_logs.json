@@ -1,0 +1,2268 @@
+[
+  {
+    "_id": "69f8c8171ff6dffb659b91b1",
+    "id": "04555230-6733-4649-8fca-343280994f5e",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "automationKey": "postVisitFollowUp",
+    "automationName": "Follow-up Post Visita",
+    "petName": "Luna",
+    "ownerName": "Marco Rossi",
+    "details": "Visita del 04/05/2026",
+    "status": "completed",
+    "channel": "email",
+    "executedAt": "2026-05-04T16:23:51.851Z"
+  },
+  {
+    "_id": "69f8c85a1ff6dffb659b91b2",
+    "id": "1c8eef0f-0c55-486e-9f53-c0ba67b5d3c4",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "automationKey": "postVisitFollowUp",
+    "automationName": "Follow-up Post Visita",
+    "petName": "Luna",
+    "ownerName": "Marco Rossi",
+    "details": "Visita del 04/05/2026",
+    "status": "completed",
+    "channel": "email",
+    "executedAt": "2026-05-04T16:24:58.327Z"
+  },
+  {
+    "_id": "6a214cc4603ab6d6c1edfe9b",
+    "type": "passport_vaccine_reminder",
+    "timestamp": "2026-06-04T10:00:35.146Z",
+    "emailsSent": 4,
+    "errors": 0,
+    "dryRun": true,
+    "totalVaccines": 5,
+    "totalPets": 4
+  },
+  {
+    "_id": "6a214cd7603ab6d6c1edfe9c",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-06-04T10:00:36.559Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": true,
+    "totalPetsChecked": 29,
+    "threshold": 60
+  },
+  {
+    "_id": "6a214ced603ab6d6c1edfe9d",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-06-04T10:00:59.201Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": true,
+    "totalPetsChecked": 29,
+    "threshold": 60
+  },
+  {
+    "_id": "6a2bd31a158f2cf8f24ce549",
+    "id": "1781256986198-uaofu12c",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "waitlistNotification",
+    "title": "Slot liberato → lista d'attesa avvisata",
+    "details": "1 clienti notificati per il 2026-06-13 alle 15:00",
+    "executedAt": "2026-06-12T09:36:26.198Z",
+    "source": "trigger-cancellazione"
+  },
+  {
+    "_id": "6a2bd345158f2cf8f24ce54c",
+    "id": "1781257029155-udfenwi8",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "waitlistNotification",
+    "title": "Slot liberato → lista d'attesa avvisata",
+    "details": "2 clienti notificati per il 2026-06-13 alle 15:00",
+    "executedAt": "2026-06-12T09:37:09.155Z",
+    "source": "trigger-cancellazione"
+  },
+  {
+    "_id": "6a2bd834158f2cf8f24ce54e",
+    "id": "1781258292951-a86a9d5q",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Owner per TestPet",
+    "executedAt": "2026-06-12T09:58:12.951Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2bd837158f2cf8f24ce54f",
+    "id": "1781258295166-4x8qmvwn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Pre-visita: urgenza ALTA segnalata",
+    "details": "Test Owner (TestPet): Vomito",
+    "executedAt": "2026-06-12T09:58:15.166Z",
+    "source": "compilazione-proprietario"
+  },
+  {
+    "_id": "6a2bd863cc890e41885bc52b",
+    "id": "1781258339416-hyy6e2l2",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Owner per TestPet",
+    "executedAt": "2026-06-12T09:58:59.416Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2bd865cc890e41885bc52c",
+    "id": "1781258341278-yu07xwtm",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Pre-visita: urgenza ALTA segnalata",
+    "details": "Test Owner (TestPet): Vomito",
+    "executedAt": "2026-06-12T09:59:01.278Z",
+    "source": "compilazione-proprietario"
+  },
+  {
+    "_id": "6a2bda1c52bae8d088817a50",
+    "id": "1781258780456-8egezi71",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Hook Owner per TestHookPet del 2026-06-13",
+    "executedAt": "2026-06-12T10:06:20.456Z",
+    "source": "trigger-prenotazione"
+  },
+  {
+    "_id": "6a2bda2152bae8d088817a52",
+    "id": "1781258785900-ac1uwahh",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "missingConsentCheck",
+    "title": "Consenso inviato",
+    "details": "\"Consenso Informato alla Procedura Chirurgica\" inviato a Test Owner per TestPet",
+    "executedAt": "2026-06-12T10:06:25.900Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2bda2252bae8d088817a53",
+    "id": "1781258786086-rz9ys1hs",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "waitlistNotification",
+    "title": "Slot liberato → lista d'attesa avvisata",
+    "details": "2 clienti notificati per il 2026-06-13 alle 16:30",
+    "executedAt": "2026-06-12T10:06:26.086Z",
+    "source": "trigger-cancellazione"
+  },
+  {
+    "_id": "6a2bda2352bae8d088817a54",
+    "id": "1781258787005-ouic6g81",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "missingConsentCheck",
+    "title": "Consenso firmato",
+    "details": "Test Owner ha firmato \"Consenso Informato alla Procedura Chirurgica\" per TestPet",
+    "executedAt": "2026-06-12T10:06:27.005Z",
+    "source": "firma-proprietario"
+  },
+  {
+    "_id": "6a2bda2a52bae8d088817a55",
+    "id": "1781258794841-sffeu6il",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "labDelayAlert",
+    "title": "Referti fermi",
+    "details": "2 referti completati da +48h in attesa di revisione/invio",
+    "executedAt": "2026-06-12T10:06:34.841Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2bda2b52bae8d088817a56",
+    "id": "1781258795889-w0myq3b5",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "puppyProgram",
+    "title": "Percorso cucciolo",
+    "details": "1 proprietari di cuccioli hanno ricevuto la guida al percorso",
+    "executedAt": "2026-06-12T10:06:35.889Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2bdf3552bae8d088817a64",
+    "id": "1781260085991-9mmepd9a",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Owner Task per TestPet",
+    "executedAt": "2026-06-12T10:28:05.991Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2bdf3752bae8d088817a65",
+    "id": "1781260087877-cjw0mfrg",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Pre-visita: urgenza ALTA segnalata",
+    "details": "Test Owner Task (TestPet): Test",
+    "executedAt": "2026-06-12T10:28:07.877Z",
+    "source": "compilazione-proprietario"
+  },
+  {
+    "_id": "6a2be86f52bae8d088817a68",
+    "id": "1781262447783-oiswq9b8",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Upload per UploadPet",
+    "executedAt": "2026-06-12T11:07:27.783Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2be89f841a3c12954a2995",
+    "id": "1781262495631-m5hr90ff",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Upload per UploadPet",
+    "executedAt": "2026-06-12T11:08:15.631Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2be8a9841a3c12954a2996",
+    "id": "1781262505805-f8ibln4f",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Max Updated via API (6 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:25.805Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8aa841a3c12954a2997",
+    "id": "1781262506354-d7he386z",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Rocky (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:26.354Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8aa841a3c12954a2998",
+    "id": "1781262506923-95ydlbtz",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Milo (6 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:26.923Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8ab841a3c12954a2999",
+    "id": "1781262507843-cle5lb21",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Luna (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:27.843Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8ac841a3c12954a299a",
+    "id": "1781262508424-vvwl4cto",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Buddy (5 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:28.424Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8ad841a3c12954a299b",
+    "id": "1781262509008-va9ayo6b",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Rocky (6 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:29.008Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8ad841a3c12954a299c",
+    "id": "1781262509844-da7ow8oa",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Whiskers (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:29.844Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8ae841a3c12954a299d",
+    "id": "1781262510414-lxcj8ftq",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Vecchio Saggio (10 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:30.414Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8af841a3c12954a299e",
+    "id": "1781262511002-q8kp0efb",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Pallino (6 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:31.002Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8af841a3c12954a299f",
+    "id": "1781262511582-rbaz3ofy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Bella (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:31.582Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b0841a3c12954a29a0",
+    "id": "1781262512137-4dw42qsa",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Fido (7 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:32.137Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b0841a3c12954a29a1",
+    "id": "1781262512708-52glwiw0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Stella (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:32.708Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b1841a3c12954a29a2",
+    "id": "1781262513282-arog6ayf",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Leo (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:33.282Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b1841a3c12954a29a3",
+    "id": "1781262513836-48knbaqy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Oscar (6 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:33.836Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b2841a3c12954a29a4",
+    "id": "1781262514411-wb5nd27m",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Birba (5 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:34.411Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b3841a3c12954a29a5",
+    "id": "1781262515007-6l3bqbol",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Nuvola (3 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:35.007Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b3841a3c12954a29a6",
+    "id": "1781262515575-5tox38mc",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Charlie (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:35.576Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b4841a3c12954a29a7",
+    "id": "1781262516147-02913gpj",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Milo (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:36.147Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b4841a3c12954a29a8",
+    "id": "1781262516723-z068e7sg",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Micia (3 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:36.723Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b5841a3c12954a29a9",
+    "id": "1781262517275-tob7m5bu",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Milo (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:37.275Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b5841a3c12954a29aa",
+    "id": "1781262517834-dqmy30er",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Micia (3 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:37.834Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b6841a3c12954a29ab",
+    "id": "1781262518385-vcl0rn3t",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Milo (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:38.385Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b6841a3c12954a29ac",
+    "id": "1781262518956-lxa1c8jc",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Micia (3 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:38.956Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b7841a3c12954a29ad",
+    "id": "1781262519535-hiin39mj",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Milo (4 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:39.535Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8b8841a3c12954a29ae",
+    "id": "1781262520123-7s4z1qxo",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "dentalHygiene",
+    "title": "Promemoria igiene dentale",
+    "details": "Micia (3 anni): nessun trattamento dentale negli ultimi 12 mesi",
+    "executedAt": "2026-06-12T11:08:40.123Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2be8d9841a3c12954a29b0",
+    "id": "1781262553970-eei3y8cm",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Upload Debug per DebugPet",
+    "executedAt": "2026-06-12T11:09:13.970Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2be916841a3c12954a29b2",
+    "id": "1781262614641-yet5a8uf",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Test Upload per UploadPet",
+    "executedAt": "2026-06-12T11:10:14.641Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2beb83841a3c12954a29b8",
+    "id": "1781263235203-450mdwoc",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "previsitForm",
+    "title": "Modulo pre-visita inviato",
+    "details": "Inviato a Screenshot Test per FotoPet",
+    "executedAt": "2026-06-12T11:20:35.203Z",
+    "source": "manuale"
+  },
+  {
+    "_id": "6a2d04d44ab6c2d9e2f522dc",
+    "id": "1781335252350-9w4araor",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-06-13T07:20:52.350Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2e5653489e3d0be5d85eae",
+    "id": "1781421651909-gl7j52fq",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-06-14T07:20:51.909Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2fa7d4a928a683ad11b77f",
+    "id": "1781508052379-y527x84v",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "estimateFollowup",
+    "title": "Preventivi da ricontattare",
+    "details": "1 preventivi senza risposta da 4+ giorni",
+    "executedAt": "2026-06-15T07:20:52.379Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a2fa7d5a928a683ad11b780",
+    "id": "1781508053420-xa3gwjf6",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-15T07:20:53.420Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a30f5de44c96e0d11502179",
+    "id": "1781593566521-sie65n75",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-16T07:06:06.521Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a32475e7a98955756013030",
+    "id": "1781679966055-j3uayepo",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-17T07:06:06.056Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3247767a98955756013031",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-06-17T07:06:08.274Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a3398def4df8c11b64625e2",
+    "id": "1781766366191-0g7tgsoh",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-18T07:06:06.191Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a34ea5dac6da1891375095b",
+    "id": "1781852765979-360alhs6",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-19T07:06:05.979Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a363bde8e59ca8537193c48",
+    "id": "1781939166036-qx4wio18",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-20T07:06:06.036Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a378d5d8268e88cd2e9897e",
+    "id": "1782025565978-lqd26955",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-21T07:06:05.978Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a38dedf4eed04db897f6c4e",
+    "id": "1782111967106-o01tk7mn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-22T07:06:07.106Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3a305e459990a3344681ad",
+    "id": "1782198366005-a81j2gvf",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-23T07:06:06.005Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3b81de0d5436f531eafa1f",
+    "id": "1782284766266-crgyniyg",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-24T07:06:06.266Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3b81ee0d5436f531eafa20",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-06-24T07:06:08.172Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a3cd35d0d08a01d89e30f3e",
+    "id": "1782371165993-2royomjo",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-25T07:06:05.993Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3e24debd781bd814a78fe2",
+    "id": "1782457566158-gkgjfw7j",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-26T07:06:06.158Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a3f765e32fbfe696c615801",
+    "id": "1782543966110-bgfgrp6i",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-27T07:06:06.110Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a40c7decb3bd84b3cbaf18c",
+    "id": "1782630366014-piihz0n9",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-28T07:06:06.014Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a42195e07e346481f96864c",
+    "id": "1782716766464-ttu1wdce",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-29T07:06:06.464Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a436adedf6e7d56c4a087e9",
+    "id": "1782803166251-dmx8qyzj",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-06-30T07:06:06.251Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a44bc60bbfd2082f2210926",
+    "id": "1782889568187-d4c73dm3",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-01T07:06:08.187Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a44bc79bbfd2082f2210927",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-07-01T07:06:11.525Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a460ddd849d12ca46aaab92",
+    "id": "1782975965921-bdj84kph",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-02T07:06:05.921Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a475f5da9dd292527f876f9",
+    "id": "1783062365929-uitd3mzw",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-03T07:06:05.929Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a48b0dd09882d1b26d806fa",
+    "id": "1783148765865-je0kz6qh",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-04T07:06:05.865Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a4a025d6f282c085fcf9592",
+    "id": "1783235165955-orf09ste",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-05T07:06:05.955Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a4b53df0b730b60592a0a58",
+    "id": "1783321567059-jvjedluu",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-06T07:06:07.059Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a4ca55e46d20e58bd7c082a",
+    "id": "1783407966093-wcsfcovy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-07T07:06:06.093Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a4df6dec0dc67cd48bdeac5",
+    "id": "1783494366599-0hdr7uxq",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-08T07:06:06.599Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a4df6eec0dc67cd48bdeac6",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-07-08T07:06:08.634Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a4f485daa5845179643bada",
+    "id": "1783580765982-9h18o3dt",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-09T07:06:05.982Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5099def0619e6e7a71dd67",
+    "id": "1783667166228-1lcj3lab",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 1 preventivi pendenti",
+    "executedAt": "2026-07-10T07:06:06.228Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a51eb5d211565d2e99d6b20",
+    "id": "1783753565007-5w2u6rrn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "estimateFollowup",
+    "title": "Preventivi scaduti",
+    "details": "1 preventivi scaduti — €290.00 recuperabili",
+    "executedAt": "2026-07-11T07:06:05.007Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a51eb5e211565d2e99d6b21",
+    "id": "1783753566233-ogdmhsat",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-11T07:06:06.233Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a533cddff0d4104e926c6f4",
+    "id": "1783839965764-9v76pgp3",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-12T07:06:05.764Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a548e5edd9aad94cc715029",
+    "id": "1783926366685-cb8cyfl5",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-13T07:06:06.685Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a548e60dd9aad94cc71502a",
+    "id": "1783926368631-4vmoxdsx",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "expiryStockAlert",
+    "title": "Prodotti in scadenza",
+    "details": "1 articoli in scadenza entro 60gg — €144.00 a rischio spreco",
+    "executedAt": "2026-07-13T07:06:08.631Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a55dfde4931860e1135955e",
+    "id": "1784012766011-wr5smezn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-14T07:06:06.011Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a57315e7bddc46df8811c92",
+    "id": "1784099166053-ehwae1qy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-15T07:06:06.053Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5731757bddc46df8811c93",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-07-15T07:06:08.002Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a5882deabb447b029961528",
+    "id": "1784185566026-0cgntm9w",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-16T07:06:06.026Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a59d45ea218031d75499795",
+    "id": "1784271966144-gnzmshrt",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-17T07:06:06.144Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5b25dde31a4cbe02b6e359",
+    "id": "1784358365796-3wjvwb94",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-18T07:06:05.796Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5c775d604a4207f88d9e07",
+    "id": "1784444765698-qo7v3kob",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-19T07:06:05.698Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5dc8de9de949468d366380",
+    "id": "1784531166577-1h3excsk",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-20T07:06:06.577Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a5f1a5e3610ce595594cebf",
+    "id": "1784617566225-9t7hr0gt",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-21T07:06:06.225Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a606bdeebb1d651fca4ee61",
+    "id": "1784703966135-lyjx79qc",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-22T07:06:06.135Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a606bf6ebb1d651fca4ee62",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-07-22T07:06:08.224Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a61bd5daf04aef5761fbaa6",
+    "id": "1784790365916-bqvnqwax",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-23T07:06:05.916Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a630ede81b784a4acbdddb3",
+    "id": "1784876766072-583hpjst",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-24T07:06:06.072Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a64605e9f091983152e200d",
+    "id": "1784963166182-37vloakz",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-25T07:06:06.182Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a65b1de3cd9cdd3568767e3",
+    "id": "1785049566049-pc6dmsqv",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-26T07:06:06.049Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a67035e6b50d08d0de89b4b",
+    "id": "1785135966340-gknomb57",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-27T07:06:06.340Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a6854de7cc774ba69e396e2",
+    "id": "1785222366133-r0mca65s",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-28T07:06:06.133Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a69a65e30409a96a4a38d28",
+    "id": "1785308766211-tiq1g5i9",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-29T07:06:06.211Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a69a66e30409a96a4a38d29",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-07-29T07:06:08.212Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a6af7de7c713ec686353f5e",
+    "id": "1785395166257-kr4crzmj",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-30T07:06:06.257Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a6c495e3739878181472549",
+    "id": "1785481566068-9jot5cnx",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-07-31T07:06:06.068Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a6d9adf9cf8e05e4d8bf3fd",
+    "id": "1785567967663-ni50u0kl",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-01T07:06:07.663Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a6eec60bb68ac6db84c7357",
+    "id": "1785654368106-ibu5ihfi",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-02T07:06:08.106Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a703dded63002faffec9d06",
+    "id": "1785740766815-7387i4p4",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-03T07:06:06.815Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a718f5e4c65d1e22b0bf370",
+    "id": "1785827166080-eg6uj2h1",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-04T07:06:06.080Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a72e0de85b17c55258ea830",
+    "id": "1785913566255-acd267cz",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-05T07:06:06.255Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a72e0f885b17c55258ea831",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-08-05T07:06:08.199Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a74325e26bf29e9a795ad61",
+    "id": "1785999966161-seh42vsy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-06T07:06:06.161Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7583dea16439e17e00108d",
+    "id": "1786086366899-tkoak3ft",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-07T07:06:06.899Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a76d55ec30e3266244485ba",
+    "id": "1786172766354-sz3cdajm",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-08T07:06:06.354Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7826de5f198af9f271abf5",
+    "id": "1786259166314-e4utpx3y",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-09T07:06:06.314Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a79785ff3a9dbfdf7dd129e",
+    "id": "1786345567357-swv4up7r",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-10T07:06:07.357Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7ac9de83c7ab884eae5c0b",
+    "id": "1786431966613-hdi3u3gl",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-11T07:06:06.613Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7c1b5ee06a6315bcd9b174",
+    "id": "1786518366313-kxfpq86x",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-12T07:06:06.313Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7c1b5fe06a6315bcd9b175",
+    "id": "1786518367468-0vct3buy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "expiryStockAlert",
+    "title": "Prodotti in scadenza",
+    "details": "1 articoli in scadenza entro 60gg — €210.00 a rischio spreco",
+    "executedAt": "2026-08-12T07:06:07.468Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7c1b76e06a6315bcd9b176",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-08-12T07:06:08.597Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a7d6cdd856cc84fd2413be5",
+    "id": "1786604765993-tc25w9dj",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-13T07:06:05.993Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a7ebe5e147dadac0e7bfb37",
+    "id": "1786691166092-p1woxk43",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-14T07:06:06.092Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a800fddbdf1ba778e2969ca",
+    "id": "1786777565894-vtonvl5e",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-15T07:06:05.894Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a81615dfab7ab7e8fe03728",
+    "id": "1786863965995-tmq8ddef",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-16T07:06:05.995Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a82b2dea20de9934aa942a0",
+    "id": "1786950366437-w6d2836w",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-17T07:06:06.437Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a84045eb32ea6f068165c75",
+    "id": "1787036766287-kz65vdpw",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-18T07:06:06.287Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8555de250add9615705a79",
+    "id": "1787123166219-rhybdnr8",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-19T07:06:06.219Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8555ee250add9615705a7a",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-08-19T07:06:08.254Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a86a75e063ea7c74e1d0895",
+    "id": "1787209566417-ly2ig91n",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-20T07:06:06.418Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a87f8deb816028f505f587b",
+    "id": "1787295966074-9m3l64k0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-21T07:06:06.074Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a894a5e160e302a50109d0b",
+    "id": "1787382366271-54er12wq",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-22T07:06:06.272Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8a9bde658c1feba11f0fa3",
+    "id": "1787468766259-5y0x82sa",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-23T07:06:06.259Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8bed5e2e0f070fd574d798",
+    "id": "1787555166596-mcwzit6c",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-24T07:06:06.596Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8d3ede3797e65f98f5f5c5",
+    "id": "1787641566202-29t0fv8l",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-25T07:06:06.202Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8e905eb616c5acb6b2ee63",
+    "id": "1787727966263-dp4febi6",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-26T07:06:06.263Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a8e9075b616c5acb6b2ee64",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-08-26T07:06:08.370Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a8fe1dec86fe10081c4d234",
+    "id": "1787814366139-1mawlgcd",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-27T07:06:06.139Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a91335e0ebf44cf4efc37a7",
+    "id": "1787900766203-pw280nfq",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-28T07:06:06.203Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9284decaa39287ad2a44c2",
+    "id": "1787987166073-lhfemojo",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-29T07:06:06.073Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a93d65daaa12bdef9ea2ad2",
+    "id": "1788073565988-wnd1mtes",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-30T07:06:05.988Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9527de111747a3005c6ee1",
+    "id": "1788159966650-xn6hrsyv",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-08-31T07:06:06.650Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a96795caf595acb5e4364e6",
+    "id": "1788246364204-199a3r4a",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "inactiveClientReactivation",
+    "title": "Campagna clienti dormienti",
+    "details": "3 clienti inattivi ricontattati (segmenti 6/9/12 mesi)",
+    "executedAt": "2026-09-01T07:06:04.204Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a96795caf595acb5e4364e7",
+    "id": "1788246364668-g5pk5adh",
+    "clinicId": "8a7dc0ce-0522-4d1b-a874-7f2ccffee794",
+    "type": "inactiveClientReactivation",
+    "title": "Campagna clienti dormienti",
+    "details": "1 clienti inattivi ricontattati (segmenti 6/9/12 mesi)",
+    "executedAt": "2026-09-01T07:06:04.668Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a96795faf595acb5e4364e8",
+    "id": "1788246367715-7dtxmurz",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-01T07:06:07.715Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a97cade8e81b671b09b90c9",
+    "id": "1788332766198-rv3fo7u1",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-02T07:06:06.198Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a97caf58e81b671b09b90ca",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-09-02T07:06:08.370Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6a991c5eb9958de2f33bb00d",
+    "id": "1788419166513-7zu1wk7v",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-03T07:06:06.513Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9a6dde832a1b1f44914b5e",
+    "id": "1788505566058-h1hoevru",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-04T07:06:06.058Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9bbf5e3db2c7afb68ed900",
+    "id": "1788591966113-5vv6zlpt",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-05T07:06:06.113Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9d10dd4da593bacdd5bb96",
+    "id": "1788678365993-nvei68l6",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-06T07:06:05.993Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9e625e82d9a290d95e71a0",
+    "id": "1788764766657-edlos9n7",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-07T07:06:06.657Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6a9fb3de72d8b12e4965a2e7",
+    "id": "1788851166066-attgkyit",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-08T07:06:06.066Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa1055e816939bad67880df",
+    "id": "1788937566193-6gugt18s",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-09T07:06:06.193Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa1056e816939bad67880e0",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-09-09T07:06:08.340Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6aa256de8a4c26596bf14535",
+    "id": "1789023966224-0cgnjlnu",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-10T07:06:06.224Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa3a85eb6ac32a0d95c1884",
+    "id": "1789110366027-wjsa6x2n",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-11T07:06:06.027Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa3a85fb6ac32a0d95c1885",
+    "id": "1789110367154-92b5rtix",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "expiryStockAlert",
+    "title": "Prodotti in scadenza",
+    "details": "1 articoli in scadenza entro 60gg — €264.00 a rischio spreco",
+    "executedAt": "2026-09-11T07:06:07.154Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa4f9dd7485e24aabf30851",
+    "id": "1789196765920-u0opnyik",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-12T07:06:05.920Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa64b5ee73865b0672a908d",
+    "id": "1789283166147-mv8kz8rh",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-13T07:06:06.147Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa79cdec85742b24c0479b7",
+    "id": "1789369566819-92rf5kuu",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-14T07:06:06.819Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aa8ee5e80537daa7eff2c11",
+    "id": "1789455966562-oyqmedib",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-15T07:06:06.562Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aaa3fde094fb4b92539d8bd",
+    "id": "1789542366289-g3xc9cpd",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-16T07:06:06.289Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aaa3ff7094fb4b92539d8be",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-09-16T07:06:08.357Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6aab915ef156158da41868f5",
+    "id": "1789628766111-9lfxxyvc",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-17T07:06:06.111Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aace2de837106097c709051",
+    "id": "1789715166056-qetre4ct",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-18T07:06:06.056Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aae345e4f707440d7e8c4c8",
+    "id": "1789801566049-eh9mobpg",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-19T07:06:06.050Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aaf85de82731ed626e23479",
+    "id": "1789887966380-bz0fx8fv",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-20T07:06:06.380Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab0d75e44c703052ff8f42d",
+    "id": "1789974366657-jwv69bgp",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-21T07:06:06.657Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab228de75fa1bf33a473869",
+    "id": "1790060766397-653b3int",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-22T07:06:06.397Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab37a5ee85a271f8fc6c602",
+    "id": "1790147166247-99uqusta",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-23T07:06:06.247Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab37a6ee85a271f8fc6c603",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-09-23T07:06:08.319Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6ab4cbded976d3c0bec51665",
+    "id": "1790233566336-ycpam9vr",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-24T07:06:06.336Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab61d5e77259bad6e8dfd2c",
+    "id": "1790319966838-pg4cbsoy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-25T07:06:06.838Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab76edeb68ea5e0effb9651",
+    "id": "1790406366288-o3hj2kez",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-26T07:06:06.288Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ab8c05eb71a07bbc7773e91",
+    "id": "1790492766217-zp3yj571",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-27T07:06:06.217Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aba11de5d6e0b1f877b2f8a",
+    "id": "1790579166678-9l35hetl",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-28T07:06:06.678Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6abb635e41aae7ad89184a7b",
+    "id": "1790665566432-ohr567vm",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-29T07:06:06.432Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6abcb4de42188b12e11d7b73",
+    "id": "1790751966335-ahjhcb2t",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-09-30T07:06:06.335Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6abcb4f542188b12e11d7b74",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-09-30T07:06:08.208Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6abe065f434754e9341cfa7f",
+    "id": "1790838367019-giqf0iyp",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-01T07:06:07.019Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6abf57de8e921db92764b01b",
+    "id": "1790924766273-bdbazh9k",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-02T07:06:06.273Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac0a95eb2a4fd0fd926109c",
+    "id": "1791011166223-e8yvjsz9",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-03T07:06:06.223Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac1faded972c4ae4e100cf4",
+    "id": "1791097566262-ocju84vn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-04T07:06:06.262Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac34c5ef122b32179fee072",
+    "id": "1791183966610-cnhvtjs2",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-05T07:06:06.610Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac49ddea4080b96b934f9a9",
+    "id": "1791270366160-tfskjww4",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-06T07:06:06.160Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac5ef5e9ae535cff49134d9",
+    "id": "1791356766046-deucb5y5",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-07T07:06:06.046Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac5ef6e9ae535cff49134da",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-10-07T07:06:07.994Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6ac740dd937e126dd821a6f7",
+    "id": "1791443165987-er4gave9",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-08T07:06:05.987Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac8925e1d0be867300a3d1d",
+    "id": "1791529566090-9dfi9108",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-09T07:06:06.090Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ac9e3dd2355ae2e51f94102",
+    "id": "1791615965928-sbo56jwz",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-10T07:06:05.928Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acb355d5393b4d71319a59a",
+    "id": "1791702365961-9jr2nlp0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-11T07:06:05.961Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acb355f5393b4d71319a59b",
+    "id": "1791702367072-43xwb0xf",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "expiryStockAlert",
+    "title": "Prodotti in scadenza",
+    "details": "1 articoli in scadenza entro 60gg — €375.00 a rischio spreco",
+    "executedAt": "2026-10-11T07:06:07.072Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acc86dea805ed4dbcf90d29",
+    "id": "1791788766462-fz7j6nf4",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-12T07:06:06.462Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acdd85e45c8a9350218f709",
+    "id": "1791875166097-vgq8jkc2",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-13T07:06:06.097Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acf29dd9b76b4ff8a838736",
+    "id": "1791961565880-sm2zooiy",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-14T07:06:05.880Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6acf29f49b76b4ff8a838737",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-10-14T07:06:07.951Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6ad07b5d13122b93921e96b6",
+    "id": "1792047965984-5kv7gjha",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-15T07:06:05.984Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad1ccde05f2f858dd060e89",
+    "id": "1792134366197-56z0ffj0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-16T07:06:06.197Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad31e5e59ec5a6a10168e4e",
+    "id": "1792220766118-kfl0d74d",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-17T07:06:06.118Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad46fdedc73322e2f0ed381",
+    "id": "1792307166066-iu5rmxk5",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-18T07:06:06.066Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad5c15e05f8c0107dfa1482",
+    "id": "1792393566441-6ghxi9fu",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-19T07:06:06.441Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad712ddf6b7840d737a9cfa",
+    "id": "1792479965973-a921wyrf",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-20T07:06:05.973Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad8645ec6206e40e103d0a4",
+    "id": "1792566366193-fa3wwt6a",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-21T07:06:06.193Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ad86475c6206e40e103d0a5",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-10-21T07:06:08.225Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6ad9b5decc301897cd238e3c",
+    "id": "1792652766127-qols0ex7",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-22T07:06:06.127Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6adb075d52fcc328a0b8a1a7",
+    "id": "1792739165932-kqesbjtw",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-23T07:06:05.932Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6adc58ddf65ae6f49c6da841",
+    "id": "1792825565941-ifiuag53",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-24T07:06:05.942Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6addaa5d0447ed7473a7bd76",
+    "id": "1792911965910-csustzha",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-25T07:06:05.910Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6adefbde1b0f6b5a321c2e75",
+    "id": "1792998366277-nh1y68p0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-26T07:06:06.277Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae04d5d5189fd54b0c7ad97",
+    "id": "1793084765952-ztp6brwp",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-27T07:06:05.952Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae19edf89f3a01a8df887c1",
+    "id": "1793171167732-msh76fti",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-28T07:06:07.732Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae19f0e89f3a01a8df887c2",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-10-28T07:06:09.683Z",
+    "emailsSent": 27,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6ae2f05dfeaf25e081cb31c5",
+    "id": "1793257565914-hmh02qj5",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-29T07:06:05.914Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae441defdead0d779bb562c",
+    "id": "1793343966189-ye4u0s0q",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-30T07:06:06.189Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae5935efe5b61561b167665",
+    "id": "1793430366002-3vj2oavn",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-10-31T07:06:06.002Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae6e4ded96566529da15874",
+    "id": "1793516766621-e8l0b34g",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-01T07:06:06.621Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae8365ef1de3d2e7beee09f",
+    "id": "1793603166625-5rumoyxw",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-02T07:06:06.625Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6ae987de0f5acdafcd8789ef",
+    "id": "1793689566214-n1pm7u36",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-03T07:06:06.214Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aead95e2e65e5c9b3f629b4",
+    "id": "1793775966096-n081bu16",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-04T07:06:06.096Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aead96e2e65e5c9b3f629b5",
+    "type": "passport_completion_reminder",
+    "timestamp": "2026-11-04T07:06:08.218Z",
+    "emailsSent": 0,
+    "errors": 0,
+    "dryRun": false,
+    "totalPetsChecked": 30,
+    "threshold": 60
+  },
+  {
+    "_id": "6aec2adeba09550f5e2306d3",
+    "id": "1793862366486-cbu9bc05",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-05T07:06:06.486Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aed7c5ebd1db9bc2da918a4",
+    "id": "1793948766183-vji0i35d",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-06T07:06:06.183Z",
+    "source": "cron"
+  },
+  {
+    "_id": "6aeecddedb7cba34373d071f",
+    "id": "1794035166127-gb1gmvum",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "title": "Briefing mattutino",
+    "details": "Inviato: 0 appuntamenti, 0 a rischio, 0 preventivi pendenti",
+    "executedAt": "2026-11-07T07:06:06.127Z",
+    "source": "cron"
+  }
+]

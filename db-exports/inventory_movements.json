@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "6a2bcc8d158f2cf8f24ce544",
+    "id": "665a3573-b2cd-4cf6-9f06-6afe0bc89fe9",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "itemId": "46c43885-93b3-4c57-89fb-a70541823132",
+    "itemName": "Test Vaccino Cron",
+    "type": "in",
+    "quantity": 2,
+    "reason": "Carico iniziale",
+    "performedBy": "Clinica",
+    "notes": "",
+    "date": "2026-06-12T09:08:29.001Z"
+  },
+  {
+    "_id": "6a2bcc8d158f2cf8f24ce545",
+    "id": "824abd98-2f19-480a-a693-2160e9df2eac",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "itemId": "46c43885-93b3-4c57-89fb-a70541823132",
+    "itemName": "Test Vaccino Cron",
+    "type": "out",
+    "quantity": 1,
+    "reason": "Test uso",
+    "performedBy": "Clinica",
+    "notes": "",
+    "date": "2026-06-12T09:08:29.460Z"
+  },
+  {
+    "_id": "6a2bcc8e158f2cf8f24ce546",
+    "id": "06290f69-3a86-444e-a8c3-c774ead01767",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "itemId": "46c43885-93b3-4c57-89fb-a70541823132",
+    "itemName": "Test Vaccino Cron",
+    "type": "in",
+    "quantity": 5,
+    "reason": "Test rifornimento",
+    "performedBy": "Clinica",
+    "notes": "",
+    "date": "2026-06-12T09:08:30.232Z"
+  }
+]

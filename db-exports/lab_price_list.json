@@ -1,0 +1,96 @@
+[
+  {
+    "_id": "69de642f896fafcad12b18aa",
+    "id": "5fbd037c-37ef-457a-bf28-bd9e62dfa190",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "citologia",
+    "title": "Citologia aspirato",
+    "priceFrom": 45,
+    "priceTo": 65,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "48h"
+  },
+  {
+    "_id": "69de642f896fafcad12b18ab",
+    "id": "c0208a44-44dd-4202-a0c5-7461f678ebc2",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "istologia",
+    "title": "Esame istologico",
+    "priceFrom": 60,
+    "priceTo": 90,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "5-7 gg"
+  },
+  {
+    "_id": "69de642f896fafcad12b18ac",
+    "id": "5e768614-9a9e-434e-a17a-4fdec912bb4c",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "biopsia",
+    "title": "Biopsia tessutale",
+    "priceFrom": 80,
+    "priceTo": 120,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "5-7 gg"
+  },
+  {
+    "_id": "69de642f896fafcad12b18af",
+    "id": "7b6d1a49-3d45-48f0-ade3-97eb1984fffb",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "sangue",
+    "title": "Emocromo completo",
+    "priceFrom": 30,
+    "priceTo": 40,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "48h"
+  },
+  {
+    "_id": "69de642f896fafcad12b18ae",
+    "id": "aa5bfe78-6e08-4e74-97bd-0553a8335abf",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "allergologia",
+    "title": "Pannello allergeni",
+    "priceFrom": 0,
+    "priceTo": null,
+    "priceOnRequest": true,
+    "averageDeliveryTime": "7-10 gg"
+  },
+  {
+    "_id": "69de642f896fafcad12b18ad",
+    "id": "f7ef1777-3f6f-4c81-84b9-56c5a783274f",
+    "labId": "8037a9c4-39b4-4b8e-80a7-ba2cbcc708c6",
+    "examType": "genetico",
+    "title": "Test genetico base",
+    "priceFrom": 100,
+    "priceTo": null,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "10-15 gg"
+  },
+  {
+    "_id": "69de65581920c07184de0a52",
+    "id": "2eebda87-8b62-484a-9545-7ec9c54ce3e0",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "examType": "sangue",
+    "title": "Emocromo Completo",
+    "description": "Analisi completa del sangue",
+    "priceFrom": 25,
+    "priceTo": 35,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "24 ore",
+    "createdAt": "2026-04-14T16:03:36.146Z",
+    "updatedAt": "2026-04-14T16:03:36.146Z"
+  },
+  {
+    "_id": "69de65581920c07184de0a53",
+    "id": "cfd4b0c2-71a0-4a8b-9d6b-46616e95343c",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "examType": "urine",
+    "title": "Esame Urine",
+    "description": "Analisi chimico-fisica delle urine",
+    "priceFrom": 15,
+    "priceTo": null,
+    "priceOnRequest": false,
+    "averageDeliveryTime": "12 ore",
+    "createdAt": "2026-04-14T16:03:36.146Z",
+    "updatedAt": "2026-04-14T16:03:36.146Z"
+  }
+]

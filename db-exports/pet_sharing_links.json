@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "6a2140a34a898574831ff8c1",
+    "id": "66580fb7-3764-41a2-ba84-24ec666cc460",
+    "petId": "e6850cf1-073a-44bb-94a4-44effa4dfc75",
+    "createdByUserId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "recipientName": "Anna Pet Sitter",
+    "recipientEmail": "",
+    "recipientRole": "pet_sitter",
+    "permissions": {
+      "viewAllergies": true,
+      "viewMedications": true,
+      "viewDiet": true,
+      "viewEmergencyContacts": true,
+      "viewVaccinations": true,
+      "viewTravelDocs": false,
+      "viewBehavioralNotes": true,
+      "viewQr": true
+    },
+    "startsAt": "2026-06-04T09:08:51.789Z",
+    "expiresAt": "2026-06-01T00:00:00Z",
+    "status": "active",
+    "accessToken": "cfce4f82-dac6-4bfc-8ea0-7cede5ab4f51",
+    "createdAt": "2026-06-04T09:08:51.789Z",
+    "revokedAt": null
+  },
+  {
+    "_id": "6a21474ce317b4c8a2c021b6",
+    "id": "daed0aa1-1a25-41ff-ab5e-43531f793ba6",
+    "petId": "f1f3b7d9-01fe-4955-b6c8-bdf183a62d28",
+    "createdByUserId": "a2d23500-6580-460f-b095-e3a112932688",
+    "recipientName": "Pet Sitter Test",
+    "recipientEmail": "",
+    "recipientRole": "pet_sitter",
+    "permissions": {
+      "viewAllergies": true,
+      "viewMedications": true,
+      "viewDiet": true,
+      "viewEmergencyContacts": true,
+      "viewVaccinations": true,
+      "viewTravelDocs": false,
+      "viewBehavioralNotes": true,
+      "viewQr": true
+    },
+    "startsAt": "2026-06-04T09:37:16.864Z",
+    "expiresAt": "2026-06-11T09:37:16.864Z",
+    "status": "active",
+    "accessToken": "ec6c742b-fa4f-4538-82c2-b2bdcdddfc0b",
+    "createdAt": "2026-06-04T09:37:16.864Z",
+    "revokedAt": null
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "69e07cc97dda85d28a8ad223",
+    "id": "984e6da3-e4f6-4cf2-9c26-20ad7bfa5410",
+    "prescriptionId": "43d5de9c-a535-41ba-b6c7-4c4fd34e6745",
+    "productCode": "",
+    "productName": "Amoxicillina 250mg",
+    "aicCode": null,
+    "quantity": 2,
+    "unit": "compresse",
+    "posology": "1 ogni 12 ore",
+    "routeOfAdministration": "orale",
+    "notes": null,
+    "createdAt": "2026-04-16T06:08:09.119Z",
+    "updatedAt": "2026-04-16T06:08:09.119Z"
+  },
+  {
+    "_id": "69e07cdd7dda85d28a8ad229",
+    "id": "37459366-1a6f-40ae-8c26-ce74e8611fd2",
+    "prescriptionId": "b9da2a1d-030c-406a-a237-702ff92dca6a",
+    "productCode": "",
+    "productName": "Amoxicillina 250mg",
+    "aicCode": null,
+    "quantity": 2,
+    "unit": "compresse",
+    "posology": "1 ogni 12 ore",
+    "routeOfAdministration": "orale",
+    "notes": null,
+    "createdAt": "2026-04-16T06:08:29.829Z",
+    "updatedAt": "2026-04-16T06:08:29.829Z"
+  },
+  {
+    "_id": "69e07d1f7dda85d28a8ad22d",
+    "id": "c6937c2d-05ee-4a95-a193-64a9922ec5e0",
+    "prescriptionId": "bc7b6abe-03f1-4a71-8949-ebb576441d6a",
+    "productCode": "",
+    "productName": "Amoxicillina 250mg",
+    "aicCode": null,
+    "quantity": 2,
+    "unit": "compresse",
+    "posology": "1 ogni 12 ore",
+    "routeOfAdministration": "orale",
+    "notes": null,
+    "createdAt": "2026-04-16T06:09:35.673Z",
+    "updatedAt": "2026-04-16T06:09:35.673Z"
+  },
+  {
+    "_id": "69e08b987dda85d28a8ad233",
+    "id": "5a4b8443-4b26-4038-b75f-c8e2cbd96dd9",
+    "prescriptionId": "b95989f9-3cff-40fb-8985-d8aee5e7b3fe",
+    "productCode": "",
+    "productName": "Amoxicillina 250mg",
+    "aicCode": null,
+    "quantity": 2,
+    "unit": "compresse",
+    "posology": "1 ogni 12 ore",
+    "routeOfAdministration": "orale",
+    "notes": null,
+    "createdAt": "2026-04-16T07:11:20.071Z",
+    "updatedAt": "2026-04-16T07:11:20.071Z"
+  }
+]

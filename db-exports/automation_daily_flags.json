@@ -1,0 +1,1192 @@
+[
+  {
+    "_id": "6a2bc91dc1a15e680db2383f",
+    "period": "2026-06-12",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-06-12T08:53:49.525Z"
+  },
+  {
+    "_id": "6a2d04d4c1a15e680db29dab",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-13",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-13T07:20:52.253Z"
+  },
+  {
+    "_id": "6a2e5653c1a15e680db2eddb",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-14",
+    "createdAt": "2026-06-14T07:20:51.809Z"
+  },
+  {
+    "_id": "6a2fa7d5c1a15e680db34873",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-15",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-15T07:20:53.325Z"
+  },
+  {
+    "_id": "6a30f5dec1a15e680db990f6",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-16",
+    "createdAt": "2026-06-16T07:06:06.412Z"
+  },
+  {
+    "_id": "6a32475dc1a15e680dbad3fd",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-17",
+    "createdAt": "2026-06-17T07:06:05.957Z"
+  },
+  {
+    "_id": "6a324776c1a15e680dbad402",
+    "ownerId": "global",
+    "period": "2026-06-17",
+    "type": "passportReminder",
+    "createdAt": "2026-06-17T07:06:30.431Z"
+  },
+  {
+    "_id": "6a3398def1ed8e6669a27569",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-18",
+    "createdAt": "2026-06-18T07:06:06.080Z"
+  },
+  {
+    "_id": "6a34ea5df1ed8e6669a39101",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-19",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-19T07:06:05.869Z"
+  },
+  {
+    "_id": "6a363bddf1ed8e6669a40c65",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-20",
+    "createdAt": "2026-06-20T07:06:05.936Z"
+  },
+  {
+    "_id": "6a378d5df1ed8e6669a46013",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-21",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-21T07:06:05.881Z"
+  },
+  {
+    "_id": "6a38dedff1ed8e6669a51751",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-22",
+    "createdAt": "2026-06-22T07:06:07.009Z"
+  },
+  {
+    "_id": "6a3a305df1ed8e6669a575c3",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-23",
+    "createdAt": "2026-06-23T07:06:05.909Z"
+  },
+  {
+    "_id": "6a3b81def1ed8e6669a9ec02",
+    "period": "2026-06-24",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-06-24T07:06:06.169Z"
+  },
+  {
+    "_id": "6a3b81eef1ed8e6669a9ec06",
+    "ownerId": "global",
+    "period": "2026-06-24",
+    "type": "passportReminder",
+    "createdAt": "2026-06-24T07:06:22.359Z"
+  },
+  {
+    "_id": "6a3cd35dc6e834ed680fffa0",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-25",
+    "createdAt": "2026-06-25T07:06:05.884Z"
+  },
+  {
+    "_id": "6a3e24dec6e834ed681118c4",
+    "period": "2026-06-26",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-06-26T07:06:06.060Z"
+  },
+  {
+    "_id": "6a3f765ec6e834ed68119afa",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-27",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-27T07:06:06.012Z"
+  },
+  {
+    "_id": "6a40c7ddc6e834ed6812834b",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-28",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-28T07:06:05.917Z"
+  },
+  {
+    "_id": "6a42195ec6e834ed6812d679",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-29",
+    "createdAt": "2026-06-29T07:06:06.367Z"
+  },
+  {
+    "_id": "6a436adec6e834ed68136dd0",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-06-30",
+    "type": "morningBriefing",
+    "createdAt": "2026-06-30T07:06:06.152Z"
+  },
+  {
+    "_id": "6a44bc60c6e834ed6813fe2e",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-01",
+    "createdAt": "2026-07-01T07:06:08.090Z"
+  },
+  {
+    "_id": "6a44bc79c6e834ed6813fe39",
+    "period": "2026-07-01",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "createdAt": "2026-07-01T07:06:33.512Z"
+  },
+  {
+    "_id": "6a460dddd7d8fd2031d2d7bc",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-02",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-02T07:06:05.812Z"
+  },
+  {
+    "_id": "6a475f5dd7d8fd2031d36cd5",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-03",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-03T07:06:05.833Z"
+  },
+  {
+    "_id": "6a48b0ddd7d8fd2031d43a17",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-04",
+    "createdAt": "2026-07-04T07:06:05.769Z"
+  },
+  {
+    "_id": "6a4a025dd7d8fd2031d490f8",
+    "type": "morningBriefing",
+    "period": "2026-07-05",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-05T07:06:05.854Z"
+  },
+  {
+    "_id": "6a4b53de31e0b9af3634b1ae",
+    "period": "2026-07-06",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-06T07:06:06.948Z"
+  },
+  {
+    "_id": "6a4ca55e31e0b9af3648e713",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-07",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-07T07:06:05.993Z"
+  },
+  {
+    "_id": "6a4df6de31e0b9af364992ba",
+    "period": "2026-07-08",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-08T07:06:06.502Z"
+  },
+  {
+    "_id": "6a4df6ee31e0b9af364992bf",
+    "ownerId": "global",
+    "type": "passportReminder",
+    "period": "2026-07-08",
+    "createdAt": "2026-07-08T07:06:22.955Z"
+  },
+  {
+    "_id": "6a4f485d31e0b9af364a29a5",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-07-09",
+    "createdAt": "2026-07-09T07:06:05.885Z"
+  },
+  {
+    "_id": "6a5099de0bdb29b7a9641487",
+    "period": "2026-07-10",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-10T07:06:06.115Z"
+  },
+  {
+    "_id": "6a51eb5e0bdb29b7a964e78c",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-11",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-11T07:06:06.136Z"
+  },
+  {
+    "_id": "6a533cdd0bdb29b7a9653d33",
+    "period": "2026-07-12",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-12T07:06:05.666Z"
+  },
+  {
+    "_id": "6a548e5e0bdb29b7a96602b8",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-07-13",
+    "createdAt": "2026-07-13T07:06:06.589Z"
+  },
+  {
+    "_id": "6a55dfdd0bdb29b7a9668e00",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-07-14",
+    "createdAt": "2026-07-14T07:06:05.914Z"
+  },
+  {
+    "_id": "6a57315d0bdb29b7a9670bc1",
+    "period": "2026-07-15",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-15T07:06:05.954Z"
+  },
+  {
+    "_id": "6a5731750bdb29b7a9670bc5",
+    "ownerId": "global",
+    "period": "2026-07-15",
+    "type": "passportReminder",
+    "createdAt": "2026-07-15T07:06:29.464Z"
+  },
+  {
+    "_id": "6a5882dd0bdb29b7a96786a6",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-16",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-16T07:06:05.918Z"
+  },
+  {
+    "_id": "6a59d45eccd5bdf56828fe27",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-07-17",
+    "createdAt": "2026-07-17T07:06:06.034Z"
+  },
+  {
+    "_id": "6a5b25ddccd5bdf568298cef",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-18",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-18T07:06:05.700Z"
+  },
+  {
+    "_id": "6a5c775dccd5bdf5682a0f49",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-19",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-19T07:06:05.600Z"
+  },
+  {
+    "_id": "6a5dc8deccd5bdf5682a6cae",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-20",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-20T07:06:06.481Z"
+  },
+  {
+    "_id": "6a5f1a5ea2f5fa35ad5faff6",
+    "period": "2026-07-21",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-21T07:06:06.116Z"
+  },
+  {
+    "_id": "6a606bde784638a60e8230a2",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-22",
+    "createdAt": "2026-07-22T07:06:06.027Z"
+  },
+  {
+    "_id": "6a606bf6784638a60e8230a7",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "period": "2026-07-22",
+    "createdAt": "2026-07-22T07:06:30.159Z"
+  },
+  {
+    "_id": "6a61bd5d784638a60e82af1f",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-23",
+    "createdAt": "2026-07-23T07:06:05.819Z"
+  },
+  {
+    "_id": "6a630ede784638a60e8343e5",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-24",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-24T07:06:05.975Z"
+  },
+  {
+    "_id": "6a64605e784638a60e83b511",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-25",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-25T07:06:06.082Z"
+  },
+  {
+    "_id": "6a65b1dd784638a60e84003b",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-26",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-26T07:06:05.950Z"
+  },
+  {
+    "_id": "6a67035e784638a60e8465ef",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-27",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-27T07:06:06.245Z"
+  },
+  {
+    "_id": "6a6854dedfd2dca131ba9cf7",
+    "period": "2026-07-28",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-28T07:06:06.008Z"
+  },
+  {
+    "_id": "6a69a65edfd2dca131bb6416",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-07-29",
+    "createdAt": "2026-07-29T07:06:06.112Z"
+  },
+  {
+    "_id": "6a69a66edfd2dca131bb641d",
+    "period": "2026-07-29",
+    "ownerId": "global",
+    "type": "passportReminder",
+    "createdAt": "2026-07-29T07:06:22.503Z"
+  },
+  {
+    "_id": "6a6af7dedfd2dca131bbc533",
+    "period": "2026-07-30",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-07-30T07:06:06.159Z"
+  },
+  {
+    "_id": "6a6c495edfd2dca131c1deba",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-07-31",
+    "type": "morningBriefing",
+    "createdAt": "2026-07-31T07:06:05.969Z"
+  },
+  {
+    "_id": "6a6d9adfdfd2dca131c23f95",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-08-01",
+    "createdAt": "2026-08-01T07:06:07.567Z"
+  },
+  {
+    "_id": "6a6eec60dfd2dca131c2d033",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-08-02",
+    "createdAt": "2026-08-02T07:06:08.002Z"
+  },
+  {
+    "_id": "6a703ddedfd2dca131c35586",
+    "period": "2026-08-03",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-03T07:06:06.719Z"
+  },
+  {
+    "_id": "6a718f5edfd2dca131c4f6ee",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-08-04",
+    "createdAt": "2026-08-04T07:06:05.974Z"
+  },
+  {
+    "_id": "6a72e0dedfd2dca131c555c4",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-05",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-05T07:06:06.157Z"
+  },
+  {
+    "_id": "6a72e0f8dfd2dca131c555cb",
+    "period": "2026-08-05",
+    "ownerId": "global",
+    "type": "passportReminder",
+    "createdAt": "2026-08-05T07:06:32.689Z"
+  },
+  {
+    "_id": "6a74325e803bf9db47259d2a",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-06",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-06T07:06:06.052Z"
+  },
+  {
+    "_id": "6a7583def2501e3e2de3ef94",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-07",
+    "createdAt": "2026-08-07T07:06:06.789Z"
+  },
+  {
+    "_id": "6a76d55ef2501e3e2de4c53e",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-08",
+    "createdAt": "2026-08-08T07:06:06.254Z"
+  },
+  {
+    "_id": "6a7826def2501e3e2de51aed",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-09",
+    "createdAt": "2026-08-09T07:06:06.216Z"
+  },
+  {
+    "_id": "6a79785ff2501e3e2de5709b",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-10",
+    "createdAt": "2026-08-10T07:06:07.262Z"
+  },
+  {
+    "_id": "6a7ac9deab649d1141359a1f",
+    "type": "morningBriefing",
+    "period": "2026-08-11",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-08-11T07:06:06.504Z"
+  },
+  {
+    "_id": "6a7c1b5e8ad56d3680a09f09",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-12",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-12T07:06:06.204Z"
+  },
+  {
+    "_id": "6a7c1b768ad56d3680a09f0f",
+    "period": "2026-08-12",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "createdAt": "2026-08-12T07:06:30.144Z"
+  },
+  {
+    "_id": "6a7d6cdd8ad56d3680a0f9f6",
+    "period": "2026-08-13",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-08-13T07:06:05.896Z"
+  },
+  {
+    "_id": "6a7ebe5e8ad56d3680a14f3b",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-14",
+    "createdAt": "2026-08-14T07:06:05.994Z"
+  },
+  {
+    "_id": "6a800fdd8ad56d3680a1a636",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-15",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-15T07:06:05.796Z"
+  },
+  {
+    "_id": "6a81615d8ad56d3680a20471",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-16",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-16T07:06:05.898Z"
+  },
+  {
+    "_id": "6a82b2de8ad56d3680b96970",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-17",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-17T07:06:06.340Z"
+  },
+  {
+    "_id": "6a84045e8ad56d3680b9ca39",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-18",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-18T07:06:06.192Z"
+  },
+  {
+    "_id": "6a8555de8ad56d3680babbf4",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-19",
+    "createdAt": "2026-08-19T07:06:06.120Z"
+  },
+  {
+    "_id": "6a8555ee8ad56d3680babbf8",
+    "ownerId": "global",
+    "period": "2026-08-19",
+    "type": "passportReminder",
+    "createdAt": "2026-08-19T07:06:22.473Z"
+  },
+  {
+    "_id": "6a86a75e8ad56d3680bbabf3",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-20",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-20T07:06:06.319Z"
+  },
+  {
+    "_id": "6a87f8de8ad56d3680bc2e72",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-21",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-21T07:06:05.975Z"
+  },
+  {
+    "_id": "6a894a5e8ad56d3680bd843e",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-22",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-22T07:06:06.175Z"
+  },
+  {
+    "_id": "6a8a9bde8ad56d3680bde78b",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-23",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-23T07:06:06.161Z"
+  },
+  {
+    "_id": "6a8bed5e8ad56d3680be54bf",
+    "period": "2026-08-24",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-08-24T07:06:06.499Z"
+  },
+  {
+    "_id": "6a8d3edea193adf1427e0760",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-25",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-25T07:06:06.089Z"
+  },
+  {
+    "_id": "6a8e905ea193adf1427ec5c4",
+    "type": "morningBriefing",
+    "period": "2026-08-26",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-08-26T07:06:06.163Z"
+  },
+  {
+    "_id": "6a8e9075a193adf1427ec5cc",
+    "ownerId": "global",
+    "period": "2026-08-26",
+    "type": "passportReminder",
+    "createdAt": "2026-08-26T07:06:29.862Z"
+  },
+  {
+    "_id": "6a8fe1dea193adf1427f8bb9",
+    "type": "morningBriefing",
+    "period": "2026-08-27",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-08-27T07:06:06.028Z"
+  },
+  {
+    "_id": "6a91335ea193adf1428017bc",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-28",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-28T07:06:06.105Z"
+  },
+  {
+    "_id": "6a9284dea193adf14280e39b",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-29",
+    "type": "morningBriefing",
+    "createdAt": "2026-08-29T07:06:05.974Z"
+  },
+  {
+    "_id": "6a93d65da193adf142815259",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-30",
+    "createdAt": "2026-08-30T07:06:05.889Z"
+  },
+  {
+    "_id": "6a9527dea193adf14281a745",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-08-31",
+    "createdAt": "2026-08-31T07:06:06.554Z"
+  },
+  {
+    "_id": "6a96795fa193adf142825012",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-01",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-01T07:06:07.620Z"
+  },
+  {
+    "_id": "6a97cadea193adf14283239c",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-02",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-02T07:06:06.099Z"
+  },
+  {
+    "_id": "6a97caf6a193adf1428323a7",
+    "ownerId": "global",
+    "period": "2026-09-02",
+    "type": "passportReminder",
+    "createdAt": "2026-09-02T07:06:30.017Z"
+  },
+  {
+    "_id": "6a991c5e9f4626a61aa43465",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-03",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-03T07:06:06.399Z"
+  },
+  {
+    "_id": "6a9a6ddd9f4626a61aa4d939",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-04",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-04T07:06:05.957Z"
+  },
+  {
+    "_id": "6a9bbf5e63974ba7dac3befb",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-05",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-05T07:06:06.012Z"
+  },
+  {
+    "_id": "6a9d10dd63974ba7dac42979",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-06",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-06T07:06:05.897Z"
+  },
+  {
+    "_id": "6a9e625e63974ba7dac4cd9b",
+    "type": "morningBriefing",
+    "period": "2026-09-07",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-09-07T07:06:06.560Z"
+  },
+  {
+    "_id": "6a9fb3de63974ba7dac5979b",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-08",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-08T07:06:05.969Z"
+  },
+  {
+    "_id": "6aa1055e82d5a5a913194474",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-09",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-09T07:06:06.082Z"
+  },
+  {
+    "_id": "6aa1056e82d5a5a913194479",
+    "ownerId": "global",
+    "period": "2026-09-09",
+    "type": "passportReminder",
+    "createdAt": "2026-09-09T07:06:22.690Z"
+  },
+  {
+    "_id": "6aa256de82d5a5a9131ac1e0",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-10",
+    "createdAt": "2026-09-10T07:06:06.128Z"
+  },
+  {
+    "_id": "6aa3a85d82d5a5a9131b7648",
+    "period": "2026-09-11",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-09-11T07:06:05.930Z"
+  },
+  {
+    "_id": "6aa4f9dd82d5a5a9131c99db",
+    "period": "2026-09-12",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-09-12T07:06:05.825Z"
+  },
+  {
+    "_id": "6aa64b5e82d5a5a9131cf818",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-13",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-13T07:06:06.048Z"
+  },
+  {
+    "_id": "6aa79cde82d5a5a9131d649c",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-14",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-14T07:06:06.723Z"
+  },
+  {
+    "_id": "6aa8ee5e82d5a5a9131f395d",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-15",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-15T07:06:06.466Z"
+  },
+  {
+    "_id": "6aaa3fde82d5a5a9131fb6b7",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-16",
+    "createdAt": "2026-09-16T07:06:06.190Z"
+  },
+  {
+    "_id": "6aaa3ff782d5a5a9131fb6bd",
+    "period": "2026-09-16",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "createdAt": "2026-09-16T07:06:31.728Z"
+  },
+  {
+    "_id": "6aab915e82d5a5a913205a3d",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-17",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-17T07:06:06.013Z"
+  },
+  {
+    "_id": "6aace2dd82d5a5a91320ec03",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-18",
+    "createdAt": "2026-09-18T07:06:05.953Z"
+  },
+  {
+    "_id": "6aae345d82d5a5a91321a3e6",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-19",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-19T07:06:05.952Z"
+  },
+  {
+    "_id": "6aaf85de82d5a5a913224bce",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-20",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-20T07:06:06.282Z"
+  },
+  {
+    "_id": "6ab0d75e82d5a5a91322d3a1",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-21",
+    "createdAt": "2026-09-21T07:06:06.561Z"
+  },
+  {
+    "_id": "6ab228de82d5a5a913236801",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-22",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-22T07:06:06.298Z"
+  },
+  {
+    "_id": "6ab37a5e82d5a5a913240e6e",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-23",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-23T07:06:06.148Z"
+  },
+  {
+    "_id": "6ab37a6e82d5a5a913240e73",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "period": "2026-09-23",
+    "createdAt": "2026-09-23T07:06:22.580Z"
+  },
+  {
+    "_id": "6ab4cbde82d5a5a91324c40d",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-24",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-24T07:06:06.236Z"
+  },
+  {
+    "_id": "6ab61d5e82d5a5a91326101a",
+    "period": "2026-09-25",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-09-25T07:06:06.742Z"
+  },
+  {
+    "_id": "6ab76ede82d5a5a91326b437",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-26",
+    "createdAt": "2026-09-26T07:06:06.188Z"
+  },
+  {
+    "_id": "6ab8c05e82d5a5a9132736d9",
+    "period": "2026-09-27",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-09-27T07:06:06.119Z"
+  },
+  {
+    "_id": "6aba11de82d5a5a91327c0f5",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-28",
+    "createdAt": "2026-09-28T07:06:06.580Z"
+  },
+  {
+    "_id": "6abb635e82d5a5a913289556",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-29",
+    "createdAt": "2026-09-29T07:06:06.335Z"
+  },
+  {
+    "_id": "6abcb4ded85dce41161337a3",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-09-30",
+    "type": "morningBriefing",
+    "createdAt": "2026-09-30T07:06:06.211Z"
+  },
+  {
+    "_id": "6abcb4f5d85dce41161337ad",
+    "ownerId": "global",
+    "period": "2026-09-30",
+    "type": "passportReminder",
+    "createdAt": "2026-09-30T07:06:29.909Z"
+  },
+  {
+    "_id": "6abe065ed85dce411614b279",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-01",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-01T07:06:06.920Z"
+  },
+  {
+    "_id": "6abf57de35eff4770d217aee",
+    "period": "2026-10-02",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-02T07:06:06.156Z"
+  },
+  {
+    "_id": "6ac0a95e35eff4770d24765c",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-03",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-03T07:06:06.119Z"
+  },
+  {
+    "_id": "6ac1fade35eff4770d2534f6",
+    "period": "2026-10-04",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-04T07:06:06.165Z"
+  },
+  {
+    "_id": "6ac34c5e35eff4770d2b317e",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-05",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-05T07:06:06.513Z"
+  },
+  {
+    "_id": "6ac49dde35eff4770d2ce560",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-06",
+    "createdAt": "2026-10-06T07:06:06.061Z"
+  },
+  {
+    "_id": "6ac5ef5d35eff4770d2d61f1",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-07",
+    "createdAt": "2026-10-07T07:06:05.914Z"
+  },
+  {
+    "_id": "6ac5ef6e35eff4770d2d61f9",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "period": "2026-10-07",
+    "createdAt": "2026-10-07T07:06:22.238Z"
+  },
+  {
+    "_id": "6ac740dd4826525c70cd80c4",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-08",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-08T07:06:05.867Z"
+  },
+  {
+    "_id": "6ac8925e4826525c70ce6cd7",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-09",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-09T07:06:05.993Z"
+  },
+  {
+    "_id": "6ac9e3dd4826525c70cf3a80",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-10",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-10T07:06:05.823Z"
+  },
+  {
+    "_id": "6acb355d4826525c70cfd37d",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-11",
+    "createdAt": "2026-10-11T07:06:05.864Z"
+  },
+  {
+    "_id": "6acc86de4826525c70d077df",
+    "type": "morningBriefing",
+    "period": "2026-10-12",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-12T07:06:06.365Z"
+  },
+  {
+    "_id": "6acdd85e4826525c70d128dd",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-13",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-13T07:06:05.999Z"
+  },
+  {
+    "_id": "6acf29dd4826525c70d1ce0e",
+    "type": "morningBriefing",
+    "period": "2026-10-14",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-14T07:06:05.784Z"
+  },
+  {
+    "_id": "6acf29f54826525c70d1ce17",
+    "ownerId": "global",
+    "period": "2026-10-14",
+    "type": "passportReminder",
+    "createdAt": "2026-10-14T07:06:29.012Z"
+  },
+  {
+    "_id": "6ad07b5d4826525c70d292d8",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-15",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-15T07:06:05.888Z"
+  },
+  {
+    "_id": "6ad1ccde4826525c70d3647f",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-16",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-16T07:06:06.099Z"
+  },
+  {
+    "_id": "6ad31e5e4826525c70d5cf19",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-17",
+    "createdAt": "2026-10-17T07:06:06.021Z"
+  },
+  {
+    "_id": "6ad46fde4826525c70d6f2fd",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-18",
+    "createdAt": "2026-10-18T07:06:05.968Z"
+  },
+  {
+    "_id": "6ad5c15e4826525c70d794e9",
+    "type": "morningBriefing",
+    "period": "2026-10-19",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-19T07:06:06.344Z"
+  },
+  {
+    "_id": "6ad712dd4826525c70db565a",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-20",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-20T07:06:05.875Z"
+  },
+  {
+    "_id": "6ad8645e5b67364caa449b91",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-21",
+    "createdAt": "2026-10-21T07:06:06.082Z"
+  },
+  {
+    "_id": "6ad864755b67364caa449b9a",
+    "ownerId": "global",
+    "period": "2026-10-21",
+    "type": "passportReminder",
+    "createdAt": "2026-10-21T07:06:29.807Z"
+  },
+  {
+    "_id": "6ad9b5de5b67364caa45bf74",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-22",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-22T07:06:06.029Z"
+  },
+  {
+    "_id": "6adb075d5b67364caa465f09",
+    "period": "2026-10-23",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-23T07:06:05.835Z"
+  },
+  {
+    "_id": "6adc58dd5b67364caa470500",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-24",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-24T07:06:05.843Z"
+  },
+  {
+    "_id": "6addaa5d5b67364caa47edb2",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-25",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-25T07:06:05.812Z"
+  },
+  {
+    "_id": "6adefbde5b67364caa48937d",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-26",
+    "createdAt": "2026-10-26T07:06:06.181Z"
+  },
+  {
+    "_id": "6ae04d5d5b67364caa493650",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-27",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-27T07:06:05.855Z"
+  },
+  {
+    "_id": "6ae19edf4afddbc7bfa6ce36",
+    "period": "2026-10-28",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-10-28T07:06:07.621Z"
+  },
+  {
+    "_id": "6ae19f0e4afddbc7bfa6ce4f",
+    "period": "2026-10-28",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "createdAt": "2026-10-28T07:06:54.533Z"
+  },
+  {
+    "_id": "6ae2f05d4afddbc7bfa780fe",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-29",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-29T07:06:05.813Z"
+  },
+  {
+    "_id": "6ae441de4afddbc7bfa82e2f",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-30",
+    "createdAt": "2026-10-30T07:06:06.091Z"
+  },
+  {
+    "_id": "6ae5935d19fdad994bede93d",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-10-31",
+    "type": "morningBriefing",
+    "createdAt": "2026-10-31T07:06:05.888Z"
+  },
+  {
+    "_id": "6ae6e4de19fdad994bee96a7",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-11-01",
+    "type": "morningBriefing",
+    "createdAt": "2026-11-01T07:06:06.523Z"
+  },
+  {
+    "_id": "6ae8365e19fdad994bef70a5",
+    "period": "2026-11-02",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "createdAt": "2026-11-02T07:06:06.527Z"
+  },
+  {
+    "_id": "6ae987de19fdad994bf09618",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-11-03",
+    "createdAt": "2026-11-03T07:06:06.115Z"
+  },
+  {
+    "_id": "6aead95e19fdad994bf1c618",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "type": "morningBriefing",
+    "period": "2026-11-04",
+    "createdAt": "2026-11-04T07:06:05.997Z"
+  },
+  {
+    "_id": "6aead96e19fdad994bf1c621",
+    "period": "2026-11-04",
+    "type": "passportReminder",
+    "ownerId": "global",
+    "createdAt": "2026-11-04T07:06:22.506Z"
+  },
+  {
+    "_id": "6aec2ade19fdad994bf28224",
+    "period": "2026-11-05",
+    "type": "morningBriefing",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-11-05T07:06:06.387Z"
+  },
+  {
+    "_id": "6aed7c5e125e1232fe6c4d39",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-11-06",
+    "type": "morningBriefing",
+    "createdAt": "2026-11-06T07:06:06.073Z"
+  },
+  {
+    "_id": "6aeecdde125e1232fe6d00e7",
+    "ownerId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "period": "2026-11-07",
+    "type": "morningBriefing",
+    "createdAt": "2026-11-07T07:06:06.017Z"
+  }
+]

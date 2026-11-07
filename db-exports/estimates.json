@@ -1,0 +1,87 @@
+[
+  {
+    "_id": "6a29664cfb06076f6770306e",
+    "id": "2b077327-f453-43f0-adb8-231a1ed63cf7",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "ownerId": "7c56fdac-2082-447d-a28a-1736d8a0f73c",
+    "petId": "e5d6338e-e59e-49a4-abc8-26a1e5cb1b98",
+    "petName": "Luna",
+    "title": "Intervento Chirurgico",
+    "description": "Sterilizzazione gatto",
+    "items": [
+      {
+        "name": "Visita pre-operatoria",
+        "quantity": 1,
+        "price": 50
+      },
+      {
+        "name": "Intervento chirurgico",
+        "quantity": 1,
+        "price": 180
+      },
+      {
+        "name": "Medicazioni post-op",
+        "quantity": 3,
+        "price": 20
+      }
+    ],
+    "subtotal": 290,
+    "tax": 0,
+    "discount": 0,
+    "totalAmount": 290,
+    "notes": "Include controllo post-operatorio gratuito",
+    "validUntil": "2026-07-10T13:27:40.428739",
+    "status": "expired",
+    "createdAt": "2026-06-10T13:27:40.787Z",
+    "updatedAt": "2026-06-10T13:27:41.585Z",
+    "sentAt": "2026-06-10T13:27:41.585Z",
+    "viewedAt": null,
+    "acceptedAt": null,
+    "declinedAt": null,
+    "followupSent": true,
+    "followupSentAt": "2026-06-15T07:20:52.096Z",
+    "followupViaClinic": true,
+    "expiryReminderSent": true,
+    "expiredAt": "2026-07-11T07:06:04.745Z"
+  },
+  {
+    "_id": "6a296666fb06076f6770306f",
+    "id": "34a906c9-1d76-404b-b233-b605f1cf239b",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "ownerId": "7c56fdac-2082-447d-a28a-1736d8a0f73c",
+    "petId": "e5d6338e-e59e-49a4-abc8-26a1e5cb1b98",
+    "petName": "Luna",
+    "title": "Intervento Chirurgico - AGGIORNATO",
+    "description": "Sterilizzazione gatto",
+    "items": [
+      {
+        "name": "Visita pre-operatoria",
+        "quantity": 1,
+        "price": 50
+      },
+      {
+        "name": "Intervento chirurgico",
+        "quantity": 1,
+        "price": 180
+      },
+      {
+        "name": "Medicazioni post-op",
+        "quantity": 3,
+        "price": 20
+      }
+    ],
+    "subtotal": 290,
+    "tax": 0,
+    "discount": 10,
+    "totalAmount": 280,
+    "notes": "Note aggiornate dal test",
+    "validUntil": "2026-07-10T13:28:05.793407",
+    "status": "accepted",
+    "createdAt": "2026-06-10T13:28:06.114Z",
+    "updatedAt": "2026-06-10T13:28:07.980Z",
+    "sentAt": "2026-06-10T13:28:06.813Z",
+    "viewedAt": null,
+    "acceptedAt": null,
+    "declinedAt": null
+  }
+]

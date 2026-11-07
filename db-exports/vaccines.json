@@ -1,0 +1,82 @@
+[
+  {
+    "_id": "698f0a00dfc5cb1707e2d8bf",
+    "id": "de8f533c-8bb3-420c-b588-0f7ede750ea2",
+    "petId": "e0a0bdbf-6c56-4468-8fda-d3eb73e82ee3",
+    "name": "Rabbia",
+    "date": "2024-06-20",
+    "expiryDate": "2025-06-20",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:24:48.144Z"
+  },
+  {
+    "_id": "698f0a01dfc5cb1707e2d8c3",
+    "id": "41af8bc7-5a71-4dfa-b0d7-74302c833ae5",
+    "petId": "875337e9-fc12-48c7-8cba-305cbb196828",
+    "name": "Trivalente",
+    "date": "2024-05-05",
+    "expiryDate": "2025-05-05",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:24:49.075Z"
+  },
+  {
+    "_id": "698f0a9ddfc5cb1707e2d8c5",
+    "id": "b62e2843-bbcb-4352-9f29-872c065e8020",
+    "petId": "ddfcce83-684e-4862-9590-b4a222a8cfef",
+    "name": "Rabbia",
+    "date": "2024-06-20",
+    "expiryDate": "2025-06-20",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:27:25.602Z"
+  },
+  {
+    "_id": "698f0a9edfc5cb1707e2d8c7",
+    "id": "2519c658-b701-450b-9154-d1326d205a24",
+    "petId": "63f3370b-1d8e-4867-a5ad-9ff4cb85a5f6",
+    "name": "Trivalente",
+    "date": "2024-05-05",
+    "expiryDate": "2025-05-05",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:27:26.163Z"
+  },
+  {
+    "_id": "698f0ab8dfc5cb1707e2d8c9",
+    "id": "d39fee8e-320d-4516-b590-a44ee20b2610",
+    "petId": "7f3ac6d8-8de7-4b48-be6a-d478d7f8e2de",
+    "name": "Rabbia",
+    "date": "2024-06-20",
+    "expiryDate": "2025-06-20",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:27:52.934Z"
+  },
+  {
+    "_id": "698f0ab9dfc5cb1707e2d8cb",
+    "id": "8d77417f-4a8d-4e5f-aa24-aa85ae113989",
+    "petId": "a09dfd56-38c9-49a8-8f37-743ed6bda460",
+    "name": "Trivalente",
+    "date": "2024-05-05",
+    "expiryDate": "2025-05-05",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:27:53.496Z"
+  },
+  {
+    "_id": "698f0afddfc5cb1707e2d8cd",
+    "id": "daf1910d-d24f-4d0c-93f3-d5c0d1250367",
+    "petId": "1ec85a79-57d2-4083-8960-e70e632b6c1c",
+    "name": "Rabbia",
+    "date": "2024-06-20",
+    "expiryDate": "2025-06-20",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:29:01.351Z"
+  },
+  {
+    "_id": "698f0afddfc5cb1707e2d8cf",
+    "id": "c9053b7c-1eff-44eb-85f4-0fdfcb25fcb0",
+    "petId": "9f24d3d6-307a-43d2-9479-e9880310599d",
+    "name": "Trivalente",
+    "date": "2024-05-05",
+    "expiryDate": "2025-05-05",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "createdAt": "2026-02-13T11:29:01.919Z"
+  }
+]

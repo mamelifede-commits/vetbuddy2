@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "69f8b423acf05d5d473b06aa",
+    "id": "b180483a-35ac-49bb-9373-4b7209616606",
+    "planId": "48eae270-17db-41fd-8be3-79de3d0763e1",
+    "planName": "Piano Cucciolo Test",
+    "petId": "e6850cf1-073a-44bb-94a4-44effa4dfc75",
+    "ownerId": "",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "startDate": "2026-05-04T14:58:43.339Z",
+    "completedServices": [
+      {
+        "serviceIndex": 0,
+        "completedAt": "2026-05-04T14:58:43.984Z",
+        "notes": ""
+      }
+    ],
+    "notes": "",
+    "status": "active",
+    "createdAt": "2026-05-04T14:58:43.339Z",
+    "updatedAt": "2026-05-04T14:58:44.093Z"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "6a2140a34a898574831ff8be",
+    "id": "1e344fe7-d91b-47b8-a36d-3fb36878407a",
+    "petId": "e6850cf1-073a-44bb-94a4-44effa4dfc75",
+    "name": "Marco Rossi",
+    "relationship": "Proprietario",
+    "phone": "+39 333 1234567",
+    "email": "marco@email.it",
+    "priority": 1,
+    "visibleOnQr": true,
+    "createdAt": "2026-06-04T09:08:51.306Z"
+  },
+  {
+    "_id": "6a21474be317b4c8a2c021b3",
+    "id": "20ed910b-3d1d-4d5d-a33e-5acb6e9a3221",
+    "petId": "f1f3b7d9-01fe-4955-b6c8-bdf183a62d28",
+    "name": "Contatto Test",
+    "relationship": "Familiare",
+    "phone": "+39 333 1234567",
+    "email": "",
+    "priority": 1,
+    "visibleOnQr": true,
+    "createdAt": "2026-06-04T09:37:15.403Z"
+  },
+  {
+    "_id": "6a217c61ad7211cc748ed71c",
+    "id": "fcf818d0-774d-4524-a0ae-ecc719544423",
+    "petId": "f1f3b7d9-01fe-4955-b6c8-bdf183a62d28",
+    "name": "Test Email Contact",
+    "relationship": "Familiare",
+    "phone": "+39123456789",
+    "email": "testcontact@example.com",
+    "priority": 1,
+    "visibleOnQr": true,
+    "createdAt": "2026-06-04T13:23:45.789Z"
+  }
+]

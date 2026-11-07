@@ -1,0 +1,353 @@
+[
+  {
+    "_id": "6990a271fbdd40f85540554f",
+    "id": "f836f395-64fb-4282-9bfd-236f0e71c8fd",
+    "practiceCode": "VB260214-48C4",
+    "clinicId": null,
+    "patientId": "93b73a3c-d263-4d44-a734-902fec23008f",
+    "patientName": "Rocky",
+    "patientSpecies": "Cane",
+    "patientBreed": "Boxer",
+    "patientAge": "6 anni",
+    "patientWeight": "",
+    "patientMicrochip": "",
+    "ownerId": "a0286f8e-992f-4a70-9725-3467fe76b6a7",
+    "ownerName": "Admin VetBuddy",
+    "ownerPhone": "",
+    "ownerEmail": "info@vetbuddy.it",
+    "clinicName": "",
+    "clinicAddress": "",
+    "clinicPhone": "",
+    "clinicEmail": "",
+    "veterinarianName": "",
+    "veterinarianId": "",
+    "exams": [
+      {
+        "id": "troponina",
+        "name": "Troponina cardiaca I",
+        "category": "cardiologia",
+        "description": "Marcatore danno miocardico",
+        "turnaroundHours": 48,
+        "price": 50
+      }
+    ],
+    "clinicalNotes": "",
+    "urgency": "normal",
+    "labName": "Laboratorio Esterno",
+    "labEmail": "",
+    "sampleType": "",
+    "sampleCollectedAt": "2026-02-14T16:27:29.442Z",
+    "status": "draft",
+    "sentAt": null,
+    "resultsReceivedAt": null,
+    "validatedAt": null,
+    "validatedBy": null,
+    "sharedAt": null,
+    "vetComment": "",
+    "followUpSuggested": false,
+    "followUpAppointmentId": null,
+    "resultFiles": [],
+    "totalPrice": 50,
+    "createdAt": "2026-02-14T16:27:29.442Z",
+    "updatedAt": "2026-02-14T16:27:29.442Z"
+  },
+  {
+    "_id": "6990a2b1fbdd40f855405550",
+    "id": "7fbcb6b9-512c-4db1-8d12-0be01b652b9e",
+    "practiceCode": "VB260214-0FA0",
+    "clinicId": null,
+    "patientId": "93b73a3c-d263-4d44-a734-902fec23008f",
+    "patientName": "Rocky",
+    "patientSpecies": "Cane",
+    "patientBreed": "Boxer",
+    "patientAge": "6 anni",
+    "patientWeight": "",
+    "patientMicrochip": "",
+    "ownerId": "a0286f8e-992f-4a70-9725-3467fe76b6a7",
+    "ownerName": "Admin VetBuddy",
+    "ownerPhone": "",
+    "ownerEmail": "info@vetbuddy.it",
+    "clinicName": "",
+    "clinicAddress": "",
+    "clinicPhone": "",
+    "clinicEmail": "",
+    "veterinarianName": "",
+    "veterinarianId": "",
+    "exams": [
+      {
+        "id": "upc",
+        "name": "Rapporto proteine/creatinina urinarie (UPC)",
+        "category": "routine",
+        "description": "Valutazione proteinuria",
+        "turnaroundHours": 24,
+        "price": 25
+      }
+    ],
+    "clinicalNotes": "",
+    "urgency": "normal",
+    "labName": "Laboratorio Esterno",
+    "labEmail": "",
+    "sampleType": "",
+    "sampleCollectedAt": "2026-02-14T16:28:33.121Z",
+    "status": "sent",
+    "sentAt": "2026-02-14T16:28:33.121Z",
+    "resultsReceivedAt": null,
+    "validatedAt": null,
+    "validatedBy": null,
+    "sharedAt": null,
+    "vetComment": "",
+    "followUpSuggested": false,
+    "followUpAppointmentId": null,
+    "resultFiles": [],
+    "totalPrice": 25,
+    "createdAt": "2026-02-14T16:28:33.121Z",
+    "updatedAt": "2026-02-14T16:28:33.121Z"
+  },
+  {
+    "_id": "69de0e6f0be6a6e29fe5daf3",
+    "id": "05d4a8f0-9128-4dcd-a5a1-ac4d9b48e143",
+    "petId": "e6850cf1-073a-44bb-94a4-44effa4dfc75",
+    "petName": "Max Updated via API",
+    "petSpecies": "dog",
+    "ownerId": "fe7259a1-de59-4450-8618-194278138799",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "veterinarianId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "examCategory": "istologia",
+    "examType": "biopsia",
+    "examName": "Esame Istologico (Biopsia)",
+    "title": "Analisi Esame Istologico (Biopsia)",
+    "clinicalNotes": "",
+    "internalNotes": "",
+    "priority": "urgent",
+    "status": "completed",
+    "sampleCode": "SC-MNYG0URR",
+    "attachments": [],
+    "statusHistory": [
+      {
+        "status": "pending",
+        "note": "Richiesta creata",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T09:52:47.559Z"
+      },
+      {
+        "status": "received",
+        "note": "",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:07:36.518Z"
+      },
+      {
+        "status": "received",
+        "note": "",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:07:38.671Z"
+      },
+      {
+        "status": "in_progress",
+        "note": "",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:07:41.235Z"
+      },
+      {
+        "status": "report_ready",
+        "note": "Referto caricato",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:08:06.664Z"
+      },
+      {
+        "status": "report_ready",
+        "note": "Referto caricato",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:08:17.402Z"
+      },
+      {
+        "status": "completed",
+        "note": "Referto revisionato e inviato al proprietario",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T13:57:27.105Z"
+      }
+    ],
+    "createdAt": "2026-04-14T09:52:47.559Z",
+    "updatedAt": "2026-04-14T13:57:27.105Z",
+    "stuckReportAlertSent": true,
+    "stuckReportAlertSentAt": "2026-06-12T10:06:34.953Z"
+  },
+  {
+    "_id": "69de14e91e4748e2db4efa17",
+    "id": "50905c70-9a57-4fd9-9a22-1cff1f95b387",
+    "petId": "c5c6d306-e43c-4143-8ae3-876aa32fba68",
+    "petName": "Rocky",
+    "petSpecies": "Cane",
+    "ownerId": "b31180b3-122b-47dc-906d-0be560a1e221",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "veterinarianId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "examCategory": "infettive",
+    "examType": "titolazione_anticorpale",
+    "examName": "Titolazione Anticorpale",
+    "title": "Analisi Titolazione Anticorpale",
+    "clinicalNotes": "",
+    "internalNotes": "",
+    "priority": "normal",
+    "status": "report_ready",
+    "sampleCode": "SC-MNYH0DS7",
+    "attachments": [],
+    "statusHistory": [
+      {
+        "status": "pending",
+        "note": "Richiesta creata",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:20:25.159Z"
+      },
+      {
+        "status": "report_ready",
+        "note": "Referto caricato",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T10:21:36.841Z"
+      },
+      {
+        "status": "completed",
+        "note": "Referto revisionato e inviato al proprietario",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T13:56:55.773Z"
+      },
+      {
+        "status": "report_ready",
+        "note": "Referto caricato dal laboratorio - In attesa di revisione clinica",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T14:02:44.858Z"
+      }
+    ],
+    "createdAt": "2026-04-14T10:20:25.159Z",
+    "updatedAt": "2026-04-14T14:02:44.858Z",
+    "delayAlertSent": true,
+    "delayAlertSentAt": "2026-06-12T08:37:22.271Z"
+  },
+  {
+    "_id": "69de41b031dec1f501f74100",
+    "id": "ba12403b-d526-48e3-857d-53dcdb5a2df5",
+    "petId": "f1f3b7d9-01fe-4955-b6c8-bdf183a62d28",
+    "petName": "Max",
+    "petSpecies": "dog",
+    "ownerId": "a2d23500-6580-460f-b095-e3a112932688",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f2a55a460d",
+    "veterinarianId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "examCategory": "ematologia",
+    "examType": "emocromo",
+    "examName": "Emocromo Completo",
+    "title": "Analisi Emocromo Completo",
+    "clinicalNotes": "Controllo di routine annuale",
+    "internalNotes": "",
+    "priority": "normal",
+    "status": "completed",
+    "sampleCode": "SC-DEMO123",
+    "statusHistory": [
+      {
+        "status": "pending",
+        "note": "Richiesta creata",
+        "updatedAt": "2026-04-14T13:31:28.098Z"
+      },
+      {
+        "status": "completed",
+        "note": "Analisi completata",
+        "updatedAt": "2026-04-14T13:31:28.098Z"
+      },
+      {
+        "status": "completed",
+        "note": "Referto revisionato e inviato al proprietario",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-14T14:02:36.885Z"
+      }
+    ],
+    "createdAt": "2026-04-14T13:31:28.098Z",
+    "updatedAt": "2026-04-14T14:02:36.885Z",
+    "stuckReportAlertSent": true,
+    "stuckReportAlertSentAt": "2026-06-12T10:06:35.066Z"
+  },
+  {
+    "_id": "69dfc15ade0959cc95cccc91",
+    "id": "88bc6625-c427-48d0-b4b8-e3ce870b9ef0",
+    "petId": "e6850cf1-073a-44bb-94a4-44effa4dfc75",
+    "petName": "Max Updated via API",
+    "petSpecies": "dog",
+    "ownerId": "fe7259a1-de59-4450-8618-194278138799",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "veterinarianId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "examCategory": "sangue",
+    "examType": "emocromo_completo",
+    "examName": "Emocromo Completo",
+    "title": "Analisi Emocromo Completo",
+    "clinicalNotes": "Paziente con spossatezza",
+    "internalNotes": "",
+    "priority": "normal",
+    "status": "received",
+    "sampleCode": "SC-MO0AB8I6",
+    "attachments": [
+      {
+        "name": "foto_campione.jpg",
+        "type": "image/jpeg",
+        "size": 45000,
+        "url": "data:image/jpeg;base64,/9j/fake"
+      },
+      {
+        "name": "anamnesi.pdf",
+        "type": "application/pdf",
+        "size": 120000,
+        "url": "data:application/pdf;base64,fake"
+      }
+    ],
+    "statusHistory": [
+      {
+        "status": "pending",
+        "note": "Richiesta creata",
+        "updatedBy": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+        "updatedByName": null,
+        "updatedAt": "2026-04-15T16:48:26.574Z"
+      },
+      {
+        "status": "received",
+        "note": "Campione ricevuto",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-15T16:49:33.299Z"
+      },
+      {
+        "status": "in_progress",
+        "note": "Analisi in corso",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-15T16:49:34.289Z"
+      },
+      {
+        "status": "received",
+        "note": "Preventivo: €35.00",
+        "updatedBy": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+        "updatedByName": null,
+        "updatedAt": "2026-04-15T17:14:37.627Z",
+        "quotedPrice": 35
+      }
+    ],
+    "createdAt": "2026-04-15T16:48:26.574Z",
+    "updatedAt": "2026-04-15T17:14:37.627Z",
+    "estimatedDelivery": "24-48 ore",
+    "priceConfirmed": true,
+    "priceConfirmedAt": "2026-04-15T17:14:37.627Z",
+    "quotedPrice": 35,
+    "delayAlertSent": true,
+    "delayAlertSentAt": "2026-06-12T08:37:22.745Z"
+  }
+]

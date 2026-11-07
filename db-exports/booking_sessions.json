@@ -1,0 +1,90 @@
+[
+  {
+    "_id": "69df52beb5b7a41e11c6d455",
+    "id": "2b66dc35-399e-44eb-ba6b-28a3a61a4cc3",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "userId": null,
+    "petId": null,
+    "source": "test",
+    "status": "started",
+    "startedAt": "2026-04-15T08:56:30.794Z"
+  },
+  {
+    "_id": "69df52bfe6e0eaf588b19871",
+    "id": "032e4079-2d2f-40b4-b201-bc4ef17c6394",
+    "completedAt": "2026-04-15T08:56:31.179Z",
+    "status": "completed"
+  },
+  {
+    "_id": "69df52bfe6e0eaf588b19872",
+    "id": "ce300ac7-f210-43dd-aa47-dd5558eb2ca9",
+    "abandonedAt": "2026-04-15T08:56:31.554Z",
+    "status": "abandoned"
+  },
+  {
+    "_id": "69df52e7b5b7a41e11c6d45b",
+    "id": "ae3761c3-fdbb-4c0e-8851-aec46fc8a950",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "userId": null,
+    "petId": null,
+    "source": "test",
+    "status": "started",
+    "startedAt": "2026-04-15T08:57:11.435Z"
+  },
+  {
+    "_id": "69df52e7e6e0eaf588b19880",
+    "id": "5315ed23-cdcf-4aa8-8b9c-0fcac8e98d86",
+    "completedAt": "2026-04-15T08:57:11.794Z",
+    "status": "completed"
+  },
+  {
+    "_id": "69df52e8e6e0eaf588b19881",
+    "id": "6201f6c0-8e46-4e56-8afe-02fa52d02c73",
+    "abandonedAt": "2026-04-15T08:57:12.177Z",
+    "status": "abandoned"
+  },
+  {
+    "_id": "69df532db5b7a41e11c6d462",
+    "id": "b598be36-a262-4660-b1f2-f106b52b5ea0",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "userId": null,
+    "petId": null,
+    "source": "test",
+    "status": "started",
+    "startedAt": "2026-04-15T08:58:21.850Z"
+  },
+  {
+    "_id": "69df532ee6e0eaf588b1997c",
+    "id": "cdcc18f9-7d43-4c70-8526-e1172f060b27",
+    "completedAt": "2026-04-15T08:58:22.214Z",
+    "status": "completed"
+  },
+  {
+    "_id": "69df532ee6e0eaf588b1997d",
+    "id": "37b6b471-37fd-4c34-8839-9455183cc15d",
+    "abandonedAt": "2026-04-15T08:58:22.575Z",
+    "status": "abandoned"
+  },
+  {
+    "_id": "69df536fb5b7a41e11c6d46b",
+    "id": "d45fa468-4dfd-40ba-a716-737423a05323",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "userId": null,
+    "petId": null,
+    "source": "test",
+    "status": "started",
+    "startedAt": "2026-04-15T08:59:27.950Z"
+  },
+  {
+    "_id": "69df5370e6e0eaf588b1998c",
+    "id": "b5926971-6393-484a-b25c-38e6f5b6324f",
+    "completedAt": "2026-04-15T08:59:28.287Z",
+    "status": "completed"
+  },
+  {
+    "_id": "69df5370e6e0eaf588b1998d",
+    "id": "fa7c3982-c8d4-4f4d-b97a-0938d1d56170",
+    "abandonedAt": "2026-04-15T08:59:28.653Z",
+    "status": "abandoned"
+  }
+]

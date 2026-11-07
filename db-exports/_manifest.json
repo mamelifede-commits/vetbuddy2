@@ -1,0 +1,324 @@
+{
+  "exportedAt": "2026-11-07T14:42:16.864Z",
+  "database": "vetbuddy",
+  "collections": [
+    {
+      "name": "staff_tasks",
+      "file": "staff_tasks.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "users",
+      "file": "users.json",
+      "documents": 30,
+      "sizeKB": 27
+    },
+    {
+      "name": "estimates",
+      "file": "estimates.json",
+      "documents": 2,
+      "sizeKB": 2.3
+    },
+    {
+      "name": "lab_requests",
+      "file": "lab_requests.json",
+      "documents": 6,
+      "sizeKB": 11
+    },
+    {
+      "name": "pet_sharing_links",
+      "file": "pet_sharing_links.json",
+      "documents": 2,
+      "sizeKB": 1.6
+    },
+    {
+      "name": "automation_logs",
+      "file": "automation_logs.json",
+      "documents": 226,
+      "sizeKB": 75.5
+    },
+    {
+      "name": "reviews",
+      "file": "reviews.json",
+      "documents": 1,
+      "sizeKB": 0.4
+    },
+    {
+      "name": "pilot_applications",
+      "file": "pilot_applications.json",
+      "documents": 1,
+      "sizeKB": 0.6
+    },
+    {
+      "name": "provisional_profiles",
+      "file": "provisional_profiles.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "prescription_items",
+      "file": "prescription_items.json",
+      "documents": 4,
+      "sizeKB": 1.8
+    },
+    {
+      "name": "vaccines",
+      "file": "vaccines.json",
+      "documents": 8,
+      "sizeKB": 2.6
+    },
+    {
+      "name": "lab_integrations",
+      "file": "lab_integrations.json",
+      "documents": 2,
+      "sizeKB": 1.2
+    },
+    {
+      "name": "documents",
+      "file": "documents.json",
+      "documents": 8,
+      "sizeKB": 858.2
+    },
+    {
+      "name": "whatsapp_logs",
+      "file": "whatsapp_logs.json",
+      "documents": 4,
+      "sizeKB": 1.3
+    },
+    {
+      "name": "rewards",
+      "file": "rewards.json",
+      "documents": 6,
+      "sizeKB": 3.3
+    },
+    {
+      "name": "health_plan_assignments",
+      "file": "health_plan_assignments.json",
+      "documents": 1,
+      "sizeKB": 0.6
+    },
+    {
+      "name": "invitations",
+      "file": "invitations.json",
+      "documents": 1,
+      "sizeKB": 0.5
+    },
+    {
+      "name": "vaccinations",
+      "file": "vaccinations.json",
+      "documents": 6,
+      "sizeKB": 2.7
+    },
+    {
+      "name": "automation_daily_flags",
+      "file": "automation_daily_flags.json",
+      "documents": 170,
+      "sizeKB": 33.6
+    },
+    {
+      "name": "waitlist",
+      "file": "waitlist.json",
+      "documents": 2,
+      "sizeKB": 1.1
+    },
+    {
+      "name": "inventory_movements",
+      "file": "inventory_movements.json",
+      "documents": 3,
+      "sizeKB": 1.2
+    },
+    {
+      "name": "clinic_archive",
+      "file": "clinic_archive.json",
+      "documents": 3,
+      "sizeKB": 1.3
+    },
+    {
+      "name": "pet_passports",
+      "file": "pet_passports.json",
+      "documents": 2,
+      "sizeKB": 1.9
+    },
+    {
+      "name": "inventory",
+      "file": "inventory.json",
+      "documents": 8,
+      "sizeKB": 5
+    },
+    {
+      "name": "previsit_forms",
+      "file": "previsit_forms.json",
+      "documents": 3,
+      "sizeKB": 1.9
+    },
+    {
+      "name": "prescription_audit_events",
+      "file": "prescription_audit_events.json",
+      "documents": 14,
+      "sizeKB": 5.5
+    },
+    {
+      "name": "lab_price_list",
+      "file": "lab_price_list.json",
+      "documents": 8,
+      "sizeKB": 2.8
+    },
+    {
+      "name": "saved_events",
+      "file": "saved_events.json",
+      "documents": 1,
+      "sizeKB": 0.2
+    },
+    {
+      "name": "clinic_invitations",
+      "file": "clinic_invitations.json",
+      "documents": 2,
+      "sizeKB": 0.7
+    },
+    {
+      "name": "previsit_media_chunks",
+      "file": "previsit_media_chunks.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "pets",
+      "file": "pets.json",
+      "documents": 30,
+      "sizeKB": 20.1
+    },
+    {
+      "name": "prescriptions",
+      "file": "prescriptions.json",
+      "documents": 4,
+      "sizeKB": 4.1
+    },
+    {
+      "name": "previsit_media",
+      "file": "previsit_media.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "pet_travel_packs",
+      "file": "pet_travel_packs.json",
+      "documents": 1,
+      "sizeKB": 0.7
+    },
+    {
+      "name": "clinic_lab_connections",
+      "file": "clinic_lab_connections.json",
+      "documents": 2,
+      "sizeKB": 0.7
+    },
+    {
+      "name": "services",
+      "file": "services.json",
+      "documents": 5,
+      "sizeKB": 2.3
+    },
+    {
+      "name": "events",
+      "file": "events.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "owners",
+      "file": "owners.json",
+      "documents": 1,
+      "sizeKB": 0.3
+    },
+    {
+      "name": "appointments",
+      "file": "appointments.json",
+      "documents": 31,
+      "sizeKB": 18
+    },
+    {
+      "name": "feedback",
+      "file": "feedback.json",
+      "documents": 3,
+      "sizeKB": 1.7
+    },
+    {
+      "name": "payment_transactions",
+      "file": "payment_transactions.json",
+      "documents": 28,
+      "sizeKB": 16.4
+    },
+    {
+      "name": "staff",
+      "file": "staff.json",
+      "documents": 1,
+      "sizeKB": 0.5
+    },
+    {
+      "name": "booking_sessions",
+      "file": "booking_sessions.json",
+      "documents": 12,
+      "sizeKB": 2.4
+    },
+    {
+      "name": "health_plans",
+      "file": "health_plans.json",
+      "documents": 2,
+      "sizeKB": 1.8
+    },
+    {
+      "name": "pet_emergency_contacts",
+      "file": "pet_emergency_contacts.json",
+      "documents": 3,
+      "sizeKB": 1.1
+    },
+    {
+      "name": "clinic_analytics_events",
+      "file": "clinic_analytics_events.json",
+      "documents": 32,
+      "sizeKB": 12.6
+    },
+    {
+      "name": "pet_qr_scan_logs",
+      "file": "pet_qr_scan_logs.json",
+      "documents": 9,
+      "sizeKB": 3.2
+    },
+    {
+      "name": "consents",
+      "file": "consents.json",
+      "documents": 0,
+      "sizeKB": 0
+    },
+    {
+      "name": "lab_reports",
+      "file": "lab_reports.json",
+      "documents": 5,
+      "sizeKB": 12546.7
+    },
+    {
+      "name": "treatments",
+      "file": "treatments.json",
+      "documents": 2,
+      "sizeKB": 0.7
+    },
+    {
+      "name": "webhook_logs",
+      "file": "webhook_logs.json",
+      "documents": 4,
+      "sizeKB": 1.3
+    },
+    {
+      "name": "invoices",
+      "file": "invoices.json",
+      "documents": 6,
+      "sizeKB": 10.3
+    },
+    {
+      "name": "messages",
+      "file": "messages.json",
+      "documents": 20,
+      "sizeKB": 8
+    }
+  ]
+}

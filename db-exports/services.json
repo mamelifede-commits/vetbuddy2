@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "698f436a369bb836e4329390",
+    "id": "1e725d09-7bc7-48b2-a66f-17bc505e556a",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Ecografia addominale completa",
+    "description": "Esame ecografico dell'addome per diagnosi patologie interne",
+    "category": "diagnostica",
+    "price": 65,
+    "vatIncluded": true,
+    "duration": 30,
+    "isActive": true,
+    "createdAt": "2026-02-13T15:29:46.289Z",
+    "updatedAt": "2026-02-13T15:29:46.289Z"
+  },
+  {
+    "_id": "698f803bc67c25b320e7e38a",
+    "id": "90bcb4ba-381b-4987-98b6-92290e183596",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Esame istologico",
+    "description": "Analisi istologica di tessuti prelevati mediante biopsia",
+    "category": "laboratorio",
+    "price": 150,
+    "vatIncluded": true,
+    "duration": null,
+    "isActive": true,
+    "createdAt": "2026-02-13T19:49:15.774Z",
+    "updatedAt": "2026-02-13T19:49:15.774Z"
+  },
+  {
+    "_id": "698f803bc67c25b320e7e389",
+    "id": "45469b9a-1e28-4613-9e34-a47d95bf3d2b",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Profilo biochimico avanzato",
+    "description": "Analisi completa funzionalità epatica, renale, pancreatica",
+    "category": "laboratorio",
+    "price": 120,
+    "vatIncluded": true,
+    "duration": 25,
+    "isActive": true,
+    "createdAt": "2026-02-13T19:49:15.774Z",
+    "updatedAt": "2026-02-13T19:49:15.774Z"
+  },
+  {
+    "_id": "698f803bc67c25b320e7e388",
+    "id": "e79bf2e2-6c30-485a-852d-9ab44e7f3f83",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Esame del sangue completo",
+    "description": "Emocromo completo con formula leucocitaria, profilo biochimico base",
+    "category": "laboratorio",
+    "price": 85,
+    "vatIncluded": true,
+    "duration": 20,
+    "isActive": true,
+    "createdAt": "2026-02-13T19:49:15.774Z",
+    "updatedAt": "2026-02-13T19:49:15.774Z"
+  },
+  {
+    "_id": "698f803bc67c25b320e7e38b",
+    "id": "693c7da6-7127-4aaf-9f4e-311857439645",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Citologia",
+    "description": "Esame citologico da ago aspirato o impronta",
+    "category": "laboratorio",
+    "price": 70,
+    "vatIncluded": true,
+    "duration": 15,
+    "isActive": true,
+    "createdAt": "2026-02-13T19:49:15.774Z",
+    "updatedAt": "2026-02-13T19:49:15.774Z"
+  }
+]

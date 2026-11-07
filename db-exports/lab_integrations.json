@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "69de520de6e0eaf588b15271",
+    "labId": "lab-vetlab-milano-001",
+    "apiEndpoint": null,
+    "apiKey": null,
+    "autoSync": false,
+    "createdAt": "2026-04-14T14:41:17.847Z",
+    "examTypeMapping": {},
+    "id": "760edc8b-6388-4b8a-a249-31e87340148a",
+    "integrationType": "webhook",
+    "updatedAt": "2026-04-14T14:41:18.039Z",
+    "updatedBy": "84cbed12-2434-45f1-bf06-63987ffefb21",
+    "webhookSecret": "a169b85b3441fedffc041235a9707dedf1070dff3a7824825d8c60c6262f36e2"
+  },
+  {
+    "_id": "69de52c7e6e0eaf588b152ad",
+    "labId": "b17e3d85-e9fe-4edb-94ec-a2f6f03df16f",
+    "apiEndpoint": null,
+    "apiKey": "vb_lab_64a2a74845b21a2b9344f62a4d3c41cb06b20f737951e02b",
+    "autoSync": true,
+    "createdAt": "2026-04-14T14:44:23.458Z",
+    "examTypeMapping": {
+      "blood_test": "Esame del sangue",
+      "urine_test": "Esame delle urine",
+      "xray": "Radiografia"
+    },
+    "id": "4c7cd069-bc64-4152-b203-1b065c16a8e3",
+    "integrationType": "api",
+    "updatedAt": "2026-04-15T08:22:20.489Z",
+    "updatedBy": "84cbed12-2434-45f1-bf06-63987ffefb21",
+    "webhookSecret": "4ab48d11cdbfe0f5955d7a266cff681859ea04c80f04edef6ccb4c586f9c325e",
+    "isActive": true
+  }
+]

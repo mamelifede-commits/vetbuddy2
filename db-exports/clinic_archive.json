@@ -1,0 +1,41 @@
+[
+  {
+    "_id": "698f19feb16f094377b00c3a",
+    "id": "8505dadb-5ed2-4ffa-ac65-03db4a06537d",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "Protocollo Vaccinazioni 2026",
+    "originalName": "test_protocollo.txt",
+    "category": "protocolli",
+    "description": "Guida alle vaccinazioni consigliate per cani e gatti",
+    "size": 59,
+    "type": "text/plain",
+    "createdAt": "2026-02-13T12:33:01.148Z",
+    "updatedAt": "2026-02-13T12:33:01.148Z"
+  },
+  {
+    "_id": "6990a068271eb92fc3c41d1f",
+    "id": "96c0941c-90f2-446b-8676-32327b5df05a",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "doc-1771065857824.pdf",
+    "originalName": "doc-1771065857824.pdf",
+    "category": "protocolli",
+    "description": "bbb",
+    "size": 540983,
+    "type": "application/pdf",
+    "createdAt": "2026-02-14T16:18:47.991Z",
+    "updatedAt": "2026-02-14T16:18:47.991Z"
+  },
+  {
+    "_id": "6990a085271eb92fc3c41d20",
+    "id": "bafeed11-7744-4227-aa8b-a770478adce8",
+    "clinicId": "30cc3933-244c-44b9-b6f3-b2b6372c6260",
+    "name": "nnn",
+    "originalName": "doc-1771065857824.pdf",
+    "category": "protocolli",
+    "description": "nmmn",
+    "size": 540983,
+    "type": "application/pdf",
+    "createdAt": "2026-02-14T16:19:16.305Z",
+    "updatedAt": "2026-02-14T16:19:16.305Z"
+  }
+]
