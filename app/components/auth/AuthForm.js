@@ -38,8 +38,20 @@ function AuthForm({ mode, setMode, onLogin }) {
   const [labRegistrationComplete, setLabRegistrationComplete] = useState(false);
   const [serviceCatalog, setServiceCatalog] = useState({});
 
-  // Handle mode from parent: register-lab
+  // === Rilascio 0: pilot chiuso ===
+  // Qualsiasi richiesta di passare in modalità "register" o "register-lab"
+  // (anche da vecchi link `?mode=register`) viene normalizzata a "login".
+  // Il codice del form di iscrizione resta nel file ma non è più raggiungibile.
+  const PILOT_CLOSED = true;
   useEffect(() => {
+    if (PILOT_CLOSED && mode !== 'login') {
+      setMode('login');
+    }
+  }, [mode]);
+
+  // Handle mode from parent: register-lab (bypassato se pilot chiuso)
+  useEffect(() => {
+    if (PILOT_CLOSED) return;
     if (mode === 'register-lab') {
       setFormData(prev => ({ ...prev, role: 'lab' }));
       setMode('register');
@@ -236,15 +248,26 @@ function AuthForm({ mode, setMode, onLogin }) {
     <div>
       <div className="text-center space-y-1.5">
         <div className="flex justify-center mb-4"><VetBuddyLogo size={50} showText={true} /></div>
-        <p className="text-sm text-muted-foreground">{mode === 'login' ? 'Accedi al tuo account' : 'Crea un nuovo account'}</p>
+        <p className="text-sm text-muted-foreground">
+          {PILOT_CLOSED
+            ? 'Accesso Team — Pilot chiuso'
+            : (mode === 'login' ? 'Accedi al tuo account' : 'Crea un nuovo account')}
+        </p>
+        {PILOT_CLOSED && (
+          <p className="text-xs text-gray-500 max-w-sm mx-auto pt-1">
+            VetBuddy è in fase pilota. L'accesso è riservato alle persone già autorizzate dal team.
+          </p>
+        )}
       </div>
-      <Tabs value={mode} onValueChange={setMode} className="mt-4">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="login">Accedi</TabsTrigger>
-          <TabsTrigger value="register">Registrati</TabsTrigger>
-        </TabsList>
+      <Tabs value={mode} onValueChange={PILOT_CLOSED ? () => {} : setMode} className="mt-4">
+        {!PILOT_CLOSED && (
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="login">Accedi</TabsTrigger>
+            <TabsTrigger value="register">Registrati</TabsTrigger>
+          </TabsList>
+        )}
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          {mode === 'register' && (
+          {!PILOT_CLOSED && mode === 'register' && (
             <>
               <div>
                 <Label>Sono un...</Label>
@@ -423,15 +446,15 @@ function AuthForm({ mode, setMode, onLogin }) {
             <button type="button" onClick={() => setShowForgotPassword(true)} className="text-sm text-coral-500 hover:underline">Password dimenticata?</button>
           )}
           {error && <p className="text-red-500 text-sm">{error}</p>}
-          <Button type="submit" className={`w-full ${formData.role === 'lab' && mode === 'register' ? 'bg-purple-500 hover:bg-purple-600' : 'bg-coral-500 hover:bg-coral-600'}`} disabled={loading}>
+          <Button type="submit" className={`w-full ${!PILOT_CLOSED && formData.role === 'lab' && mode === 'register' ? 'bg-purple-500 hover:bg-purple-600' : 'bg-coral-500 hover:bg-coral-600'}`} disabled={loading}>
             {loading ? 'Caricamento...' : (
-              mode === 'login' ? 'Accedi' : 
-              formData.role === 'clinic' ? 'Candidati al Pilot' : 
+              PILOT_CLOSED || mode === 'login' ? 'Accedi' :
+              formData.role === 'clinic' ? 'Candidati al Pilot' :
               formData.role === 'lab' ? 'Registra Laboratorio' :
               'Registrati gratis'
             )}
           </Button>
-          {mode === 'register' && (
+          {!PILOT_CLOSED && mode === 'register' && (
             <p className="text-xs text-gray-500 text-center">
               {formData.role === 'clinic' ? 'Ti contatteremo per attivazione e onboarding.' : 
                formData.role === 'lab' ? 'Registrazione gratuita. Approvazione entro 48h.' :

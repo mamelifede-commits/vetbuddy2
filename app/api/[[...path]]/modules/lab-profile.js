@@ -439,7 +439,22 @@ export async function handleLabProfileGet(path, request) {
 
 // ==================== LAB POST HANDLERS ====================
 export async function handleLabProfilePost(path, request, body) {
+    // === Rilascio 0: registrazione pubblica laboratori CHIUSA ===
+    // Nessun laboratorio può più registrarsi dall'esterno (anche con invito).
+    // I laboratori già presenti nel DB continuano ad accedere normalmente.
+    // Nuovi laboratori andranno aggiunti via admin console (Rilascio 0.1).
     if (path === 'labs/register') {
+      return NextResponse.json(
+        {
+          error: 'Registrazioni chiuse',
+          message: 'VetBuddy è in fase pilota. La registrazione dei laboratori è sospesa: l\'accesso è riservato alle strutture già autorizzate dal team.',
+          pilotClosed: true
+        },
+        { status: 403, headers: corsHeaders }
+      );
+    }
+
+    if (path === '__legacy_labs_register__') {
       const { 
         email, password, labName, vatNumber, phone, address, city, province,
         contactPerson, description, specializations, pickupAvailable, pickupDays, pickupHours,

@@ -180,13 +180,13 @@ export default function PublicLabProfilePage() {
                 </Card>
               )}
 
-              {/* CTA */}
+              {/* CTA — Pilot chiuso: solo accesso, niente iscrizione pubblica */}
               <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
                 <CardContent className="p-4 text-center">
-                  <h3 className="font-semibold text-gray-900 mb-2">🏥 Sei una clinica?</h3>
-                  <p className="text-sm text-gray-600 mb-3">Collegati a {lab.name} via VetBuddy per inviare richieste digitali.</p>
-                  <Button onClick={() => window.location.href = '/login?mode=register&role=clinic'} className="bg-blue-500 hover:bg-blue-600 text-white w-full">
-                    Iscrivi la tua clinica
+                  <h3 className="font-semibold text-gray-900 mb-2">🏥 Sei una clinica del pilot?</h3>
+                  <p className="text-sm text-gray-600 mb-3">Accedi per collegarti a {lab.name} e inviare richieste digitali.</p>
+                  <Button onClick={() => window.location.href = '/login'} className="bg-blue-500 hover:bg-blue-600 text-white w-full">
+                    Accedi
                   </Button>
                 </CardContent>
               </Card>

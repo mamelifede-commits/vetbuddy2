@@ -198,6 +198,12 @@ export async function handleAuthGet(path, request) {
       }
       const users = await getCollection('users');
       const userData = await users.findOne({ id: user.id }, { projection: { password: 0 } });
+      // === Rilascio 0: token valido ma utente eliminato → 401 ===
+      // Impedisce che una vecchia sessione tenga aperta una pagina riservata
+      // se l'utente è stato rimosso o disabilitato dal DB.
+      if (!userData) {
+        return NextResponse.json({ error: 'Account non trovato o non più autorizzato' }, { status: 401, headers: corsHeaders });
+      }
       return NextResponse.json(userData, { headers: corsHeaders });
     }
 
@@ -206,8 +212,24 @@ export async function handleAuthGet(path, request) {
 
 // ==================== AUTH POST HANDLERS ====================
 export async function handleAuthPost(path, request, body) {
-    // Register
+    // === Rilascio 0: registrazione pubblica CHIUSA ===
+    // La creazione di account è sospesa durante la fase pilota.
+    // Nessun utente viene creato. Il login per gli utenti esistenti resta attivo.
+    // Riattivabile in futuro con un endpoint admin dedicato (Rilascio 0.1).
     if (path === 'auth/register') {
+      return NextResponse.json(
+        {
+          error: 'Registrazioni chiuse',
+          message: 'VetBuddy è in fase pilota. Le registrazioni pubbliche sono sospese: l\'accesso è riservato alle persone già autorizzate dal team.',
+          pilotClosed: true
+        },
+        { status: 403, headers: corsHeaders }
+      );
+    }
+
+    // Blocco inaccessibile: codice legacy di registrazione tenuto commentato per futura riattivazione via admin console.
+    // Vedi VETBUDDY_ROADMAP.md → Rilascio 0.1.
+    if (path === '__legacy_auth_register__') {
       const { email, password, name, role, clinicName, phone, address, city, vatNumber, website, latitude, longitude, services } = body;
       if (!email || !password || !name || !role) {
         return NextResponse.json({ error: 'Campi obbligatori mancanti' }, { status: 400, headers: corsHeaders });
@@ -806,31 +828,11 @@ export async function handleAuthPost(path, request, body) {
       if (!email || !password) {
         return NextResponse.json({ error: 'Email e password richiesti' }, { status: 400, headers: corsHeaders });
       }
-      
-      // Special admin reset - remove this after setup!
-      if (email === 'info@vetbuddy.it' && password === 'vetbuddy2025!') {
-        const users = await getCollection('users');
-        const admin = await users.findOne({ email: 'info@vetbuddy.it' });
-        if (!admin) {
-          // Create admin
-          const newAdmin = {
-            id: uuidv4(),
-            email: 'info@vetbuddy.it',
-            password: hashPassword('vetbuddy2025!'),
-            name: 'Admin vetbuddy',
-            role: 'admin',
-            createdAt: new Date().toISOString()
-          };
-          await users.insertOne(newAdmin);
-          const token = generateToken({ id: newAdmin.id, email: newAdmin.email, role: 'admin' });
-          return NextResponse.json({ user: { ...newAdmin, password: undefined }, token }, { headers: corsHeaders });
-        } else {
-          // Update password
-          await users.updateOne({ email: 'info@vetbuddy.it' }, { $set: { password: hashPassword('vetbuddy2025!'), role: 'admin' } });
-          const token = generateToken({ id: admin.id, email: admin.email, role: 'admin' });
-          return NextResponse.json({ user: { ...admin, password: undefined }, token }, { headers: corsHeaders });
-        }
-      }
+
+      // === Rilascio 0: backdoor admin hardcoded RIMOSSA ===
+      // Il blocco che creava/resettava `info@vetbuddy.it` con `vetbuddy2025!`
+      // è stato eliminato. Non viene più creato alcun account in fase di login.
+      // Gli admin esistenti nel DB continuano ad accedere normalmente con la loro password.
 
       const users = await getCollection('users');
       const user = await users.findOne({ email });

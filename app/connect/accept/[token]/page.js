@@ -234,18 +234,15 @@ export default function ConnectAcceptPage() {
                 <p className="text-sm text-center text-gray-600 mb-4">
                   Per accettare devi avere un account <strong>{roleLabel}</strong> su VetBuddy.
                 </p>
-                <Button
-                  onClick={() => router.push(`/login?redirect=/connect/accept/${token}&role=${expectedRole}&email=${invite.toEmail}&mode=register`)}
-                  className="w-full bg-coral-500 hover:bg-coral-600 text-white py-6 text-base"
-                >
-                  <UserPlus className="h-5 w-5 mr-2" />Crea account {roleLabel} (gratis)
-                </Button>
+                {/* Rilascio 0: pilot chiuso — solo login, niente creazione account */}
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 text-center">
+                  VetBuddy è in fase pilota: gli account si aprono solo per invito diretto del team.
+                </div>
                 <Button
                   onClick={() => router.push(`/login?redirect=/connect/accept/${token}&email=${invite.toEmail}`)}
-                  variant="outline"
-                  className="w-full py-6 text-base"
+                  className="w-full bg-coral-500 hover:bg-coral-600 text-white py-6 text-base"
                 >
-                  <LogIn className="h-5 w-5 mr-2" />Ho già un account
+                  <LogIn className="h-5 w-5 mr-2" />Accedi con il tuo account
                 </Button>
               </div>
             )}

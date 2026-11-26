@@ -17,21 +17,31 @@ import { ResetPasswordScreen, VerificationScreen } from '@/app/components/auth';
 // Landing
 const ComingSoonLanding = dynamic(() => import('@/app/components/landing/ComingSoonLanding'), { ssr: false });
 const FullLandingPage = dynamic(() => import('@/app/components/landing/FullLandingPage'), { ssr: false });
+const TeamAccessLanding = dynamic(() => import('@/app/components/landing/TeamAccessLanding'), { ssr: false });
 
 // Dashboard shells (estratti in componenti dedicati)
 const ClinicDashboardLayout = dynamic(() => import('@/app/components/clinic/ClinicDashboardLayout'), { ssr: false });
 const OwnerDashboard = dynamic(() => import('@/app/components/owner/OwnerDashboardLayout'), { ssr: false });
 
 // ==================== LANDING PAGE ROUTER ====================
+// Rilascio 0: visitatore non autenticato vede SEMPRE l'Accesso Team.
+// La vecchia landing di marketing (`FullLandingPage`) resta nel codice ma non
+// viene più mostrata agli ospiti; l'accesso al pilot è chiuso.
+// Riattivabile in futuro impostando NEXT_PUBLIC_SHOW_MARKETING_LANDING=true.
 function LandingPage({ onLogin }) {
   const isComingSoon = process.env.NEXT_PUBLIC_COMING_SOON === 'true';
   if (isComingSoon) return <ComingSoonLanding onLogin={onLogin} />;
-  return (
-    <>
-      <FullLandingPage onLogin={onLogin} />
-      <ChatWidget />
-    </>
-  );
+
+  const showMarketing = process.env.NEXT_PUBLIC_SHOW_MARKETING_LANDING === 'true';
+  if (showMarketing) {
+    return (
+      <>
+        <FullLandingPage onLogin={onLogin} />
+        <ChatWidget />
+      </>
+    );
+  }
+  return <TeamAccessLanding onLogin={onLogin} />;
 }
 
 // ==================== MAIN APP ====================

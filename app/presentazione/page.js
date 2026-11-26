@@ -1606,7 +1606,7 @@ export default function BrochurePage() {
 
         <div className="grid grid-cols-4 gap-5 mb-14">
           {[
-            { num: '01', title: 'Registrati', desc: 'Crea il tuo account clinica su vetbuddy.it. Compila il profilo: nome, indirizzo, P.IVA, orari di apertura.' },
+            { num: '01', title: 'Accesso Team', desc: 'VetBuddy è in fase pilota: il team ti contatta e ti attiva l\'account. Non è prevista auto-registrazione pubblica.' },
             { num: '02', title: 'Configura', desc: 'Aggiungi servizi con prezzi e durate. Imposta le disponibilità dell\'agenda per ogni veterinario.' },
             { num: '03', title: 'Invita', desc: 'Invita i tuoi clienti a registrarsi. Possono trovare la clinica tramite il profilo pubblico o il link diretto.' },
             { num: '04', title: 'Parti', desc: 'I clienti prenotano online. Tu gestisci tutto da un\'unica interfaccia. Le automazioni fanno il resto.' },

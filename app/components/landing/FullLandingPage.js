@@ -137,16 +137,16 @@ function FullLandingPage({ onLogin }) {
             VetBuddy collega <strong>cliniche, proprietari e laboratori</strong> in un&apos;unica piattaforma operativa: prenotazioni, promemoria, WhatsApp, referti, Passport, richiami, no-show, follow-up e valore misurabile.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6 flex-wrap">
-            <Button size="lg" className="bg-coral-500 hover:bg-coral-600 text-white px-6 py-6 text-base" onClick={() => window.location.href = '/login?mode=register&role=clinic'}>
+            <Button size="lg" className="bg-coral-500 hover:bg-coral-600 text-white px-6 py-6 text-base" onClick={() => window.location.href = '/login'}>
               Prova gratis <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button variant="outline" size="lg" className="px-6 py-6 text-base border-coral-300 text-coral-700 hover:bg-coral-50" onClick={() => scrollToSection('pilot')}>
               Candidati al Pilot 90 giorni
             </Button>
-            <Button variant="outline" size="lg" className="px-6 py-6 text-base" onClick={() => window.location.href = '/login?mode=register&role=owner'}>
+            <Button variant="outline" size="lg" className="px-6 py-6 text-base" onClick={() => window.location.href = '/login'}>
               Invita la tua clinica
             </Button>
-            <Button variant="outline" size="lg" className="px-6 py-6 text-base" onClick={() => window.location.href = '/login?mode=register&role=lab'}>
+            <Button variant="outline" size="lg" className="px-6 py-6 text-base" onClick={() => window.location.href = '/login'}>
               Diventa laboratorio partner
             </Button>
           </div>
@@ -636,7 +636,7 @@ function FullLandingPage({ onLogin }) {
               <PawPrint className="h-16 w-16 text-coral-400 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">100% Gratuita per il proprietario</h3>
               <p className="text-gray-600 text-sm mb-4">Per sempre, nessun costo nascosto. Il proprietario accede gratis e riceve tutto dalla clinica.</p>
-              <Button className="bg-coral-500 hover:bg-coral-600 text-white" onClick={() => { setAuthMode('register'); setShowAuth(true); }}>Registrati gratis <ArrowRight className="ml-2 h-4 w-4" /></Button>
+              <Button className="bg-coral-500 hover:bg-coral-600 text-white" onClick={() => window.location.href = '/login'}>Accedi <ArrowRight className="ml-2 h-4 w-4" /></Button>
             </div>
           </div>
         </div>
@@ -786,7 +786,7 @@ function FullLandingPage({ onLogin }) {
                     <div key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-green-500 flex-shrink-0" /><span className="text-gray-700">{f}</span></div>
                   ))}
                 </div>
-                <Button variant="outline" className="w-full mt-6" onClick={() => window.location.href = '/login?mode=register&role=clinic'}>Prova gratis Starter</Button>
+                <Button variant="outline" className="w-full mt-6" onClick={() => window.location.href = '/login'}>Prova gratis Starter</Button>
               </CardContent>
             </Card>
 
@@ -808,7 +808,7 @@ function FullLandingPage({ onLogin }) {
                     <div key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-coral-500 flex-shrink-0" /><span className="text-gray-700">{f}</span></div>
                   ))}
                 </div>
-                <Button className="w-full mt-6 bg-coral-500 hover:bg-coral-600 text-white" onClick={() => window.location.href = '/login?mode=register&role=clinic'}>Prova gratis Growth</Button>
+                <Button className="w-full mt-6 bg-coral-500 hover:bg-coral-600 text-white" onClick={() => window.location.href = '/login'}>Prova gratis Growth</Button>
               </CardContent>
             </Card>
 
@@ -850,7 +850,7 @@ function FullLandingPage({ onLogin }) {
                     <div key={i} className="flex items-center gap-2"><Check className="h-4 w-4 text-indigo-500 flex-shrink-0" /><span className="text-gray-700">{f}</span></div>
                   ))}
                 </div>
-                <Button variant="outline" className="w-full mt-6 border-indigo-300 text-indigo-700 hover:bg-indigo-50" onClick={() => window.location.href = '/login?mode=register&role=lab'}>Diventa Partner</Button>
+                <Button variant="outline" className="w-full mt-6 border-indigo-300 text-indigo-700 hover:bg-indigo-50" onClick={() => window.location.href = '/login'}>Diventa Partner</Button>
               </CardContent>
             </Card>
 
@@ -1052,9 +1052,9 @@ function FullLandingPage({ onLogin }) {
             Cliniche, proprietari e laboratori. Tutti collegati. <strong>Provala gratis. Poi scegli il piano più adatto.</strong>
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
-            <Button size="lg" className="bg-white text-coral-600 hover:bg-gray-100 px-6" onClick={() => window.location.href = '/login?mode=register&role=clinic'}>Prova gratis (Clinica)</Button>
+            <Button size="lg" className="bg-white text-coral-600 hover:bg-gray-100 px-6" onClick={() => window.location.href = '/login'}>Prova gratis (Clinica)</Button>
             <Button size="lg" className="bg-white/15 backdrop-blur border-2 border-white text-white hover:bg-white/25 px-6" onClick={() => scrollToSection('pilot')}>Candidati al Pilot 90gg</Button>
-            <Button size="lg" className="bg-white/15 backdrop-blur border-2 border-white text-white hover:bg-white/25 px-6" onClick={() => window.location.href = '/login?mode=register&role=owner'}>Invita la tua clinica</Button>
+            <Button size="lg" className="bg-white/15 backdrop-blur border-2 border-white text-white hover:bg-white/25 px-6" onClick={() => window.location.href = '/login'}>Invita la tua clinica</Button>
           </div>
         </div>
       </section>

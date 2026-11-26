@@ -276,19 +276,13 @@ export default function DirectoryPage() {
           </TabsContent>
         </Tabs>
 
-        {/* Footer CTA */}
+        {/* Footer CTA — Pilot chiuso: nessun "iscriviti", solo accesso per gli autorizzati */}
         <div className="mt-12 text-center bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-          <h3 className="text-xl font-bold text-gray-900 mb-2">Non trovi la tua clinica o laboratorio?</h3>
-          <p className="text-gray-600 text-sm mb-4">Invitali a unirsi alla rete VetBuddy. È gratis per provare.</p>
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Fai già parte del pilot?</h3>
+          <p className="text-gray-600 text-sm mb-4">VetBuddy è in fase pilota: l'accesso è riservato alle persone già autorizzate dal team.</p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center">
-            <Button onClick={() => window.location.href = '/login?mode=register&role=owner'} className="bg-coral-500 hover:bg-coral-600 text-white">
-              Invita la tua clinica
-            </Button>
-            <Button onClick={() => window.location.href = '/login?mode=register&role=clinic'} variant="outline">
-              Sono una clinica → Iscriviti
-            </Button>
-            <Button onClick={() => window.location.href = '/login?mode=register&role=lab'} variant="outline">
-              Sono un laboratorio → Iscriviti
+            <Button onClick={() => window.location.href = '/login'} className="bg-coral-500 hover:bg-coral-600 text-white">
+              Accedi
             </Button>
           </div>
         </div>

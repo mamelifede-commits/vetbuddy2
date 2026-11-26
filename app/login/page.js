@@ -6,6 +6,8 @@ import NewBrandLogo from '@/app/components/shared/NewBrandLogo';
 import api from '@/app/lib/api';
 
 export default function LoginPage() {
+  // === Rilascio 0: pilot chiuso — forza sempre modalità login ===
+  // Il parametro URL ?mode=register o ?mode=register-lab (vecchi link) viene ignorato.
   const [mode, setMode] = useState('login');
   const [checking, setChecking] = useState(true);
 
@@ -21,6 +23,20 @@ export default function LoginPage() {
         });
     } else {
       setChecking(false);
+    }
+  }, []);
+
+  // Se arriva da un vecchio link con `?mode=register`, lo normalizziamo:
+  // la modalità rimane 'login' e il parametro URL viene rimosso dalla barra.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') && params.get('mode') !== 'login') {
+      params.delete('mode');
+      params.delete('role');
+      const qs = params.toString();
+      const newUrl = window.location.pathname + (qs ? '?' + qs : '');
+      window.history.replaceState({}, '', newUrl);
     }
   }, []);
 
@@ -52,10 +68,10 @@ export default function LoginPage() {
 
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8">
           <h1 className="text-xl font-bold text-gray-900 mb-1">
-            {mode === 'login' ? 'Accedi a VetBuddy' : 'Registrati su VetBuddy'}
+            Accedi a VetBuddy
           </h1>
           <p className="text-sm text-gray-500 mb-5">
-            {mode === 'login' ? 'Inserisci le tue credenziali per accedere alla piattaforma.' : 'Crea il tuo account gratuito in pochi secondi.'}
+            Inserisci le tue credenziali per accedere al pilot.
           </p>
           <AuthForm mode={mode} setMode={setMode} onLogin={handleLogin} />
         </div>

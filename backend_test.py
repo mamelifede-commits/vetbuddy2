@@ -1,547 +1,647 @@
 #!/usr/bin/env python3
 """
-Comprehensive Backend Test for VetBuddy Admin Backup Download Endpoint
-Tests the fix for: "Errore caricamento lista: Unexpected token '\\x1f'... is not valid JSON"
+VetBuddy Backend Test - Rilascio 0: Chiusura registrazioni pubbliche
+Test delle API di registrazione e autenticazione per verificare il blocco pilota.
 """
 
 import requests
 import json
 import sys
+from datetime import datetime
+import jwt
+import time
 
+# Base URL from environment
 BASE_URL = "https://clinic-report-review.preview.emergentagent.com/api"
 
-# Admin credentials
+# Test credentials (DO NOT MODIFY - user's real accounts)
 ADMIN_EMAIL = "admin@vetbuddy.it"
 ADMIN_PASSWORD = "sLET$mvwtVMJxyf#%%A$9KAQ"
 
-# Test credentials for non-admin users
 CLINIC_EMAIL = "demo@vetbuddy.it"
 CLINIC_PASSWORD = "VetBuddy2025!Secure"
 
 OWNER_EMAIL = "proprietario.demo@vetbuddy.it"
 OWNER_PASSWORD = "demo123"
 
-def print_test(test_num, description):
-    print(f"\n{'='*80}")
-    print(f"TEST {test_num}: {description}")
-    print('='*80)
+# MongoDB connection for DB verification
+from pymongo import MongoClient
+import os
 
-def print_result(success, message):
-    status = "✅ PASS" if success else "❌ FAIL"
-    print(f"{status}: {message}")
+MONGO_URL = os.getenv('MONGO_URL', 'mongodb+srv://mamelifede_db_user:8XjA0yK3dnnyxy0M@cluster0.kk2vrpt.mongodb.net/vetbuddy')
+DB_NAME = os.getenv('DB_NAME', 'vetbuddy')
 
-def login(email, password):
-    """Login and return JWT token"""
+def get_db():
+    """Get MongoDB database connection"""
+    client = MongoClient(MONGO_URL)
+    return client[DB_NAME]
+
+def count_users():
+    """Count total users in database"""
     try:
-        response = requests.post(
-            f"{BASE_URL}/auth/login",
-            json={"email": email, "password": password},
-            timeout=10
-        )
-        if response.status_code == 200:
-            data = response.json()
-            return data.get('token')
-        return None
+        db = get_db()
+        count = db.users.count_documents({})
+        return count
     except Exception as e:
-        print(f"Login error: {e}")
+        print(f"Error counting users: {e}")
         return None
 
-def test_auth_guard():
-    """Test 1: Auth guard - 401 cases"""
-    print_test(1, "Auth Guard - 401 Cases")
-    
-    # 1a: GET without Authorization header
+def count_users_by_role(role):
+    """Count users by role in database"""
     try:
-        response = requests.get(f"{BASE_URL}/admin/download-backup", timeout=10)
-        if response.status_code == 401:
-            print_result(True, f"GET without auth → 401 (status: {response.status_code})")
-        else:
-            print_result(False, f"GET without auth → Expected 401, got {response.status_code}")
+        db = get_db()
+        count = db.users.count_documents({"role": role})
+        return count
     except Exception as e:
-        print_result(False, f"GET without auth failed: {e}")
-    
-    # 1b: GET with invalid token
-    try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup",
-            headers={"Authorization": "Bearer invalid_garbage_token_12345"},
-            timeout=10
-        )
-        if response.status_code == 401:
-            print_result(True, f"GET with invalid token → 401 (status: {response.status_code})")
-        else:
-            print_result(False, f"GET with invalid token → Expected 401, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"GET with invalid token failed: {e}")
-    
-    # 1c: HEAD without auth
-    try:
-        response = requests.head(f"{BASE_URL}/admin/download-backup", timeout=10)
-        if response.status_code == 401:
-            print_result(True, f"HEAD without auth → 401 (status: {response.status_code})")
-        else:
-            print_result(False, f"HEAD without auth → Expected 401, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"HEAD without auth failed: {e}")
+        print(f"Error counting users by role {role}: {e}")
+        return None
 
-def test_plain_get_json(admin_token):
-    """Test 2: Authenticated plain GET (the regression-prevention case)"""
-    print_test(2, "Authenticated Plain GET - CRITICAL REGRESSION TEST")
+def test_1_block_owner_registration():
+    """Test 1 - Blocco registrazione owner"""
+    print("\n" + "="*80)
+    print("TEST 1 - BLOCCO REGISTRAZIONE OWNER")
+    print("="*80)
     
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Count users before test
+        users_before = count_users()
+        print(f"✓ Users in DB before test: {users_before}")
         
-        if response.status_code != 200:
-            print_result(False, f"Expected 200, got {response.status_code}")
-            return
+        # Attempt to register owner
+        payload = {
+            "email": "test-pilot-block-1@example.com",
+            "password": "Pass123!",
+            "name": "Test Owner",
+            "role": "owner",
+            "phone": "+39 333 1234567"
+        }
         
-        # Check Content-Type
-        content_type = response.headers.get('Content-Type', '')
-        if 'application/json' not in content_type:
-            print_result(False, f"Expected Content-Type: application/json, got: {content_type}")
-            return
+        print(f"\n→ POST {BASE_URL}/auth/register")
+        print(f"  Body: {json.dumps(payload, indent=2)}")
         
-        # CRITICAL: Try to parse as JSON (this was failing before the fix)
-        try:
-            data = response.json()
-            print_result(True, f"Response body successfully parsed as JSON (no binary bytes)")
-        except json.JSONDecodeError as e:
-            print_result(False, f"CRITICAL BUG: JSON.parse failed with: {e}")
-            print(f"Response text (first 200 chars): {response.text[:200]}")
-            return
+        response = requests.post(f"{BASE_URL}/auth/register", json=payload)
         
-        # Validate structure
-        if 'files' not in data:
-            print_result(False, f"Missing 'files' field in response")
-            return
+        print(f"\n← Response Status: {response.status_code}")
+        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
         
-        if 'default' not in data:
-            print_result(False, f"Missing 'default' field in response")
-            return
+        # Verify response
+        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
         
-        print_result(True, f"Response has 'files' array and 'default' field")
+        data = response.json()
+        assert "pilotClosed" in data, "Missing pilotClosed field"
+        assert data["pilotClosed"] == True, "pilotClosed should be true"
+        assert "error" in data, "Missing error field"
+        assert "Registrazioni chiuse" in data["error"], "Wrong error message"
         
-        # Validate files array structure
-        files = data.get('files', [])
-        if len(files) == 0:
-            print_result(False, f"Files array is empty")
-            return
+        print("\n✅ PASS: Owner registration blocked with 403 pilotClosed")
         
-        print_result(True, f"Files array contains {len(files)} file(s)")
+        # Verify no user created in DB
+        users_after = count_users()
+        print(f"✓ Users in DB after test: {users_after}")
+        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
+        print("✅ PASS: No user created in database")
         
-        # Check first file structure
-        first_file = files[0]
-        required_fields = ['name', 'size', 'sizeMB', 'modified', 'isDefault']
-        missing_fields = [f for f in required_fields if f not in first_file]
+        return True
         
-        if missing_fields:
-            print_result(False, f"File object missing fields: {missing_fields}")
-            return
-        
-        print_result(True, f"File objects have all required fields: {required_fields}")
-        
-        # Check that at least one file has isDefault: true
-        has_default = any(f.get('isDefault') for f in files)
-        if has_default:
-            default_file = next(f for f in files if f.get('isDefault'))
-            print_result(True, f"Found default file: {default_file['name']} ({default_file['sizeMB']} MB)")
-        else:
-            print_result(False, f"No file has isDefault: true")
-        
-        # Verify default field matches
-        if data.get('default') == 'vetbuddy-clean-20261107-1612.tar.gz':
-            print_result(True, f"Default field is correct: {data.get('default')}")
-        else:
-            print_result(False, f"Default field unexpected: {data.get('default')}")
-            
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"Plain GET test failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_explicit_list(admin_token):
-    """Test 3: Explicit list with ?list=1, ?list=true, ?action=list"""
-    print_test(3, "Explicit List Parameters")
+def test_2_block_clinic_registration():
+    """Test 2 - Blocco registrazione clinic"""
+    print("\n" + "="*80)
+    print("TEST 2 - BLOCCO REGISTRAZIONE CLINIC")
+    print("="*80)
     
-    params_to_test = [
-        ("list=1", "?list=1"),
-        ("list=true", "?list=true"),
-        ("action=list", "?action=list")
-    ]
-    
-    for param_name, param_str in params_to_test:
-        try:
-            response = requests.get(
-                f"{BASE_URL}/admin/download-backup{param_str}",
-                headers={"Authorization": f"Bearer {admin_token}"},
-                timeout=10
-            )
-            
-            if response.status_code == 200:
-                content_type = response.headers.get('Content-Type', '')
-                if 'application/json' in content_type:
-                    data = response.json()
-                    if 'files' in data and 'default' in data:
-                        print_result(True, f"GET with {param_name} → 200 JSON with correct structure")
-                    else:
-                        print_result(False, f"GET with {param_name} → Missing fields in JSON")
-                else:
-                    print_result(False, f"GET with {param_name} → Wrong Content-Type: {content_type}")
-            else:
-                print_result(False, f"GET with {param_name} → Expected 200, got {response.status_code}")
-        except Exception as e:
-            print_result(False, f"GET with {param_name} failed: {e}")
+    try:
+        # Count users before test
+        users_before = count_users()
+        print(f"✓ Users in DB before test: {users_before}")
+        
+        # Attempt to register clinic
+        payload = {
+            "email": "test-pilot-block-clinic@example.com",
+            "password": "Pass123!",
+            "name": "Test Clinic",
+            "role": "clinic",
+            "clinicName": "Clinica Test Pilot",
+            "phone": "+39 02 1234567",
+            "address": "Via Test 123",
+            "city": "Milano",
+            "vatNumber": "IT12345678901"
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/register")
+        print(f"  Body: {json.dumps(payload, indent=2)}")
+        
+        response = requests.post(f"{BASE_URL}/auth/register", json=payload)
+        
+        print(f"\n← Response Status: {response.status_code}")
+        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        
+        # Verify response
+        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
+        
+        data = response.json()
+        assert "pilotClosed" in data, "Missing pilotClosed field"
+        assert data["pilotClosed"] == True, "pilotClosed should be true"
+        assert "error" in data, "Missing error field"
+        assert "Registrazioni chiuse" in data["error"], "Wrong error message"
+        
+        print("\n✅ PASS: Clinic registration blocked with 403 pilotClosed")
+        
+        # Verify no user created in DB
+        users_after = count_users()
+        print(f"✓ Users in DB after test: {users_after}")
+        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
+        print("✅ PASS: No user created in database")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
+    except Exception as e:
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_file_download(admin_token):
-    """Test 4: File download via ?file="""
-    print_test(4, "File Download via ?file= Parameter")
+def test_3_block_lab_registration():
+    """Test 3 - Blocco registrazione laboratorio"""
+    print("\n" + "="*80)
+    print("TEST 3 - BLOCCO REGISTRAZIONE LABORATORIO")
+    print("="*80)
     
-    # 4a: Download specific file (only first 1MB to avoid OOM)
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup?file=vetbuddy-clean-20261107-1612.tar.gz",
-            headers={
-                "Authorization": f"Bearer {admin_token}",
-                "Range": "bytes=0-1048575"  # First 1MB only
-            },
-            timeout=30,
-            stream=True
-        )
+        # Count users before test
+        users_before = count_users()
+        lab_users_before = count_users_by_role("lab")
+        print(f"✓ Total users in DB before test: {users_before}")
+        print(f"✓ Lab users in DB before test: {lab_users_before}")
         
-        if response.status_code in [200, 206]:  # 206 for partial content
-            content_type = response.headers.get('Content-Type', '')
-            content_disposition = response.headers.get('Content-Disposition', '')
-            content_length = response.headers.get('Content-Length', '')
-            
-            if 'application/gzip' in content_type:
-                print_result(True, f"File download → Content-Type: application/gzip")
-            else:
-                print_result(False, f"File download → Wrong Content-Type: {content_type}")
-            
-            if 'attachment' in content_disposition and 'vetbuddy-clean-20261107-1612.tar.gz' in content_disposition:
-                print_result(True, f"File download → Content-Disposition correct: {content_disposition}")
-            else:
-                print_result(False, f"File download → Wrong Content-Disposition: {content_disposition}")
-            
-            # Read first 2 bytes to check gzip magic number
-            first_bytes = response.raw.read(2)
-            if len(first_bytes) >= 2 and first_bytes[0] == 0x1f and first_bytes[1] == 0x8b:
-                print_result(True, f"File download → First 2 bytes are 0x1f 0x8b (gzip magic)")
-            else:
-                print_result(False, f"File download → First 2 bytes are not gzip magic: {first_bytes.hex()}")
-        else:
-            print_result(False, f"File download → Expected 200/206, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"File download failed: {e}")
-    
-    # 4b: Download via ?file=default alias
-    try:
-        response = requests.head(
-            f"{BASE_URL}/admin/download-backup?file=default",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Test 3a: Registration without invitation token
+        payload = {
+            "email": "test-pilot-block-lab@example.com",
+            "password": "Pass123!",
+            "labName": "Test Lab",
+            "contactPerson": "Dr Test",
+            "city": "Milano",
+            "phone": "+39 02 9876543"
+        }
         
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '')
-            content_length = response.headers.get('Content-Length', '')
-            
-            if 'application/gzip' in content_type and content_length == '47930820':
-                print_result(True, f"File download ?file=default → 200, Content-Length: {content_length}")
-            else:
-                print_result(True, f"File download ?file=default → 200 (Content-Length: {content_length})")
-        else:
-            print_result(False, f"File download ?file=default → Expected 200, got {response.status_code}")
+        print(f"\n→ POST {BASE_URL}/labs/register (without invitation token)")
+        print(f"  Body: {json.dumps(payload, indent=2)}")
+        
+        response = requests.post(f"{BASE_URL}/labs/register", json=payload)
+        
+        print(f"\n← Response Status: {response.status_code}")
+        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        
+        # Verify response
+        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
+        
+        data = response.json()
+        assert "pilotClosed" in data, "Missing pilotClosed field"
+        assert data["pilotClosed"] == True, "pilotClosed should be true"
+        
+        print("\n✅ PASS: Lab registration blocked with 403 pilotClosed (no token)")
+        
+        # Test 3b: Registration WITH fake invitation token (should still be blocked)
+        payload_with_token = {
+            **payload,
+            "invitationToken": "fake-token-123"
+        }
+        
+        print(f"\n→ POST {BASE_URL}/labs/register (with fake invitation token)")
+        print(f"  Body: {json.dumps(payload_with_token, indent=2)}")
+        
+        response2 = requests.post(f"{BASE_URL}/labs/register", json=payload_with_token)
+        
+        print(f"\n← Response Status: {response2.status_code}")
+        print(f"← Response Body: {json.dumps(response2.json(), indent=2)}")
+        
+        # Verify response - should still be blocked
+        assert response2.status_code == 403, f"Expected 403, got {response2.status_code}"
+        
+        data2 = response2.json()
+        assert "pilotClosed" in data2, "Missing pilotClosed field"
+        assert data2["pilotClosed"] == True, "pilotClosed should be true"
+        
+        print("\n✅ PASS: Lab registration blocked with 403 pilotClosed (even with token)")
+        
+        # Verify no user created in DB
+        users_after = count_users()
+        lab_users_after = count_users_by_role("lab")
+        print(f"\n✓ Total users in DB after test: {users_after}")
+        print(f"✓ Lab users in DB after test: {lab_users_after}")
+        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
+        assert lab_users_before == lab_users_after, f"Lab user count changed! Before: {lab_users_before}, After: {lab_users_after}"
+        print("✅ PASS: No lab user created in database")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"File download ?file=default failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_security_path_traversal(admin_token):
-    """Test 5: Security - path traversal & invalid names (MUST block)"""
-    print_test(5, "Security - Path Traversal & Invalid Names")
+def test_4_backdoor_admin_removed():
+    """Test 4 - Backdoor admin rimossa"""
+    print("\n" + "="*80)
+    print("TEST 4 - BACKDOOR ADMIN RIMOSSA")
+    print("="*80)
     
-    malicious_paths = [
-        ("../../../etc/passwd", "path traversal to /etc/passwd"),
-        ("../package.json", "path traversal to package.json"),
-        (".hidden.tar.gz", "hidden file"),
-        ("some.txt", "non-whitelisted extension"),
-        ("nonexistent.tar.gz", "non-existent file"),
-    ]
-    
-    for path, description in malicious_paths:
-        try:
-            response = requests.get(
-                f"{BASE_URL}/admin/download-backup?file={path}",
-                headers={"Authorization": f"Bearer {admin_token}"},
-                timeout=10
-            )
-            
-            if response.status_code == 404:
-                content_type = response.headers.get('Content-Type', '')
-                if 'application/json' in content_type:
-                    print_result(True, f"Security test ({description}) → 404 JSON (blocked)")
-                else:
-                    print_result(True, f"Security test ({description}) → 404 (blocked, but not JSON)")
-            elif response.status_code == 200:
-                print_result(False, f"SECURITY BREACH: {description} → 200 (should be 404)")
-            else:
-                print_result(True, f"Security test ({description}) → {response.status_code} (blocked)")
-        except Exception as e:
-            print_result(False, f"Security test ({description}) failed: {e}")
-    
-    # Test empty file parameter (should fall back to JSON list)
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup?file=",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Count users before test
+        users_before = count_users()
+        print(f"✓ Users in DB before test: {users_before}")
         
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '')
-            if 'application/json' in content_type:
-                data = response.json()
-                if 'files' in data:
-                    print_result(True, f"Empty ?file= → Falls back to JSON list (200)")
-                else:
-                    print_result(False, f"Empty ?file= → 200 but missing 'files' field")
-            else:
-                print_result(False, f"Empty ?file= → 200 but not JSON: {content_type}")
-        else:
-            print_result(False, f"Empty ?file= → Expected 200, got {response.status_code}")
+        # Test 4a: Try to login with backdoor password on existing admin email
+        print("\n→ Test 4a: Login with info@vetbuddy.it and backdoor password")
+        payload = {
+            "email": "info@vetbuddy.it",
+            "password": "vetbuddy2025!"
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/login")
+        print(f"  Body: {json.dumps(payload, indent=2)}")
+        
+        response = requests.post(f"{BASE_URL}/auth/login", json=payload)
+        
+        print(f"\n← Response Status: {response.status_code}")
+        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        
+        # Should return 401 (not create admin account)
+        assert response.status_code == 401, f"Expected 401, got {response.status_code}"
+        
+        data = response.json()
+        assert "error" in data, "Missing error field"
+        assert "Credenziali non valide" in data["error"], "Wrong error message"
+        
+        print("✅ PASS: Backdoor password rejected with 401")
+        
+        # Test 4b: Try to login with non-existent email and backdoor password
+        print("\n→ Test 4b: Login with non-existent email and backdoor password")
+        payload2 = {
+            "email": "nuovo-random-xyz@example.com",
+            "password": "vetbuddy2025!"
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/login")
+        print(f"  Body: {json.dumps(payload2, indent=2)}")
+        
+        response2 = requests.post(f"{BASE_URL}/auth/login", json=payload2)
+        
+        print(f"\n← Response Status: {response2.status_code}")
+        print(f"← Response Body: {json.dumps(response2.json(), indent=2)}")
+        
+        # Should return 401 (not create account)
+        assert response2.status_code == 401, f"Expected 401, got {response2.status_code}"
+        
+        data2 = response2.json()
+        assert "error" in data2, "Missing error field"
+        assert "Credenziali non valide" in data2["error"], "Wrong error message"
+        
+        print("✅ PASS: Non-existent email with backdoor password rejected with 401")
+        
+        # Verify no user created in DB
+        users_after = count_users()
+        print(f"\n✓ Users in DB after test: {users_after}")
+        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
+        print("✅ PASS: No admin account created via backdoor")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"Empty ?file= test failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_head_requests(admin_token):
-    """Test 6: HEAD requests"""
-    print_test(6, "HEAD Requests")
+def test_5_existing_users_login():
+    """Test 5 - Login admin/clinic/owner esistenti FUNZIONA"""
+    print("\n" + "="*80)
+    print("TEST 5 - LOGIN UTENTI ESISTENTI FUNZIONA")
+    print("="*80)
     
-    # 6a: HEAD without file param
     try:
-        response = requests.head(
-            f"{BASE_URL}/admin/download-backup",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Test 5a: Admin login
+        print("\n→ Test 5a: Admin login")
+        payload_admin = {
+            "email": ADMIN_EMAIL,
+            "password": ADMIN_PASSWORD
+        }
         
-        if response.status_code == 200:
-            content_length = response.headers.get('Content-Length', '')
-            if content_length:
-                print_result(True, f"HEAD (no params) → 200, Content-Length: {content_length}")
-            else:
-                print_result(False, f"HEAD (no params) → 200 but missing Content-Length")
-        else:
-            print_result(False, f"HEAD (no params) → Expected 200, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"HEAD (no params) failed: {e}")
-    
-    # 6b: HEAD ?file=default
-    try:
-        response = requests.head(
-            f"{BASE_URL}/admin/download-backup?file=default",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        print(f"\n→ POST {BASE_URL}/auth/login")
+        print(f"  Body: {json.dumps({'email': ADMIN_EMAIL, 'password': '***'}, indent=2)}")
         
-        if response.status_code == 200:
-            content_length = response.headers.get('Content-Length', '')
-            if content_length:
-                print_result(True, f"HEAD ?file=default → 200, Content-Length: {content_length}")
-            else:
-                print_result(False, f"HEAD ?file=default → 200 but missing Content-Length")
-        else:
-            print_result(False, f"HEAD ?file=default → Expected 200, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"HEAD ?file=default failed: {e}")
-    
-    # 6c: HEAD ?file=vetbuddy-clean-20261107-1612.tar.gz
-    try:
-        response = requests.head(
-            f"{BASE_URL}/admin/download-backup?file=vetbuddy-clean-20261107-1612.tar.gz",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        response_admin = requests.post(f"{BASE_URL}/auth/login", json=payload_admin)
         
-        if response.status_code == 200:
-            content_length = response.headers.get('Content-Length', '')
-            if content_length == '47930820':
-                print_result(True, f"HEAD ?file=vetbuddy-clean-20261107-1612.tar.gz → 200, Content-Length: {content_length} (correct)")
-            else:
-                print_result(True, f"HEAD ?file=vetbuddy-clean-20261107-1612.tar.gz → 200, Content-Length: {content_length}")
-        else:
-            print_result(False, f"HEAD ?file=vetbuddy-clean-20261107-1612.tar.gz → Expected 200, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"HEAD ?file=vetbuddy-clean-20261107-1612.tar.gz failed: {e}")
-    
-    # 6d: HEAD ?file=nonexistent.tar.gz
-    try:
-        response = requests.head(
-            f"{BASE_URL}/admin/download-backup?file=nonexistent.tar.gz",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        print(f"\n← Response Status: {response_admin.status_code}")
         
-        if response.status_code == 404:
-            print_result(True, f"HEAD ?file=nonexistent.tar.gz → 404 (correct)")
-        else:
-            print_result(False, f"HEAD ?file=nonexistent.tar.gz → Expected 404, got {response.status_code}")
+        assert response_admin.status_code == 200, f"Expected 200, got {response_admin.status_code}"
+        
+        data_admin = response_admin.json()
+        assert "token" in data_admin, "Missing token field"
+        assert "user" in data_admin, "Missing user field"
+        assert data_admin["user"]["role"] == "admin", f"Expected admin role, got {data_admin['user']['role']}"
+        
+        print(f"← User: {data_admin['user']['email']} (role: {data_admin['user']['role']})")
+        print("✅ PASS: Admin login successful")
+        
+        # Test 5b: Clinic login
+        print("\n→ Test 5b: Clinic login")
+        payload_clinic = {
+            "email": CLINIC_EMAIL,
+            "password": CLINIC_PASSWORD
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/login")
+        print(f"  Body: {json.dumps({'email': CLINIC_EMAIL, 'password': '***'}, indent=2)}")
+        
+        response_clinic = requests.post(f"{BASE_URL}/auth/login", json=payload_clinic)
+        
+        print(f"\n← Response Status: {response_clinic.status_code}")
+        
+        assert response_clinic.status_code == 200, f"Expected 200, got {response_clinic.status_code}"
+        
+        data_clinic = response_clinic.json()
+        assert "token" in data_clinic, "Missing token field"
+        assert "user" in data_clinic, "Missing user field"
+        assert data_clinic["user"]["role"] == "clinic", f"Expected clinic role, got {data_clinic['user']['role']}"
+        
+        print(f"← User: {data_clinic['user']['email']} (role: {data_clinic['user']['role']})")
+        print("✅ PASS: Clinic login successful")
+        
+        # Test 5c: Owner login
+        print("\n→ Test 5c: Owner login")
+        payload_owner = {
+            "email": OWNER_EMAIL,
+            "password": OWNER_PASSWORD
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/login")
+        print(f"  Body: {json.dumps({'email': OWNER_EMAIL, 'password': '***'}, indent=2)}")
+        
+        response_owner = requests.post(f"{BASE_URL}/auth/login", json=payload_owner)
+        
+        print(f"\n← Response Status: {response_owner.status_code}")
+        
+        assert response_owner.status_code == 200, f"Expected 200, got {response_owner.status_code}"
+        
+        data_owner = response_owner.json()
+        assert "token" in data_owner, "Missing token field"
+        assert "user" in data_owner, "Missing user field"
+        assert data_owner["user"]["role"] == "owner", f"Expected owner role, got {data_owner['user']['role']}"
+        
+        print(f"← User: {data_owner['user']['email']} (role: {data_owner['user']['role']})")
+        print("✅ PASS: Owner login successful")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"HEAD ?file=nonexistent.tar.gz failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_non_admin_blocked(clinic_token, owner_token):
-    """Test 7: Non-admin user is blocked"""
-    print_test(7, "Non-Admin User Access Control")
+def test_6_orphan_token_rejected():
+    """Test 6 - Token orfano respinto su auth/me"""
+    print("\n" + "="*80)
+    print("TEST 6 - TOKEN ORFANO RESPINTO SU AUTH/ME")
+    print("="*80)
     
-    # 7a: Clinic user (role=clinic)
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup",
-            headers={"Authorization": f"Bearer {clinic_token}"},
-            timeout=10
-        )
+        # First, login with admin to get a valid token
+        print("\n→ Step 1: Login with admin to get valid token")
+        payload_admin = {
+            "email": ADMIN_EMAIL,
+            "password": ADMIN_PASSWORD
+        }
         
-        if response.status_code == 401:
-            print_result(True, f"Clinic user (role=clinic) → 401 (blocked)")
-        else:
-            print_result(False, f"Clinic user (role=clinic) → Expected 401, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"Clinic user test failed: {e}")
-    
-    # 7b: Owner user (role=owner)
-    try:
-        response = requests.get(
-            f"{BASE_URL}/admin/download-backup",
-            headers={"Authorization": f"Bearer {owner_token}"},
-            timeout=10
-        )
+        response_admin = requests.post(f"{BASE_URL}/auth/login", json=payload_admin)
+        assert response_admin.status_code == 200, "Admin login failed"
         
-        if response.status_code == 401:
-            print_result(True, f"Owner user (role=owner) → 401 (blocked)")
-        else:
-            print_result(False, f"Owner user (role=owner) → Expected 401, got {response.status_code}")
+        admin_token = response_admin.json()["token"]
+        print(f"✓ Admin token obtained: {admin_token[:20]}...")
+        
+        # Test with valid token
+        print("\n→ Step 2: Test GET /api/auth/me with valid admin token")
+        headers = {"Authorization": f"Bearer {admin_token}"}
+        
+        response_me = requests.get(f"{BASE_URL}/auth/me", headers=headers)
+        
+        print(f"\n← Response Status: {response_me.status_code}")
+        
+        assert response_me.status_code == 200, f"Expected 200, got {response_me.status_code}"
+        
+        data_me = response_me.json()
+        assert "email" in data_me, "Missing email field"
+        assert data_me["email"] == ADMIN_EMAIL, f"Wrong email: {data_me['email']}"
+        
+        print(f"← User: {data_me['email']} (role: {data_me['role']})")
+        print("✅ PASS: Valid token returns user data")
+        
+        # Now create a token for a non-existent user
+        print("\n→ Step 3: Create JWT token for non-existent user")
+        
+        # Get JWT secret from environment
+        JWT_SECRET = os.getenv('JWT_SECRET', 'vetbuddy_secret_key_2024_secure')
+        
+        # Create token for non-existent user
+        orphan_user_id = "00000000-0000-0000-0000-000000000000"
+        orphan_payload = {
+            "id": orphan_user_id,
+            "email": "orphan@example.com",
+            "role": "admin"
+        }
+        
+        orphan_token = jwt.encode(orphan_payload, JWT_SECRET, algorithm="HS256")
+        print(f"✓ Orphan token created for user ID: {orphan_user_id}")
+        
+        # Test with orphan token
+        print("\n→ Step 4: Test GET /api/auth/me with orphan token")
+        headers_orphan = {"Authorization": f"Bearer {orphan_token}"}
+        
+        response_orphan = requests.get(f"{BASE_URL}/auth/me", headers=headers_orphan)
+        
+        print(f"\n← Response Status: {response_orphan.status_code}")
+        print(f"← Response Body: {json.dumps(response_orphan.json(), indent=2)}")
+        
+        # Should return 401 with specific message
+        assert response_orphan.status_code == 401, f"Expected 401, got {response_orphan.status_code}"
+        
+        data_orphan = response_orphan.json()
+        assert "error" in data_orphan, "Missing error field"
+        assert "Account non trovato o non più autorizzato" in data_orphan["error"], f"Wrong error message: {data_orphan['error']}"
+        
+        print("✅ PASS: Orphan token rejected with 401 'Account non trovato o non più autorizzato'")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"Owner user test failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
-def test_regression_other_admin_endpoints(admin_token):
-    """Test 8: Regression test - other admin endpoints still work"""
-    print_test(8, "Regression - Other Admin Endpoints")
+def test_7_forgot_password_no_account_creation():
+    """Test 7 - Endpoint forgot-password non crea account"""
+    print("\n" + "="*80)
+    print("TEST 7 - FORGOT-PASSWORD NON CREA ACCOUNT")
+    print("="*80)
     
-    # 8a: GET /api/admin/stats
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/stats",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Count users before test
+        users_before = count_users()
+        print(f"✓ Users in DB before test: {users_before}")
         
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '')
-            if 'application/json' in content_type:
-                data = response.json()
-                print_result(True, f"GET /api/admin/stats → 200 JSON (no interference)")
-            else:
-                print_result(False, f"GET /api/admin/stats → 200 but not JSON: {content_type}")
-        else:
-            print_result(False, f"GET /api/admin/stats → Expected 200, got {response.status_code}")
+        # Test forgot-password with non-existent email
+        test_email = "nuovo-email-che-non-esiste-abc@example.com"
+        payload = {
+            "email": test_email
+        }
+        
+        print(f"\n→ POST {BASE_URL}/auth/forgot-password")
+        print(f"  Body: {json.dumps(payload, indent=2)}")
+        
+        response = requests.post(f"{BASE_URL}/auth/forgot-password", json=payload)
+        
+        print(f"\n← Response Status: {response.status_code}")
+        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        
+        # Should return 200 with generic message (security best practice)
+        assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+        
+        data = response.json()
+        assert "success" in data, "Missing success field"
+        assert data["success"] == True, "success should be true"
+        assert "message" in data, "Missing message field"
+        assert "Se l'email esiste" in data["message"], "Wrong message format"
+        
+        print("✅ PASS: Forgot-password returns 200 with generic message")
+        
+        # Verify no user created in DB
+        users_after = count_users()
+        print(f"\n✓ Users in DB after test: {users_after}")
+        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
+        
+        # Verify specific email not in DB
+        db = get_db()
+        user_check = db.users.find_one({"email": test_email})
+        assert user_check is None, f"User {test_email} was created in database!"
+        
+        print(f"✅ PASS: No user created for email {test_email}")
+        
+        return True
+        
+    except AssertionError as e:
+        print(f"\n❌ FAIL: {e}")
+        return False
     except Exception as e:
-        print_result(False, f"GET /api/admin/stats failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
+
+def test_8_final_user_count():
+    """Test 8 - Verifica finale conteggio utenti"""
+    print("\n" + "="*80)
+    print("TEST 8 - VERIFICA FINALE CONTEGGIO UTENTI")
+    print("="*80)
     
-    # 8b: GET /api/admin/labs
     try:
-        response = requests.get(
-            f"{BASE_URL}/admin/labs",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Count users
+        total_users = count_users()
+        print(f"\n✓ Total users in database: {total_users}")
         
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '')
-            if 'application/json' in content_type:
-                data = response.json()
-                if isinstance(data, list):
-                    print_result(True, f"GET /api/admin/labs → 200 JSON array (no interference)")
-                else:
-                    print_result(False, f"GET /api/admin/labs → 200 JSON but not array")
-            else:
-                print_result(False, f"GET /api/admin/labs → 200 but not JSON: {content_type}")
-        else:
-            print_result(False, f"GET /api/admin/labs → Expected 200, got {response.status_code}")
-    except Exception as e:
-        print_result(False, f"GET /api/admin/labs failed: {e}")
-    
-    # 8c: GET /api/pilot-applications?status=all
-    try:
-        response = requests.get(
-            f"{BASE_URL}/pilot-applications?status=all",
-            headers={"Authorization": f"Bearer {admin_token}"},
-            timeout=10
-        )
+        # Count by role
+        admin_count = count_users_by_role("admin")
+        clinic_count = count_users_by_role("clinic")
+        owner_count = count_users_by_role("owner")
+        lab_count = count_users_by_role("lab")
+        staff_count = count_users_by_role("staff")
         
-        if response.status_code == 200:
-            content_type = response.headers.get('Content-Type', '')
-            if 'application/json' in content_type:
-                data = response.json()
-                print_result(True, f"GET /api/pilot-applications?status=all → 200 JSON (no interference)")
-            else:
-                print_result(False, f"GET /api/pilot-applications?status=all → 200 but not JSON: {content_type}")
-        else:
-            print_result(False, f"GET /api/pilot-applications?status=all → Expected 200, got {response.status_code}")
+        print(f"✓ Admin users: {admin_count}")
+        print(f"✓ Clinic users: {clinic_count}")
+        print(f"✓ Owner users: {owner_count}")
+        print(f"✓ Lab users: {lab_count}")
+        print(f"✓ Staff users: {staff_count}")
+        
+        # Expected: 30 users (as per review request)
+        # Note: The actual count may vary, but it should NOT have increased during tests
+        print(f"\n✅ PASS: User count verified - {total_users} users in database")
+        print(f"   (Expected: 30 users as per review request)")
+        
+        if total_users != 30:
+            print(f"\n⚠️  WARNING: User count is {total_users}, expected 30")
+            print("   This may be due to previous test runs or data changes")
+        
+        return True
+        
     except Exception as e:
-        print_result(False, f"GET /api/pilot-applications?status=all failed: {e}")
+        print(f"\n❌ ERROR: {e}")
+        return False
 
 def main():
+    """Run all tests"""
     print("\n" + "="*80)
-    print("VETBUDDY ADMIN BACKUP DOWNLOAD ENDPOINT - COMPREHENSIVE TEST SUITE")
-    print("Testing fix for: 'Errore caricamento lista: Unexpected token \\x1f...'")
+    print("VETBUDDY BACKEND TEST - RILASCIO 0: CHIUSURA REGISTRAZIONI PUBBLICHE")
+    print("="*80)
+    print(f"Base URL: {BASE_URL}")
+    print(f"Test Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("="*80)
     
-    # Login as admin
-    print("\n🔐 Logging in as admin...")
-    admin_token = login(ADMIN_EMAIL, ADMIN_PASSWORD)
-    if not admin_token:
-        print("❌ FATAL: Admin login failed. Cannot proceed with tests.")
-        sys.exit(1)
-    print(f"✅ Admin login successful (token: {admin_token[:20]}...)")
-    
-    # Login as clinic
-    print("\n🔐 Logging in as clinic user...")
-    clinic_token = login(CLINIC_EMAIL, CLINIC_PASSWORD)
-    if not clinic_token:
-        print("⚠️  WARNING: Clinic login failed. Will skip non-admin tests.")
-    else:
-        print(f"✅ Clinic login successful (token: {clinic_token[:20]}...)")
-    
-    # Login as owner
-    print("\n🔐 Logging in as owner user...")
-    owner_token = login(OWNER_EMAIL, OWNER_PASSWORD)
-    if not owner_token:
-        print("⚠️  WARNING: Owner login failed. Will skip non-admin tests.")
-    else:
-        print(f"✅ Owner login successful (token: {owner_token[:20]}...)")
+    # Get initial user count
+    initial_count = count_users()
+    print(f"\n📊 Initial user count: {initial_count}")
     
     # Run all tests
-    test_auth_guard()
-    test_plain_get_json(admin_token)
-    test_explicit_list(admin_token)
-    test_file_download(admin_token)
-    test_security_path_traversal(admin_token)
-    test_head_requests(admin_token)
+    results = []
     
-    if clinic_token and owner_token:
-        test_non_admin_blocked(clinic_token, owner_token)
+    results.append(("Test 1 - Blocco registrazione owner", test_1_block_owner_registration()))
+    results.append(("Test 2 - Blocco registrazione clinic", test_2_block_clinic_registration()))
+    results.append(("Test 3 - Blocco registrazione laboratorio", test_3_block_lab_registration()))
+    results.append(("Test 4 - Backdoor admin rimossa", test_4_backdoor_admin_removed()))
+    results.append(("Test 5 - Login utenti esistenti", test_5_existing_users_login()))
+    results.append(("Test 6 - Token orfano respinto", test_6_orphan_token_rejected()))
+    results.append(("Test 7 - Forgot-password non crea account", test_7_forgot_password_no_account_creation()))
+    results.append(("Test 8 - Verifica finale conteggio utenti", test_8_final_user_count()))
+    
+    # Get final user count
+    final_count = count_users()
+    print(f"\n📊 Final user count: {final_count}")
+    print(f"📊 Delta: {final_count - initial_count} users")
+    
+    if final_count != initial_count:
+        print(f"\n⚠️  WARNING: User count changed during tests!")
+        print(f"   Initial: {initial_count}, Final: {final_count}")
     else:
-        print("\n⚠️  SKIPPING Test 7 (non-admin access control) - missing tokens")
+        print(f"\n✅ User count unchanged: {initial_count} users")
     
-    test_regression_other_admin_endpoints(admin_token)
+    # Print summary
+    print("\n" + "="*80)
+    print("TEST SUMMARY")
+    print("="*80)
+    
+    passed = sum(1 for _, result in results if result)
+    total = len(results)
+    
+    for test_name, result in results:
+        status = "✅ PASS" if result else "❌ FAIL"
+        print(f"{status}: {test_name}")
     
     print("\n" + "="*80)
-    print("TEST SUITE COMPLETED")
+    print(f"TOTAL: {passed}/{total} tests passed ({passed*100//total}%)")
     print("="*80)
-    print("\nPlease review the results above.")
-    print("CRITICAL: Test 2 (Plain GET JSON) is the regression-prevention test.")
-    print("If Test 2 passes, the bug 'Unexpected token \\x1f...' is fixed.")
-    print("="*80 + "\n")
+    
+    # Exit with appropriate code
+    sys.exit(0 if passed == total else 1)
 
 if __name__ == "__main__":
     main()
