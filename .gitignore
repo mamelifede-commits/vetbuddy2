@@ -113,3 +113,23 @@ node_modules/@next/swc-linux-arm64-gnu/next-swc.linux-arm64-gnu.node
 node_modules/@next/swc-linux-arm64-musl/next-swc.linux-arm64-musl.node
 .next/cache/webpack/server-production/0.pack
 .next/cache/webpack/client-production/0.pack
+
+# ===== VetBuddy Rilascio 0 — Test/credentials cleanup =====
+# Memory folder: contiene test_credentials.md, matrici di test con password demo
+memory/
+!memory/.gitkeep
+
+# File Python di test che contengono password demo hardcoded
+backend_*.py
+*_test.py
+test_*.py
+*_backend_test.py
+rev_prescriptions*.py
+lab_payment_test.py
+pet_management_test.py
+stripe_backend_test.py
+
+# Log test agent
+test_result.md
+test_output.log
+*.test.log
