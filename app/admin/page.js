@@ -161,6 +161,40 @@ export default function AdminPage() {
   
   // Admin tabs & new sections state
   const [activeAdminTab, setActiveAdminTab] = useState('candidature');
+
+  // === Rilascio 0: Accesso Pilot ===
+  const [pilotUsers, setPilotUsers] = useState([]);
+  const [pilotStats, setPilotStats] = useState({ total: 0, authorized: 0, notAuthorized: 0 });
+  const [pilotLoading, setPilotLoading] = useState(false);
+  const [pilotTogglingId, setPilotTogglingId] = useState(null);
+  const [pilotError, setPilotError] = useState('');
+
+  const loadPilotAccess = async () => {
+    setPilotLoading(true);
+    setPilotError('');
+    try {
+      const res = await api.get('admin/pilot-access');
+      setPilotUsers(res.users || []);
+      setPilotStats(res.stats || { total: 0, authorized: 0, notAuthorized: 0 });
+    } catch (e) {
+      setPilotError(e.message || 'Errore caricamento');
+    } finally {
+      setPilotLoading(false);
+    }
+  };
+
+  const togglePilotAuthorized = async (userId, newValue) => {
+    setPilotTogglingId(userId);
+    setPilotError('');
+    try {
+      await api.post('admin/pilot-access', { userId, pilotAuthorized: newValue });
+      await loadPilotAccess();
+    } catch (e) {
+      setPilotError(e.message || 'Errore aggiornamento');
+    } finally {
+      setPilotTogglingId(null);
+    }
+  };
   const [platformStats, setPlatformStats] = useState(null);
   const [labStats, setLabStats] = useState(null);
   const [labs, setLabs] = useState([]);
@@ -245,6 +279,7 @@ export default function AdminPage() {
     if (activeAdminTab === 'piattaforma') loadPlatformStats();
     if (activeAdminTab === 'laboratori') loadLabData();
     if (activeAdminTab === 'stripe') loadStripeData();
+    if (activeAdminTab === 'pilot-access') loadPilotAccess();
   }, [activeAdminTab, isAuthenticated]);
 
   const handleApprove = async () => {
@@ -411,8 +446,9 @@ export default function AdminPage() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         <Tabs value={activeAdminTab} onValueChange={setActiveAdminTab}>
-          <TabsList className="grid grid-cols-4 w-full max-w-xl mb-6">
+          <TabsList className="grid grid-cols-5 w-full max-w-3xl mb-6">
             <TabsTrigger value="candidature" className="flex items-center gap-1.5"><Building2 className="h-4 w-4" />Candidature</TabsTrigger>
+            <TabsTrigger value="pilot-access" className="flex items-center gap-1.5"><Lock className="h-4 w-4" />Accesso Pilot</TabsTrigger>
             <TabsTrigger value="laboratori" className="flex items-center gap-1.5"><FlaskConical className="h-4 w-4" />Laboratori</TabsTrigger>
             <TabsTrigger value="piattaforma" className="flex items-center gap-1.5"><BarChart3 className="h-4 w-4" />Piattaforma</TabsTrigger>
             <TabsTrigger value="stripe" className="flex items-center gap-1.5"><CreditCard className="h-4 w-4" />Stripe</TabsTrigger>
@@ -534,6 +570,99 @@ export default function AdminPage() {
           </div>
         )}
       </TabsContent>
+
+          {/* ========== TAB: ACCESSO PILOT (Rilascio 0) ========== */}
+          <TabsContent value="pilot-access">
+            <div className="space-y-4">
+              <Card className="border-coral-200 bg-coral-50/40">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Lock className="h-5 w-5 text-coral-500" />Accesso Pilot</CardTitle>
+                  <CardDescription>
+                    Solo gli utenti con <strong>Autorizzato = Sì</strong> possono fare login su VetBuddy. Revocare l'autorizzazione termina anche le sessioni già aperte al prossimo API call. Il tuo stesso account non può essere revocato da qui (autoprotezione).
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500">Totale utenti</div>
+                      <div className="text-2xl font-bold">{pilotStats.total}</div>
+                    </div>
+                    <div className="bg-green-50 rounded-lg p-3 border border-green-200">
+                      <div className="text-xs text-green-700">Autorizzati</div>
+                      <div className="text-2xl font-bold text-green-700">{pilotStats.authorized}</div>
+                    </div>
+                    <div className="bg-amber-50 rounded-lg p-3 border border-amber-200">
+                      <div className="text-xs text-amber-700">Non autorizzati</div>
+                      <div className="text-2xl font-bold text-amber-700">{pilotStats.notAuthorized}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Button size="sm" variant="outline" onClick={loadPilotAccess} disabled={pilotLoading}>
+                      <RefreshCw className={`h-4 w-4 mr-1 ${pilotLoading ? 'animate-spin' : ''}`} />Ricarica
+                    </Button>
+                    {pilotError && <span className="text-sm text-red-600">⚠ {pilotError}</span>}
+                  </div>
+                  <div className="bg-white rounded-lg border overflow-hidden">
+                    <table className="w-full text-sm">
+                      <thead className="bg-gray-50 text-xs uppercase text-gray-600">
+                        <tr>
+                          <th className="px-3 py-2 text-left">Email</th>
+                          <th className="px-3 py-2 text-left">Nome / Struttura</th>
+                          <th className="px-3 py-2 text-left">Ruolo</th>
+                          <th className="px-3 py-2 text-center">Autorizzato</th>
+                          <th className="px-3 py-2 text-center">Azione</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pilotLoading && pilotUsers.length === 0 && (
+                          <tr><td colSpan={5} className="px-3 py-8 text-center text-gray-400">Caricamento…</td></tr>
+                        )}
+                        {!pilotLoading && pilotUsers.length === 0 && (
+                          <tr><td colSpan={5} className="px-3 py-8 text-center text-gray-400">Nessun utente</td></tr>
+                        )}
+                        {pilotUsers.map(u => {
+                          const isAuth = u.pilotAuthorized === true;
+                                const isSelf = u.email === ADMIN_EMAIL;
+                          const toggling = pilotTogglingId === u.id;
+                          return (
+                            <tr key={u.id} className="border-t">
+                              <td className="px-3 py-2 font-mono text-xs break-all">{u.email}</td>
+                              <td className="px-3 py-2">{u.clinicName || u.labName || u.name || '—'}</td>
+                              <td className="px-3 py-2">
+                                <Badge variant="outline" className="text-xs">{u.role}</Badge>
+                              </td>
+                              <td className="px-3 py-2 text-center">
+                                {isAuth ? (
+                                  <Badge className="bg-green-500 hover:bg-green-500">Sì</Badge>
+                                ) : (
+                                  <Badge variant="outline" className="border-amber-300 text-amber-700">No</Badge>
+                                )}
+                              </td>
+                              <td className="px-3 py-2 text-center">
+                                {isSelf ? (
+                                  <span className="text-xs text-gray-400">tu stesso</span>
+                                ) : (
+                                  <Button
+                                    size="sm"
+                                    variant={isAuth ? 'outline' : 'default'}
+                                    disabled={toggling}
+                                    className={isAuth ? '' : 'bg-coral-500 hover:bg-coral-600 text-white'}
+                                    onClick={() => togglePilotAuthorized(u.id, !isAuth)}
+                                  >
+                                    {toggling ? <RefreshCw className="h-3 w-3 animate-spin" /> : isAuth ? 'Revoca' : 'Autorizza'}
+                                  </Button>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
 
           {/* ========== TAB: LABORATORI ========== */}
           <TabsContent value="laboratori">

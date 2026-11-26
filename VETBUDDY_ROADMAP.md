@@ -29,46 +29,66 @@ nessuna modifica distruttiva al DB; nessun cambio di listino/ruoli/piani attivi.
 
 ---
 
-## Rilascio 0 — Chiusura registrazioni pubbliche ✅ COMPLETATO
+## Rilascio 0 — Chiusura registrazioni pubbliche + Pilot Gate ✅ COMPLETATO (in attesa pubblicazione)
 
 **Obiettivo:** su `vetbuddy.it` nessuno può più creare un account dall'esterno;
-chi esiste nel DB continua a fare login con il proprio ruolo.
+solo gli utenti con `pilotAuthorized === true` possono accedere.
+Chi viene revocato esce al prossimo API call, anche con sessione già aperta.
 
-### Esito test automatici backend (deep testing agent, 2026-11-26)
-**8/8 PASSED. Delta DB utenti: 0 (30 → 30). Nessun side effect.**
+### 🚨 Problema di sicurezza trovato (serve la pubblicazione per chiuderlo)
 
-1. 🟢 `POST /api/auth/register` (owner) → 403 `pilotClosed`, utente non creato
-2. 🟢 `POST /api/auth/register` (clinic) → 403 `pilotClosed`, utente non creato
-3. 🟢 `POST /api/labs/register` → 403 `pilotClosed` anche con `invitationToken`, lab non creato
-4. 🟢 Backdoor `info@vetbuddy.it / vetbuddy2025!` → 401 "Credenziali non valide", nessun account creato/resettato
-5. 🟢 Login admin/clinic/owner esistenti → 200 con token corretto
-6. 🟢 JWT valido su utente inesistente → 401 "Account non trovato o non più autorizzato"
-7. 🟢 `POST /api/auth/forgot-password` su email inesistente → 200 generico, utente non creato
-8. 🟢 Conteggio utenti pre/post test: 30 → 30 (delta 0)
+Verificando la versione distribuita su `www.vetbuddy.it`, la vecchia scorciatoia
+di login è **ancora attiva** sul server live: `POST /api/auth/login` con le
+credenziali hardcoded restituisce HTTP 200 + token admin per `info@vetbuddy.it`.
+Pubblicare Rilascio 0 chiude la vulnerabilità e revoca contemporaneamente
+l'accesso di quell'account (nessuno con `pilotAuthorized !== true` passa).
 
-### Esito visivo frontend (screenshot verificati)
-- 🟢 Mobile iPhone (390×844) e desktop (1920×800): landing non autenticata mostra logo + badge "Pilot chiuso" + "Accesso Team" + testo pilot + pulsante "Accedi". Titolo non tagliato.
-- 🟢 `/login` mostra SOLO il tab Accedi, niente "Registrati" visibile
-- 🟢 Vecchio link `/login?mode=register&role=clinic` → URL normalizzato, mostra solo email + password + "Password dimenticata"
-- 🟢 Nessun campo di iscrizione (ruolo, Nome Clinica, P.IVA, Nome laboratorio...) raggiungibile dall'UI
+### Esito test automatici backend (deep testing agent)
 
-### Stato finale (aggiornato al termine di questo rilascio)
+**FASE 1 (chiusura registrazioni)** — 8/8 PASSED (delta DB 0)
+**FASE 2 (pilotAuthorized gate)** — 25/26 PASSED (unico fallimento: `GET /api/data/pets` 404 → path inesistente, non legato al gate)
 
-| Elemento | Stato | Note |
-|---|---|---|
-| Landing `/` non autenticata → "Accesso Team" (logo, titolo, testo pilot, "Accedi") | 🟢 | `TeamAccessLanding.js`, mobile‑first iPhone |
-| `AuthForm`: tab "Registrati" rimossa, form di iscrizione nascosto | 🟢 | Solo il tab "Accedi" resta |
-| Parametro URL legacy `?mode=register` → ignorato, mostra login | 🟢 | `login/page.js` normalizza |
-| `POST /api/auth/register` → 403 + messaggio pilot | 🟢 | `auth.js` server-side block |
-| `POST /api/labs/register` → 403 + messaggio pilot | 🟢 | `lab-profile.js` server-side block |
-| Backdoor admin hardcoded (`info@vetbuddy.it / vetbuddy2025!`) rimossa | 🟢 | `auth.js` — l'utente admin esistente non viene toccato |
-| CTA "Registrati" su `FullLandingPage`, `/presentazione`, `/directory`, `/laboratorio/[slug]`, `/connect/accept/[token]` → "Accedi" o rimosse | 🟢 | 12+ pulsanti aggiornati |
-| Password dimenticata e verifica email **NON** creano account | 🟢 | Verificato: solo update di utenti esistenti |
-| `auth/me` con token di utente eliminato → 401 | 🟢 | Fix sicurezza aggiuntivo |
+Testato con utenti fittizi `__pilot_qa__*` cancellati al termine:
+1. 🟢 `POST /api/auth/register` (owner & clinic) → 403 `pilotClosed`
+2. 🟢 `POST /api/labs/register` → 403 anche con `invitationToken`
+3. 🟢 Backdoor hardcoded rimossa + commento cancellato
+4. 🟢 Login con `pilotAuthorized:true` → 200 con token e ruolo corretto
+5. 🟢 Login con `pilotAuthorized:false` → 403 `pilotRevoked`, nessun token
+6. 🟢 Login con campo `pilotAuthorized` assente (undefined) → 403 `pilotRevoked`
+7. 🟢 Password sbagliata → 401 generico (nessuna leak che l'account esiste)
+8. 🟢 Revoca mid-session blocca GET/POST/PUT/DELETE con 401 `pilotRevoked`
+9. 🟢 Riautorizzazione: lo stesso token torna a funzionare
+10. 🟢 Endpoint admin `GET/POST /api/admin/pilot-access` funziona
+11. 🟢 Admin non può revocare se stesso (autoprotezione)
+12. 🟢 Non-admin bloccato sull'endpoint admin (403)
+13. 🟢 Path pubblici (health, login, forgot-password) restano accessibili senza token
+14. 🟢 Conteggio utenti pre/post invariato (30 → 30)
 
-### Pubblicazione
-- **In attesa di conferma utente** per pubblicazione
-- Comando esatto per l'utente: `Save to GitHub` nell'input chat di Emergent → Vercel ri-deploya in automatico
+### Dove enforcement attivo (server-side)
+- `POST /api/auth/login`: verifica password + `pilotAuthorized === true`, altrimenti 403
+- `GET /api/auth/me`: utente esistente + `pilotAuthorized === true`, altrimenti 401
+- **Guardia dispatcher** in `/app/app/api/[[...path]]/route.js`: su GET/POST/PUT/DELETE, se c'è Bearer token e `pilotAuthorized !== true` → 401 `pilotRevoked` prima di qualsiasi handler
+- Safelist `PILOT_GUARD_BYPASS_PATHS`: solo rotte strettamente pubbliche (health, login, register-403, forgot-password, reset-password, verify-email, lab profile pubblico, previsit/consent token-based)
+
+### UI Admin (nuova tab "Accesso Pilot")
+- Pagina `/admin` → 5° tab "Accesso Pilot"
+- Lista utenti con: email, nome/struttura, ruolo, stato autorizzato, azione
+- Toggle una-a-una Autorizza/Revoca
+- Statistiche (totale / autorizzati / non autorizzati)
+- Non espone password/token/reset-token
+- Admin non può auto-revocarsi
+
+### Pubblicazione — procedura in 4 passi (attesa conferma)
+1. L'utente conferma in chat **la sua email admin** (solo quella, non tutta la lista)
+2. Io eseguo una UPDATE mirata in produzione: `pilotAuthorized: true` SOLO su quell'account (uno solo, uso `updateOne({email: ...}, ...)`)
+3. L'utente clicca **Save to GitHub** in Emergent → Vercel ridistribuisce
+4. L'utente apre `vetbuddy.it` in incognito → login → tab **Accesso Pilot** → abilita i tester uno per uno
+
+### Cosa succede automaticamente al momento del deploy
+- La vecchia scorciatoia smette di funzionare (codice rimosso)
+- `info@vetbuddy.it` resta in DB **ma non ha `pilotAuthorized:true`** → non può più fare login
+- Qualsiasi sessione aperta con quel JWT viene respinta al primo API call successivo
+- Nessun utente di produzione (tranne quello esplicitamente abilitato al passo 2) può loggarsi finché l'admin non lo autorizza dalla UI
 
 ---
 

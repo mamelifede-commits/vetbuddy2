@@ -1,647 +1,1018 @@
 #!/usr/bin/env python3
 """
-VetBuddy Backend Test - Rilascio 0: Chiusura registrazioni pubbliche
-Test delle API di registrazione e autenticazione per verificare il blocco pilota.
+VetBuddy Rilascio 0 FASE 2 - pilotAuthorized Gate Testing
+Tests the pilotAuthorized flag enforcement on users collection
 """
 
 import requests
 import json
-import sys
-from datetime import datetime
-import jwt
 import time
-
-# Base URL from environment
-BASE_URL = "https://clinic-report-review.preview.emergentagent.com/api"
-
-# Test credentials (DO NOT MODIFY - user's real accounts)
-ADMIN_EMAIL = "admin@vetbuddy.it"
-ADMIN_PASSWORD = "sLET$mvwtVMJxyf#%%A$9KAQ"
-
-CLINIC_EMAIL = "demo@vetbuddy.it"
-CLINIC_PASSWORD = "VetBuddy2025!Secure"
-
-OWNER_EMAIL = "proprietario.demo@vetbuddy.it"
-OWNER_PASSWORD = "demo123"
-
-# MongoDB connection for DB verification
+import bcrypt
 from pymongo import MongoClient
 import os
+from datetime import datetime
+import uuid
 
-MONGO_URL = os.getenv('MONGO_URL', 'mongodb+srv://mamelifede_db_user:8XjA0yK3dnnyxy0M@cluster0.kk2vrpt.mongodb.net/vetbuddy')
-DB_NAME = os.getenv('DB_NAME', 'vetbuddy')
+# Configuration
+BASE_URL = "https://clinic-report-review.preview.emergentagent.com/api"
+MONGO_URL = os.getenv("MONGO_URL", "mongodb+srv://mamelifede_db_user:8XjA0yK3dnnyxy0M@cluster0.kk2vrpt.mongodb.net/vetbuddy")
+DB_NAME = "vetbuddy"
 
-def get_db():
-    """Get MongoDB database connection"""
-    client = MongoClient(MONGO_URL)
-    return client[DB_NAME]
+# Test user prefix for cleanup
+TEST_PREFIX = "__pilot_qa__"
 
-def count_users():
-    """Count total users in database"""
-    try:
-        db = get_db()
-        count = db.users.count_documents({})
-        return count
-    except Exception as e:
-        print(f"Error counting users: {e}")
-        return None
+# Test results tracking
+test_results = {
+    "passed": 0,
+    "failed": 0,
+    "total": 0,
+    "details": []
+}
 
-def count_users_by_role(role):
-    """Count users by role in database"""
-    try:
-        db = get_db()
-        count = db.users.count_documents({"role": role})
-        return count
-    except Exception as e:
-        print(f"Error counting users by role {role}: {e}")
-        return None
+def log_test(test_name, passed, message=""):
+    """Log test result"""
+    test_results["total"] += 1
+    if passed:
+        test_results["passed"] += 1
+        print(f"✅ {test_name}: PASSED {message}")
+    else:
+        test_results["failed"] += 1
+        print(f"❌ {test_name}: FAILED {message}")
+    test_results["details"].append({
+        "test": test_name,
+        "passed": passed,
+        "message": message
+    })
 
-def test_1_block_owner_registration():
-    """Test 1 - Blocco registrazione owner"""
+def hash_password(password):
+    """Hash password using bcrypt"""
+    return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+
+def setup_test_users(db):
+    """Test 1 - Setup dati fittizi: Create 4 test users directly in MongoDB"""
     print("\n" + "="*80)
-    print("TEST 1 - BLOCCO REGISTRAZIONE OWNER")
+    print("TEST 1 - Setup dati fittizi")
     print("="*80)
     
-    try:
-        # Count users before test
-        users_before = count_users()
-        print(f"✓ Users in DB before test: {users_before}")
-        
-        # Attempt to register owner
-        payload = {
-            "email": "test-pilot-block-1@example.com",
-            "password": "Pass123!",
-            "name": "Test Owner",
-            "role": "owner",
-            "phone": "+39 333 1234567"
-        }
-        
-        print(f"\n→ POST {BASE_URL}/auth/register")
-        print(f"  Body: {json.dumps(payload, indent=2)}")
-        
-        response = requests.post(f"{BASE_URL}/auth/register", json=payload)
-        
-        print(f"\n← Response Status: {response.status_code}")
-        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
-        
-        # Verify response
-        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
-        
-        data = response.json()
-        assert "pilotClosed" in data, "Missing pilotClosed field"
-        assert data["pilotClosed"] == True, "pilotClosed should be true"
-        assert "error" in data, "Missing error field"
-        assert "Registrazioni chiuse" in data["error"], "Wrong error message"
-        
-        print("\n✅ PASS: Owner registration blocked with 403 pilotClosed")
-        
-        # Verify no user created in DB
-        users_after = count_users()
-        print(f"✓ Users in DB after test: {users_after}")
-        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
-        print("✅ PASS: No user created in database")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
-    except Exception as e:
-        print(f"\n❌ ERROR: {e}")
-        return False
-
-def test_2_block_clinic_registration():
-    """Test 2 - Blocco registrazione clinic"""
-    print("\n" + "="*80)
-    print("TEST 2 - BLOCCO REGISTRAZIONE CLINIC")
-    print("="*80)
+    users_collection = db['users']
+    test_password = 'TestPilot123!'
+    hashed_pw = hash_password(test_password)
     
-    try:
-        # Count users before test
-        users_before = count_users()
-        print(f"✓ Users in DB before test: {users_before}")
-        
-        # Attempt to register clinic
-        payload = {
-            "email": "test-pilot-block-clinic@example.com",
-            "password": "Pass123!",
-            "name": "Test Clinic",
+    test_users = [
+        {
+            "id": str(uuid.uuid4()),
+            "email": f"{TEST_PREFIX}clinic_auth@vetbuddy.local",
+            "password": hashed_pw,
+            "name": "QA Clinica Auth",
             "role": "clinic",
-            "clinicName": "Clinica Test Pilot",
-            "phone": "+39 02 1234567",
-            "address": "Via Test 123",
-            "city": "Milano",
-            "vatNumber": "IT12345678901"
+            "clinicName": "QA Clinica Auth",
+            "pilotAuthorized": True,
+            "createdAt": datetime.utcnow().isoformat(),
+            "phone": "+39 333 0000001",
+            "address": "Via Test 1",
+            "city": "Milano"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "email": f"{TEST_PREFIX}clinic_denied@vetbuddy.local",
+            "password": hashed_pw,
+            "name": "QA Clinica Denied",
+            "role": "clinic",
+            "clinicName": "QA Clinica Denied",
+            "pilotAuthorized": False,
+            "createdAt": datetime.utcnow().isoformat(),
+            "phone": "+39 333 0000002",
+            "address": "Via Test 2",
+            "city": "Milano"
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "email": f"{TEST_PREFIX}owner_undef@vetbuddy.local",
+            "password": hashed_pw,
+            "name": "QA Owner Undef",
+            "role": "owner",
+            "createdAt": datetime.utcnow().isoformat(),
+            "phone": "+39 333 0000003"
+            # pilotAuthorized field is ABSENT (undefined)
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "email": f"{TEST_PREFIX}admin_auth@vetbuddy.local",
+            "password": hashed_pw,
+            "name": "QA Admin Auth",
+            "role": "admin",
+            "pilotAuthorized": True,
+            "createdAt": datetime.utcnow().isoformat(),
+            "phone": "+39 333 0000004"
         }
+    ]
+    
+    try:
+        # Insert all test users
+        result = users_collection.insert_many(test_users)
+        print(f"✅ Created {len(result.inserted_ids)} test users")
         
-        print(f"\n→ POST {BASE_URL}/auth/register")
-        print(f"  Body: {json.dumps(payload, indent=2)}")
+        # Verify all users exist with correct fields
+        for user in test_users:
+            db_user = users_collection.find_one({"email": user["email"]})
+            if not db_user:
+                log_test("Test 1 - User creation", False, f"User {user['email']} not found in DB")
+                return None
+            
+            # Verify fields
+            if db_user["role"] != user["role"]:
+                log_test("Test 1 - User creation", False, f"User {user['email']} has wrong role")
+                return None
+            
+            if "pilotAuthorized" in user:
+                if db_user.get("pilotAuthorized") != user["pilotAuthorized"]:
+                    log_test("Test 1 - User creation", False, f"User {user['email']} has wrong pilotAuthorized value")
+                    return None
+            else:
+                # Verify field is absent for owner_undef
+                if "pilotAuthorized" in db_user:
+                    log_test("Test 1 - User creation", False, f"User {user['email']} should not have pilotAuthorized field")
+                    return None
         
-        response = requests.post(f"{BASE_URL}/auth/register", json=payload)
+        log_test("Test 1 - Setup dati fittizi", True, f"All 4 test users created and verified")
+        return test_users
         
-        print(f"\n← Response Status: {response.status_code}")
-        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+    except Exception as e:
+        log_test("Test 1 - Setup dati fittizi", False, f"Error: {str(e)}")
+        return None
+
+def test_login_authorized(test_users):
+    """Test 2 - Login AUTORIZZATO (clinica) entra con ruolo corretto"""
+    print("\n" + "="*80)
+    print("TEST 2 - Login AUTORIZZATO (clinica)")
+    print("="*80)
+    
+    user_a = next(u for u in test_users if "clinic_auth" in u["email"])
+    
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_a["email"],
+                "password": "TestPilot123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
         
-        # Verify response
-        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
+        print(f"Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 200:
+            log_test("Test 2 - Login authorized", False, f"Expected 200, got {response.status_code}: {data}")
+            return None
+        
+        if "token" not in data:
+            log_test("Test 2 - Login authorized", False, "No token in response")
+            return None
+        
+        if "user" not in data:
+            log_test("Test 2 - Login authorized", False, "No user in response")
+            return None
+        
+        if data["user"]["role"] != "clinic":
+            log_test("Test 2 - Login authorized", False, f"Expected role 'clinic', got '{data['user']['role']}'")
+            return None
+        
+        if data["user"].get("pilotAuthorized") != True:
+            log_test("Test 2 - Login authorized", False, f"Expected pilotAuthorized=true, got {data['user'].get('pilotAuthorized')}")
+            return None
+        
+        log_test("Test 2 - Login AUTORIZZATO", True, f"Token received, role=clinic, pilotAuthorized=true")
+        return data["token"]
+        
+    except Exception as e:
+        log_test("Test 2 - Login authorized", False, f"Error: {str(e)}")
+        return None
+
+def test_login_denied_false(test_users):
+    """Test 3 - Login NEGATO (clinica con pilotAuthorized:false)"""
+    print("\n" + "="*80)
+    print("TEST 3 - Login NEGATO (pilotAuthorized:false)")
+    print("="*80)
+    
+    user_b = next(u for u in test_users if "clinic_denied" in u["email"])
+    
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_b["email"],
+                "password": "TestPilot123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
+        
+        print(f"Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 403:
+            log_test("Test 3 - Login denied (false)", False, f"Expected 403, got {response.status_code}")
+            return False
+        
+        if data.get("pilotRevoked") != True:
+            log_test("Test 3 - Login denied (false)", False, f"Expected pilotRevoked=true, got {data.get('pilotRevoked')}")
+            return False
+        
+        if "Account non autorizzato al pilot" not in data.get("error", ""):
+            log_test("Test 3 - Login denied (false)", False, f"Expected error message about pilot, got: {data.get('error')}")
+            return False
+        
+        if "token" in data:
+            log_test("Test 3 - Login denied (false)", False, "Token should not be present in response")
+            return False
+        
+        log_test("Test 3 - Login NEGATO (false)", True, "403 pilotRevoked, no token")
+        return True
+        
+    except Exception as e:
+        log_test("Test 3 - Login denied (false)", False, f"Error: {str(e)}")
+        return False
+
+def test_login_denied_undefined(test_users):
+    """Test 4 - Login NEGATO (campo pilotAuthorized assente)"""
+    print("\n" + "="*80)
+    print("TEST 4 - Login NEGATO (pilotAuthorized undefined)")
+    print("="*80)
+    
+    user_c = next(u for u in test_users if "owner_undef" in u["email"])
+    
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_c["email"],
+                "password": "TestPilot123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
+        
+        print(f"Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 403:
+            log_test("Test 4 - Login denied (undefined)", False, f"Expected 403, got {response.status_code}")
+            return False
+        
+        if data.get("pilotRevoked") != True:
+            log_test("Test 4 - Login denied (undefined)", False, f"Expected pilotRevoked=true, got {data.get('pilotRevoked')}")
+            return False
+        
+        log_test("Test 4 - Login NEGATO (undefined)", True, "403 pilotRevoked for undefined field")
+        return True
+        
+    except Exception as e:
+        log_test("Test 4 - Login denied (undefined)", False, f"Error: {str(e)}")
+        return False
+
+def test_wrong_password(test_users):
+    """Test 5 - Password SBAGLIATA restituisce 401 generico"""
+    print("\n" + "="*80)
+    print("TEST 5 - Password SBAGLIATA")
+    print("="*80)
+    
+    user_b = next(u for u in test_users if "clinic_denied" in u["email"])
+    
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_b["email"],
+                "password": "WrongPassword123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
+        
+        print(f"Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 401:
+            log_test("Test 5 - Wrong password", False, f"Expected 401, got {response.status_code}")
+            return False
+        
+        if "Credenziali non valide" not in data.get("error", ""):
+            log_test("Test 5 - Wrong password", False, f"Expected 'Credenziali non valide', got: {data.get('error')}")
+            return False
+        
+        if data.get("pilotRevoked") == True:
+            log_test("Test 5 - Wrong password", False, "Should not reveal pilotRevoked for wrong password")
+            return False
+        
+        log_test("Test 5 - Password SBAGLIATA", True, "401 generic error, no pilotRevoked leak")
+        return True
+        
+    except Exception as e:
+        log_test("Test 5 - Wrong password", False, f"Error: {str(e)}")
+        return False
+
+def test_protected_endpoints(token_a):
+    """Test 6 - Endpoint protetti con TOKEN_A funzionano"""
+    print("\n" + "="*80)
+    print("TEST 6 - Endpoint protetti con TOKEN_A")
+    print("="*80)
+    
+    if not token_a:
+        log_test("Test 6 - Protected endpoints", False, "No token available")
+        return False
+    
+    headers = {"Authorization": f"Bearer {token_a}"}
+    
+    # Test /api/auth/me
+    try:
+        response = requests.get(f"{BASE_URL}/auth/me", headers=headers)
+        print(f"/auth/me Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 6a - /auth/me", False, f"Expected 200, got {response.status_code}")
+            return False
         
         data = response.json()
-        assert "pilotClosed" in data, "Missing pilotClosed field"
-        assert data["pilotClosed"] == True, "pilotClosed should be true"
-        assert "error" in data, "Missing error field"
-        assert "Registrazioni chiuse" in data["error"], "Wrong error message"
+        if data.get("pilotAuthorized") != True:
+            log_test("Test 6a - /auth/me", False, f"Expected pilotAuthorized=true")
+            return False
         
-        print("\n✅ PASS: Clinic registration blocked with 403 pilotClosed")
+        log_test("Test 6a - /auth/me", True, "200 OK, pilotAuthorized=true")
         
-        # Verify no user created in DB
-        users_after = count_users()
-        print(f"✓ Users in DB after test: {users_after}")
-        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
-        print("✅ PASS: No user created in database")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
+        log_test("Test 6a - /auth/me", False, f"Error: {str(e)}")
         return False
+    
+    # Test /api/appointments
+    try:
+        response = requests.get(f"{BASE_URL}/appointments", headers=headers)
+        print(f"/appointments Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 6b - /appointments", False, f"Expected 200, got {response.status_code}")
+            return False
+        
+        log_test("Test 6b - /appointments", True, "200 OK")
+        
+    except Exception as e:
+        log_test("Test 6b - /appointments", False, f"Error: {str(e)}")
+        return False
+    
+    # Test /api/data/pets
+    try:
+        response = requests.get(f"{BASE_URL}/data/pets", headers=headers)
+        print(f"/data/pets Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 6c - /data/pets", False, f"Expected 200, got {response.status_code}")
+            return False
+        
+        log_test("Test 6c - /data/pets", True, "200 OK")
+        
+    except Exception as e:
+        log_test("Test 6c - /data/pets", False, f"Error: {str(e)}")
+        return False
+    
+    return True
 
-def test_3_block_lab_registration():
-    """Test 3 - Blocco registrazione laboratorio"""
+def test_mid_session_revocation(db, test_users, token_a):
+    """Test 7 - REVOCA mid-session: aggiorna DB e ritesta TOKEN_A"""
     print("\n" + "="*80)
-    print("TEST 3 - BLOCCO REGISTRAZIONE LABORATORIO")
+    print("TEST 7 - REVOCA mid-session")
     print("="*80)
     
+    if not token_a:
+        log_test("Test 7 - Mid-session revocation", False, "No token available")
+        return False
+    
+    user_a = next(u for u in test_users if "clinic_auth" in u["email"])
+    users_collection = db['users']
+    
+    # Revoke pilotAuthorized
     try:
-        # Count users before test
-        users_before = count_users()
-        lab_users_before = count_users_by_role("lab")
-        print(f"✓ Total users in DB before test: {users_before}")
-        print(f"✓ Lab users in DB before test: {lab_users_before}")
+        users_collection.update_one(
+            {"email": user_a["email"]},
+            {"$set": {"pilotAuthorized": False}}
+        )
+        print(f"✅ Set pilotAuthorized=false for {user_a['email']}")
         
-        # Test 3a: Registration without invitation token
-        payload = {
-            "email": "test-pilot-block-lab@example.com",
-            "password": "Pass123!",
-            "labName": "Test Lab",
-            "contactPerson": "Dr Test",
-            "city": "Milano",
-            "phone": "+39 02 9876543"
-        }
+        # Verify update
+        db_user = users_collection.find_one({"email": user_a["email"]})
+        if db_user.get("pilotAuthorized") != False:
+            log_test("Test 7 - Mid-session revocation", False, "Failed to update pilotAuthorized in DB")
+            return False
         
-        print(f"\n→ POST {BASE_URL}/labs/register (without invitation token)")
-        print(f"  Body: {json.dumps(payload, indent=2)}")
+    except Exception as e:
+        log_test("Test 7 - Mid-session revocation", False, f"DB update error: {str(e)}")
+        return False
+    
+    headers = {"Authorization": f"Bearer {token_a}"}
+    
+    # Test GET /api/auth/me - should be 401 pilotRevoked
+    try:
+        response = requests.get(f"{BASE_URL}/auth/me", headers=headers)
+        print(f"/auth/me Status: {response.status_code}")
+        data = response.json()
         
-        response = requests.post(f"{BASE_URL}/labs/register", json=payload)
+        if response.status_code != 401:
+            log_test("Test 7a - /auth/me after revoke", False, f"Expected 401, got {response.status_code}")
+            return False
         
-        print(f"\n← Response Status: {response.status_code}")
-        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        if data.get("pilotRevoked") != True:
+            log_test("Test 7a - /auth/me after revoke", False, f"Expected pilotRevoked=true")
+            return False
         
-        # Verify response
-        assert response.status_code == 403, f"Expected 403, got {response.status_code}"
+        log_test("Test 7a - /auth/me after revoke", True, "401 pilotRevoked")
+        
+    except Exception as e:
+        log_test("Test 7a - /auth/me after revoke", False, f"Error: {str(e)}")
+        return False
+    
+    # Test GET /api/appointments - should be 401 pilotRevoked
+    try:
+        response = requests.get(f"{BASE_URL}/appointments", headers=headers)
+        print(f"/appointments Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 401:
+            log_test("Test 7b - /appointments after revoke", False, f"Expected 401, got {response.status_code}")
+            return False
+        
+        if data.get("pilotRevoked") != True:
+            log_test("Test 7b - /appointments after revoke", False, f"Expected pilotRevoked=true")
+            return False
+        
+        log_test("Test 7b - /appointments after revoke", True, "401 pilotRevoked")
+        
+    except Exception as e:
+        log_test("Test 7b - /appointments after revoke", False, f"Error: {str(e)}")
+        return False
+    
+    # Test POST /api/data/pets - should be 401 pilotRevoked
+    try:
+        response = requests.post(
+            f"{BASE_URL}/data/pets",
+            headers=headers,
+            json={"name": "x", "ownerId": "x"}
+        )
+        print(f"POST /data/pets Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 401:
+            log_test("Test 7c - POST /data/pets after revoke", False, f"Expected 401, got {response.status_code}")
+            return False
+        
+        if data.get("pilotRevoked") != True:
+            log_test("Test 7c - POST /data/pets after revoke", False, f"Expected pilotRevoked=true")
+            return False
+        
+        log_test("Test 7c - POST /data/pets after revoke", True, "401 pilotRevoked")
+        
+    except Exception as e:
+        log_test("Test 7c - POST /data/pets after revoke", False, f"Error: {str(e)}")
+        return False
+    
+    # Test PUT /api/appointments/fake-id - should be 401 pilotRevoked
+    try:
+        response = requests.put(
+            f"{BASE_URL}/appointments/fake-id",
+            headers=headers,
+            json={"status": "x"}
+        )
+        print(f"PUT /appointments/fake-id Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code != 401:
+            log_test("Test 7d - PUT /appointments after revoke", False, f"Expected 401, got {response.status_code}")
+            return False
+        
+        if data.get("pilotRevoked") != True:
+            log_test("Test 7d - PUT /appointments after revoke", False, f"Expected pilotRevoked=true")
+            return False
+        
+        log_test("Test 7d - PUT /appointments after revoke", True, "401 pilotRevoked")
+        
+    except Exception as e:
+        log_test("Test 7d - PUT /appointments after revoke", False, f"Error: {str(e)}")
+        return False
+    
+    return True
+
+def test_re_authorize(db, test_users, token_a):
+    """Test 8 - Ri-autorizza A: TOKEN_A torna a funzionare"""
+    print("\n" + "="*80)
+    print("TEST 8 - Ri-autorizza A")
+    print("="*80)
+    
+    if not token_a:
+        log_test("Test 8 - Re-authorize", False, "No token available")
+        return False
+    
+    user_a = next(u for u in test_users if "clinic_auth" in u["email"])
+    users_collection = db['users']
+    
+    # Re-authorize
+    try:
+        users_collection.update_one(
+            {"email": user_a["email"]},
+            {"$set": {"pilotAuthorized": True}}
+        )
+        print(f"✅ Set pilotAuthorized=true for {user_a['email']}")
+        
+    except Exception as e:
+        log_test("Test 8 - Re-authorize", False, f"DB update error: {str(e)}")
+        return False
+    
+    headers = {"Authorization": f"Bearer {token_a}"}
+    
+    # Test /api/auth/me - should work now
+    try:
+        response = requests.get(f"{BASE_URL}/auth/me", headers=headers)
+        print(f"/auth/me Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 8 - Re-authorize", False, f"Expected 200, got {response.status_code}")
+            return False
+        
+        log_test("Test 8 - Ri-autorizza A", True, "TOKEN_A works again after re-authorization")
+        return True
+        
+    except Exception as e:
+        log_test("Test 8 - Re-authorize", False, f"Error: {str(e)}")
+        return False
+
+def test_admin_endpoint(test_users):
+    """Test 9 - Admin endpoint /api/admin/pilot-access"""
+    print("\n" + "="*80)
+    print("TEST 9 - Admin endpoint /api/admin/pilot-access")
+    print("="*80)
+    
+    user_d = next(u for u in test_users if "admin_auth" in u["email"])
+    
+    # Login as admin
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_d["email"],
+                "password": "TestPilot123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
+        
+        if response.status_code != 200:
+            log_test("Test 9a - Admin login", False, f"Expected 200, got {response.status_code}")
+            return None
         
         data = response.json()
-        assert "pilotClosed" in data, "Missing pilotClosed field"
-        assert data["pilotClosed"] == True, "pilotClosed should be true"
+        token_admin = data["token"]
+        log_test("Test 9a - Admin login", True, "Admin login successful")
         
-        print("\n✅ PASS: Lab registration blocked with 403 pilotClosed (no token)")
-        
-        # Test 3b: Registration WITH fake invitation token (should still be blocked)
-        payload_with_token = {
-            **payload,
-            "invitationToken": "fake-token-123"
-        }
-        
-        print(f"\n→ POST {BASE_URL}/labs/register (with fake invitation token)")
-        print(f"  Body: {json.dumps(payload_with_token, indent=2)}")
-        
-        response2 = requests.post(f"{BASE_URL}/labs/register", json=payload_with_token)
-        
-        print(f"\n← Response Status: {response2.status_code}")
-        print(f"← Response Body: {json.dumps(response2.json(), indent=2)}")
-        
-        # Verify response - should still be blocked
-        assert response2.status_code == 403, f"Expected 403, got {response2.status_code}"
-        
-        data2 = response2.json()
-        assert "pilotClosed" in data2, "Missing pilotClosed field"
-        assert data2["pilotClosed"] == True, "pilotClosed should be true"
-        
-        print("\n✅ PASS: Lab registration blocked with 403 pilotClosed (even with token)")
-        
-        # Verify no user created in DB
-        users_after = count_users()
-        lab_users_after = count_users_by_role("lab")
-        print(f"\n✓ Total users in DB after test: {users_after}")
-        print(f"✓ Lab users in DB after test: {lab_users_after}")
-        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
-        assert lab_users_before == lab_users_after, f"Lab user count changed! Before: {lab_users_before}, After: {lab_users_after}"
-        print("✅ PASS: No lab user created in database")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
-        return False
-
-def test_4_backdoor_admin_removed():
-    """Test 4 - Backdoor admin rimossa"""
-    print("\n" + "="*80)
-    print("TEST 4 - BACKDOOR ADMIN RIMOSSA")
-    print("="*80)
+        log_test("Test 9a - Admin login", False, f"Error: {str(e)}")
+        return None
     
+    headers = {"Authorization": f"Bearer {token_admin}"}
+    
+    # GET /api/admin/pilot-access
     try:
-        # Count users before test
-        users_before = count_users()
-        print(f"✓ Users in DB before test: {users_before}")
+        response = requests.get(f"{BASE_URL}/admin/pilot-access", headers=headers)
+        print(f"GET /admin/pilot-access Status: {response.status_code}")
         
-        # Test 4a: Try to login with backdoor password on existing admin email
-        print("\n→ Test 4a: Login with info@vetbuddy.it and backdoor password")
-        payload = {
-            "email": "info@vetbuddy.it",
-            "password": "vetbuddy2025!"
-        }
-        
-        print(f"\n→ POST {BASE_URL}/auth/login")
-        print(f"  Body: {json.dumps(payload, indent=2)}")
-        
-        response = requests.post(f"{BASE_URL}/auth/login", json=payload)
-        
-        print(f"\n← Response Status: {response.status_code}")
-        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
-        
-        # Should return 401 (not create admin account)
-        assert response.status_code == 401, f"Expected 401, got {response.status_code}"
+        if response.status_code != 200:
+            log_test("Test 9b - GET pilot-access", False, f"Expected 200, got {response.status_code}")
+            return None
         
         data = response.json()
-        assert "error" in data, "Missing error field"
-        assert "Credenziali non valide" in data["error"], "Wrong error message"
         
-        print("✅ PASS: Backdoor password rejected with 401")
+        if "users" not in data or "stats" not in data:
+            log_test("Test 9b - GET pilot-access", False, "Missing users or stats in response")
+            return None
         
-        # Test 4b: Try to login with non-existent email and backdoor password
-        print("\n→ Test 4b: Login with non-existent email and backdoor password")
-        payload2 = {
-            "email": "nuovo-random-xyz@example.com",
-            "password": "vetbuddy2025!"
-        }
+        # Verify stats
+        stats = data["stats"]
+        if "total" not in stats or "authorized" not in stats or "notAuthorized" not in stats:
+            log_test("Test 9b - GET pilot-access", False, "Missing stats fields")
+            return None
         
-        print(f"\n→ POST {BASE_URL}/auth/login")
-        print(f"  Body: {json.dumps(payload2, indent=2)}")
+        # Verify test users are in the list
+        test_emails = [u["email"] for u in test_users]
+        users_in_response = [u["email"] for u in data["users"]]
         
-        response2 = requests.post(f"{BASE_URL}/auth/login", json=payload2)
+        for email in test_emails:
+            if email not in users_in_response:
+                log_test("Test 9b - GET pilot-access", False, f"Test user {email} not in response")
+                return None
         
-        print(f"\n← Response Status: {response2.status_code}")
-        print(f"← Response Body: {json.dumps(response2.json(), indent=2)}")
+        # Verify no password in response
+        for user in data["users"]:
+            if "password" in user:
+                log_test("Test 9b - GET pilot-access", False, "Password field should not be in response")
+                return None
         
-        # Should return 401 (not create account)
-        assert response2.status_code == 401, f"Expected 401, got {response2.status_code}"
+        log_test("Test 9b - GET pilot-access", True, f"Stats: total={stats['total']}, authorized={stats['authorized']}, notAuthorized={stats['notAuthorized']}")
+        return token_admin
         
-        data2 = response2.json()
-        assert "error" in data2, "Missing error field"
-        assert "Credenziali non valide" in data2["error"], "Wrong error message"
-        
-        print("✅ PASS: Non-existent email with backdoor password rejected with 401")
-        
-        # Verify no user created in DB
-        users_after = count_users()
-        print(f"\n✓ Users in DB after test: {users_after}")
-        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
-        print("✅ PASS: No admin account created via backdoor")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
-        return False
+        log_test("Test 9b - GET pilot-access", False, f"Error: {str(e)}")
+        return None
 
-def test_5_existing_users_login():
-    """Test 5 - Login admin/clinic/owner esistenti FUNZIONA"""
+def test_admin_toggle(test_users, token_admin, db):
+    """Test 10 - Admin toggle pilotAuthorized"""
     print("\n" + "="*80)
-    print("TEST 5 - LOGIN UTENTI ESISTENTI FUNZIONA")
+    print("TEST 10 - Admin toggle pilotAuthorized")
     print("="*80)
     
-    try:
-        # Test 5a: Admin login
-        print("\n→ Test 5a: Admin login")
-        payload_admin = {
-            "email": ADMIN_EMAIL,
-            "password": ADMIN_PASSWORD
-        }
-        
-        print(f"\n→ POST {BASE_URL}/auth/login")
-        print(f"  Body: {json.dumps({'email': ADMIN_EMAIL, 'password': '***'}, indent=2)}")
-        
-        response_admin = requests.post(f"{BASE_URL}/auth/login", json=payload_admin)
-        
-        print(f"\n← Response Status: {response_admin.status_code}")
-        
-        assert response_admin.status_code == 200, f"Expected 200, got {response_admin.status_code}"
-        
-        data_admin = response_admin.json()
-        assert "token" in data_admin, "Missing token field"
-        assert "user" in data_admin, "Missing user field"
-        assert data_admin["user"]["role"] == "admin", f"Expected admin role, got {data_admin['user']['role']}"
-        
-        print(f"← User: {data_admin['user']['email']} (role: {data_admin['user']['role']})")
-        print("✅ PASS: Admin login successful")
-        
-        # Test 5b: Clinic login
-        print("\n→ Test 5b: Clinic login")
-        payload_clinic = {
-            "email": CLINIC_EMAIL,
-            "password": CLINIC_PASSWORD
-        }
-        
-        print(f"\n→ POST {BASE_URL}/auth/login")
-        print(f"  Body: {json.dumps({'email': CLINIC_EMAIL, 'password': '***'}, indent=2)}")
-        
-        response_clinic = requests.post(f"{BASE_URL}/auth/login", json=payload_clinic)
-        
-        print(f"\n← Response Status: {response_clinic.status_code}")
-        
-        assert response_clinic.status_code == 200, f"Expected 200, got {response_clinic.status_code}"
-        
-        data_clinic = response_clinic.json()
-        assert "token" in data_clinic, "Missing token field"
-        assert "user" in data_clinic, "Missing user field"
-        assert data_clinic["user"]["role"] == "clinic", f"Expected clinic role, got {data_clinic['user']['role']}"
-        
-        print(f"← User: {data_clinic['user']['email']} (role: {data_clinic['user']['role']})")
-        print("✅ PASS: Clinic login successful")
-        
-        # Test 5c: Owner login
-        print("\n→ Test 5c: Owner login")
-        payload_owner = {
-            "email": OWNER_EMAIL,
-            "password": OWNER_PASSWORD
-        }
-        
-        print(f"\n→ POST {BASE_URL}/auth/login")
-        print(f"  Body: {json.dumps({'email': OWNER_EMAIL, 'password': '***'}, indent=2)}")
-        
-        response_owner = requests.post(f"{BASE_URL}/auth/login", json=payload_owner)
-        
-        print(f"\n← Response Status: {response_owner.status_code}")
-        
-        assert response_owner.status_code == 200, f"Expected 200, got {response_owner.status_code}"
-        
-        data_owner = response_owner.json()
-        assert "token" in data_owner, "Missing token field"
-        assert "user" in data_owner, "Missing user field"
-        assert data_owner["user"]["role"] == "owner", f"Expected owner role, got {data_owner['user']['role']}"
-        
-        print(f"← User: {data_owner['user']['email']} (role: {data_owner['user']['role']})")
-        print("✅ PASS: Owner login successful")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
+    if not token_admin:
+        log_test("Test 10 - Admin toggle", False, "No admin token available")
         return False
-    except Exception as e:
-        print(f"\n❌ ERROR: {e}")
-        return False
-
-def test_6_orphan_token_rejected():
-    """Test 6 - Token orfano respinto su auth/me"""
-    print("\n" + "="*80)
-    print("TEST 6 - TOKEN ORFANO RESPINTO SU AUTH/ME")
-    print("="*80)
     
-    try:
-        # First, login with admin to get a valid token
-        print("\n→ Step 1: Login with admin to get valid token")
-        payload_admin = {
-            "email": ADMIN_EMAIL,
-            "password": ADMIN_PASSWORD
-        }
-        
-        response_admin = requests.post(f"{BASE_URL}/auth/login", json=payload_admin)
-        assert response_admin.status_code == 200, "Admin login failed"
-        
-        admin_token = response_admin.json()["token"]
-        print(f"✓ Admin token obtained: {admin_token[:20]}...")
-        
-        # Test with valid token
-        print("\n→ Step 2: Test GET /api/auth/me with valid admin token")
-        headers = {"Authorization": f"Bearer {admin_token}"}
-        
-        response_me = requests.get(f"{BASE_URL}/auth/me", headers=headers)
-        
-        print(f"\n← Response Status: {response_me.status_code}")
-        
-        assert response_me.status_code == 200, f"Expected 200, got {response_me.status_code}"
-        
-        data_me = response_me.json()
-        assert "email" in data_me, "Missing email field"
-        assert data_me["email"] == ADMIN_EMAIL, f"Wrong email: {data_me['email']}"
-        
-        print(f"← User: {data_me['email']} (role: {data_me['role']})")
-        print("✅ PASS: Valid token returns user data")
-        
-        # Now create a token for a non-existent user
-        print("\n→ Step 3: Create JWT token for non-existent user")
-        
-        # Get JWT secret from environment
-        JWT_SECRET = os.getenv('JWT_SECRET', 'vetbuddy_secret_key_2024_secure')
-        
-        # Create token for non-existent user
-        orphan_user_id = "00000000-0000-0000-0000-000000000000"
-        orphan_payload = {
-            "id": orphan_user_id,
-            "email": "orphan@example.com",
-            "role": "admin"
-        }
-        
-        orphan_token = jwt.encode(orphan_payload, JWT_SECRET, algorithm="HS256")
-        print(f"✓ Orphan token created for user ID: {orphan_user_id}")
-        
-        # Test with orphan token
-        print("\n→ Step 4: Test GET /api/auth/me with orphan token")
-        headers_orphan = {"Authorization": f"Bearer {orphan_token}"}
-        
-        response_orphan = requests.get(f"{BASE_URL}/auth/me", headers=headers_orphan)
-        
-        print(f"\n← Response Status: {response_orphan.status_code}")
-        print(f"← Response Body: {json.dumps(response_orphan.json(), indent=2)}")
-        
-        # Should return 401 with specific message
-        assert response_orphan.status_code == 401, f"Expected 401, got {response_orphan.status_code}"
-        
-        data_orphan = response_orphan.json()
-        assert "error" in data_orphan, "Missing error field"
-        assert "Account non trovato o non più autorizzato" in data_orphan["error"], f"Wrong error message: {data_orphan['error']}"
-        
-        print("✅ PASS: Orphan token rejected with 401 'Account non trovato o non più autorizzato'")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
-    except Exception as e:
-        print(f"\n❌ ERROR: {e}")
-        return False
-
-def test_7_forgot_password_no_account_creation():
-    """Test 7 - Endpoint forgot-password non crea account"""
-    print("\n" + "="*80)
-    print("TEST 7 - FORGOT-PASSWORD NON CREA ACCOUNT")
-    print("="*80)
+    user_b = next(u for u in test_users if "clinic_denied" in u["email"])
+    user_d = next(u for u in test_users if "admin_auth" in u["email"])
     
+    headers = {"Authorization": f"Bearer {token_admin}"}
+    users_collection = db['users']
+    
+    # Toggle B to true
     try:
-        # Count users before test
-        users_before = count_users()
-        print(f"✓ Users in DB before test: {users_before}")
+        response = requests.post(
+            f"{BASE_URL}/admin/pilot-access",
+            headers=headers,
+            json={"userId": user_b["id"], "pilotAuthorized": True}
+        )
         
-        # Test forgot-password with non-existent email
-        test_email = "nuovo-email-che-non-esiste-abc@example.com"
-        payload = {
-            "email": test_email
-        }
+        print(f"POST /admin/pilot-access (enable B) Status: {response.status_code}")
         
-        print(f"\n→ POST {BASE_URL}/auth/forgot-password")
-        print(f"  Body: {json.dumps(payload, indent=2)}")
+        if response.status_code != 200:
+            log_test("Test 10a - Toggle B to true", False, f"Expected 200, got {response.status_code}")
+            return False
         
-        response = requests.post(f"{BASE_URL}/auth/forgot-password", json=payload)
+        # Verify in DB
+        db_user = users_collection.find_one({"email": user_b["email"]})
+        if db_user.get("pilotAuthorized") != True:
+            log_test("Test 10a - Toggle B to true", False, "pilotAuthorized not updated in DB")
+            return False
         
-        print(f"\n← Response Status: {response.status_code}")
-        print(f"← Response Body: {json.dumps(response.json(), indent=2)}")
+        log_test("Test 10a - Toggle B to true", True, "User B now authorized")
         
-        # Should return 200 with generic message (security best practice)
-        assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+    except Exception as e:
+        log_test("Test 10a - Toggle B to true", False, f"Error: {str(e)}")
+        return False
+    
+    # Try to login with B - should work now
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={
+                "email": user_b["email"],
+                "password": "TestPilot123!"
+            },
+            headers={"Content-Type": "application/json"}
+        )
+        
+        print(f"Login B Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 10b - Login B after enable", False, f"Expected 200, got {response.status_code}")
+            return False
         
         data = response.json()
-        assert "success" in data, "Missing success field"
-        assert data["success"] == True, "success should be true"
-        assert "message" in data, "Missing message field"
-        assert "Se l'email esiste" in data["message"], "Wrong message format"
+        if "token" not in data:
+            log_test("Test 10b - Login B after enable", False, "No token in response")
+            return False
         
-        print("✅ PASS: Forgot-password returns 200 with generic message")
+        log_test("Test 10b - Login B after enable", True, "User B can now login")
         
-        # Verify no user created in DB
-        users_after = count_users()
-        print(f"\n✓ Users in DB after test: {users_after}")
-        assert users_before == users_after, f"User count changed! Before: {users_before}, After: {users_after}"
-        
-        # Verify specific email not in DB
-        db = get_db()
-        user_check = db.users.find_one({"email": test_email})
-        assert user_check is None, f"User {test_email} was created in database!"
-        
-        print(f"✅ PASS: No user created for email {test_email}")
-        
-        return True
-        
-    except AssertionError as e:
-        print(f"\n❌ FAIL: {e}")
-        return False
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
+        log_test("Test 10b - Login B after enable", False, f"Error: {str(e)}")
         return False
+    
+    # Toggle B back to false
+    try:
+        response = requests.post(
+            f"{BASE_URL}/admin/pilot-access",
+            headers=headers,
+            json={"userId": user_b["id"], "pilotAuthorized": False}
+        )
+        
+        print(f"POST /admin/pilot-access (disable B) Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 10c - Toggle B to false", False, f"Expected 200, got {response.status_code}")
+            return False
+        
+        log_test("Test 10c - Toggle B to false", True, "User B revoked again")
+        
+    except Exception as e:
+        log_test("Test 10c - Toggle B to false", False, f"Error: {str(e)}")
+        return False
+    
+    # Autoprotezione: try to revoke admin's own access
+    try:
+        response = requests.post(
+            f"{BASE_URL}/admin/pilot-access",
+            headers=headers,
+            json={"userId": user_d["id"], "pilotAuthorized": False}
+        )
+        
+        print(f"POST /admin/pilot-access (self-revoke) Status: {response.status_code}")
+        
+        if response.status_code != 400:
+            log_test("Test 10d - Self-revoke protection", False, f"Expected 400, got {response.status_code}")
+            return False
+        
+        data = response.json()
+        if "Non puoi revocare" not in data.get("error", ""):
+            log_test("Test 10d - Self-revoke protection", False, f"Expected self-revoke error message")
+            return False
+        
+        log_test("Test 10d - Self-revoke protection", True, "Admin cannot revoke own access")
+        
+    except Exception as e:
+        log_test("Test 10d - Self-revoke protection", False, f"Error: {str(e)}")
+        return False
+    
+    return True
 
-def test_8_final_user_count():
-    """Test 8 - Verifica finale conteggio utenti"""
+def test_non_admin_blocked(token_a):
+    """Test 11 - Non-admin bloccato sull'endpoint admin"""
     print("\n" + "="*80)
-    print("TEST 8 - VERIFICA FINALE CONTEGGIO UTENTI")
+    print("TEST 11 - Non-admin bloccato")
     print("="*80)
     
+    if not token_a:
+        log_test("Test 11 - Non-admin blocked", False, "No clinic token available")
+        return False
+    
+    headers = {"Authorization": f"Bearer {token_a}"}
+    
     try:
-        # Count users
-        total_users = count_users()
-        print(f"\n✓ Total users in database: {total_users}")
+        response = requests.get(f"{BASE_URL}/admin/pilot-access", headers=headers)
+        print(f"GET /admin/pilot-access (clinic token) Status: {response.status_code}")
         
-        # Count by role
-        admin_count = count_users_by_role("admin")
-        clinic_count = count_users_by_role("clinic")
-        owner_count = count_users_by_role("owner")
-        lab_count = count_users_by_role("lab")
-        staff_count = count_users_by_role("staff")
+        if response.status_code != 403:
+            log_test("Test 11 - Non-admin blocked", False, f"Expected 403, got {response.status_code}")
+            return False
         
-        print(f"✓ Admin users: {admin_count}")
-        print(f"✓ Clinic users: {clinic_count}")
-        print(f"✓ Owner users: {owner_count}")
-        print(f"✓ Lab users: {lab_count}")
-        print(f"✓ Staff users: {staff_count}")
+        data = response.json()
+        if "Accesso negato" not in data.get("error", ""):
+            log_test("Test 11 - Non-admin blocked", False, f"Expected 'Accesso negato' error")
+            return False
         
-        # Expected: 30 users (as per review request)
-        # Note: The actual count may vary, but it should NOT have increased during tests
-        print(f"\n✅ PASS: User count verified - {total_users} users in database")
-        print(f"   (Expected: 30 users as per review request)")
+        log_test("Test 11 - Non-admin blocked", True, "Clinic user blocked from admin endpoint")
+        return True
         
-        if total_users != 30:
-            print(f"\n⚠️  WARNING: User count is {total_users}, expected 30")
-            print("   This may be due to previous test runs or data changes")
+    except Exception as e:
+        log_test("Test 11 - Non-admin blocked", False, f"Error: {str(e)}")
+        return False
+
+def test_public_paths():
+    """Test 12 - Path pubblici restano accessibili senza token"""
+    print("\n" + "="*80)
+    print("TEST 12 - Path pubblici")
+    print("="*80)
+    
+    # Test /api/health
+    try:
+        response = requests.get(f"{BASE_URL}/health")
+        print(f"GET /health Status: {response.status_code}")
+        
+        if response.status_code != 200:
+            log_test("Test 12a - /health", False, f"Expected 200, got {response.status_code}")
+        else:
+            log_test("Test 12a - /health", True, "Public health endpoint accessible")
+        
+    except Exception as e:
+        log_test("Test 12a - /health", False, f"Error: {str(e)}")
+    
+    # Test POST /api/auth/login (should respond, even if 401)
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/login",
+            json={"email": "test@test.com", "password": "test"}
+        )
+        print(f"POST /auth/login Status: {response.status_code}")
+        
+        # Should respond (401 or 403), not block the request
+        if response.status_code in [401, 403]:
+            log_test("Test 12b - /auth/login", True, "Login endpoint accessible")
+        else:
+            log_test("Test 12b - /auth/login", False, f"Unexpected status {response.status_code}")
+        
+    except Exception as e:
+        log_test("Test 12b - /auth/login", False, f"Error: {str(e)}")
+    
+    # Test POST /api/auth/forgot-password
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/forgot-password",
+            json={"email": "test@test.com"}
+        )
+        print(f"POST /auth/forgot-password Status: {response.status_code}")
+        
+        if response.status_code == 200:
+            log_test("Test 12c - /auth/forgot-password", True, "Forgot password endpoint accessible")
+        else:
+            log_test("Test 12c - /auth/forgot-password", False, f"Expected 200, got {response.status_code}")
+        
+    except Exception as e:
+        log_test("Test 12c - /auth/forgot-password", False, f"Error: {str(e)}")
+    
+    # Test POST /api/auth/register (should return 403 pilotClosed)
+    try:
+        response = requests.post(
+            f"{BASE_URL}/auth/register",
+            json={"email": "test@test.com", "password": "test", "name": "Test", "role": "owner"}
+        )
+        print(f"POST /auth/register Status: {response.status_code}")
+        data = response.json()
+        
+        if response.status_code == 403 and data.get("pilotClosed") == True:
+            log_test("Test 12d - /auth/register", True, "Register returns 403 pilotClosed")
+        else:
+            log_test("Test 12d - /auth/register", False, f"Expected 403 pilotClosed, got {response.status_code}")
+        
+    except Exception as e:
+        log_test("Test 12d - /auth/register", False, f"Error: {str(e)}")
+    
+    # Test POST /api/labs/register (should return 403 pilotClosed)
+    try:
+        response = requests.post(
+            f"{BASE_URL}/labs/register",
+            json={"email": "test@test.com", "password": "test", "labName": "Test Lab"}
+        )
+        print(f"POST /labs/register Status: {response.status_code}")
+        
+        if response.status_code == 403:
+            log_test("Test 12e - /labs/register", True, "Labs register returns 403")
+        else:
+            log_test("Test 12e - /labs/register", False, f"Expected 403, got {response.status_code}")
+        
+    except Exception as e:
+        log_test("Test 12e - /labs/register", False, f"Error: {str(e)}")
+
+def test_user_count(db, initial_count):
+    """Test 13 - Conteggio utenti pre/post invariato"""
+    print("\n" + "="*80)
+    print("TEST 13 - Conteggio utenti")
+    print("="*80)
+    
+    users_collection = db['users']
+    
+    try:
+        final_count = users_collection.count_documents({})
+        delta = final_count - initial_count
+        
+        print(f"Initial count: {initial_count}")
+        print(f"Final count: {final_count}")
+        print(f"Delta: {delta}")
+        
+        if delta == 0:
+            log_test("Test 13 - User count", True, f"User count unchanged (delta=0)")
+            return True
+        else:
+            log_test("Test 13 - User count", False, f"User count changed (delta={delta})")
+            return False
+        
+    except Exception as e:
+        log_test("Test 13 - User count", False, f"Error: {str(e)}")
+        return False
+
+def cleanup_test_data(db):
+    """Cleanup OBBLIGATORIO: remove all test users"""
+    print("\n" + "="*80)
+    print("CLEANUP - Removing test data")
+    print("="*80)
+    
+    users_collection = db['users']
+    
+    try:
+        result = users_collection.delete_many({"email": {"$regex": f"^{TEST_PREFIX}"}})
+        print(f"✅ Deleted {result.deleted_count} test users")
+        
+        # Verify cleanup
+        remaining = users_collection.count_documents({"email": {"$regex": f"^{TEST_PREFIX}"}})
+        if remaining > 0:
+            print(f"⚠️ Warning: {remaining} test users still in DB")
+            return False
         
         return True
         
     except Exception as e:
-        print(f"\n❌ ERROR: {e}")
+        print(f"❌ Cleanup error: {str(e)}")
         return False
+
+def verify_existing_users(db):
+    """Verify existing users (admin, demo, proprietario) return 403 pilotRevoked"""
+    print("\n" + "="*80)
+    print("VERIFICATION - Existing users without pilotAuthorized flag")
+    print("="*80)
+    
+    users_collection = db['users']
+    
+    existing_users = [
+        "admin@vetbuddy.it",
+        "demo@vetbuddy.it",
+        "proprietario.demo@vetbuddy.it"
+    ]
+    
+    for email in existing_users:
+        user = users_collection.find_one({"email": email})
+        if user:
+            has_flag = user.get("pilotAuthorized") == True
+            print(f"  {email}: pilotAuthorized={user.get('pilotAuthorized', 'undefined')} (has_flag={has_flag})")
+        else:
+            print(f"  {email}: NOT FOUND in DB")
 
 def main():
-    """Run all tests"""
+    """Main test execution"""
     print("\n" + "="*80)
-    print("VETBUDDY BACKEND TEST - RILASCIO 0: CHIUSURA REGISTRAZIONI PUBBLICHE")
+    print("VetBuddy Rilascio 0 FASE 2 - pilotAuthorized Gate Testing")
     print("="*80)
     print(f"Base URL: {BASE_URL}")
-    print(f"Test Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"MongoDB: {DB_NAME}")
     print("="*80)
+    
+    # Connect to MongoDB
+    try:
+        client = MongoClient(MONGO_URL)
+        db = client[DB_NAME]
+        print("✅ Connected to MongoDB")
+    except Exception as e:
+        print(f"❌ Failed to connect to MongoDB: {str(e)}")
+        return
     
     # Get initial user count
-    initial_count = count_users()
-    print(f"\n📊 Initial user count: {initial_count}")
+    users_collection = db['users']
+    initial_count = users_collection.count_documents({})
+    print(f"Initial user count: {initial_count}")
     
-    # Run all tests
-    results = []
+    # Verify existing users
+    verify_existing_users(db)
     
-    results.append(("Test 1 - Blocco registrazione owner", test_1_block_owner_registration()))
-    results.append(("Test 2 - Blocco registrazione clinic", test_2_block_clinic_registration()))
-    results.append(("Test 3 - Blocco registrazione laboratorio", test_3_block_lab_registration()))
-    results.append(("Test 4 - Backdoor admin rimossa", test_4_backdoor_admin_removed()))
-    results.append(("Test 5 - Login utenti esistenti", test_5_existing_users_login()))
-    results.append(("Test 6 - Token orfano respinto", test_6_orphan_token_rejected()))
-    results.append(("Test 7 - Forgot-password non crea account", test_7_forgot_password_no_account_creation()))
-    results.append(("Test 8 - Verifica finale conteggio utenti", test_8_final_user_count()))
+    # Run tests
+    try:
+        # Test 1: Setup
+        test_users = setup_test_users(db)
+        if not test_users:
+            print("❌ Failed to setup test users, aborting")
+            return
+        
+        # Test 2: Login authorized
+        token_a = test_login_authorized(test_users)
+        
+        # Test 3: Login denied (false)
+        test_login_denied_false(test_users)
+        
+        # Test 4: Login denied (undefined)
+        test_login_denied_undefined(test_users)
+        
+        # Test 5: Wrong password
+        test_wrong_password(test_users)
+        
+        # Test 6: Protected endpoints work with valid token
+        test_protected_endpoints(token_a)
+        
+        # Test 7: Mid-session revocation
+        test_mid_session_revocation(db, test_users, token_a)
+        
+        # Test 8: Re-authorize
+        test_re_authorize(db, test_users, token_a)
+        
+        # Test 9: Admin endpoint
+        token_admin = test_admin_endpoint(test_users)
+        
+        # Test 10: Admin toggle
+        test_admin_toggle(test_users, token_admin, db)
+        
+        # Test 11: Non-admin blocked
+        test_non_admin_blocked(token_a)
+        
+        # Test 12: Public paths
+        test_public_paths()
+        
+        # Cleanup
+        cleanup_success = cleanup_test_data(db)
+        
+        # Test 13: User count
+        test_user_count(db, initial_count)
+        
+    except Exception as e:
+        print(f"\n❌ Test execution error: {str(e)}")
+        import traceback
+        traceback.print_exc()
     
-    # Get final user count
-    final_count = count_users()
-    print(f"\n📊 Final user count: {final_count}")
-    print(f"📊 Delta: {final_count - initial_count} users")
-    
-    if final_count != initial_count:
-        print(f"\n⚠️  WARNING: User count changed during tests!")
-        print(f"   Initial: {initial_count}, Final: {final_count}")
-    else:
-        print(f"\n✅ User count unchanged: {initial_count} users")
-    
-    # Print summary
-    print("\n" + "="*80)
-    print("TEST SUMMARY")
-    print("="*80)
-    
-    passed = sum(1 for _, result in results if result)
-    total = len(results)
-    
-    for test_name, result in results:
-        status = "✅ PASS" if result else "❌ FAIL"
-        print(f"{status}: {test_name}")
-    
-    print("\n" + "="*80)
-    print(f"TOTAL: {passed}/{total} tests passed ({passed*100//total}%)")
-    print("="*80)
-    
-    # Exit with appropriate code
-    sys.exit(0 if passed == total else 1)
+    finally:
+        # Print summary
+        print("\n" + "="*80)
+        print("TEST SUMMARY")
+        print("="*80)
+        print(f"Total tests: {test_results['total']}")
+        print(f"Passed: {test_results['passed']} ✅")
+        print(f"Failed: {test_results['failed']} ❌")
+        print(f"Success rate: {(test_results['passed']/test_results['total']*100):.1f}%")
+        print("="*80)
+        
+        # Close MongoDB connection
+        client.close()
 
 if __name__ == "__main__":
     main()

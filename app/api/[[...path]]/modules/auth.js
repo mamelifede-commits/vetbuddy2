@@ -198,11 +198,19 @@ export async function handleAuthGet(path, request) {
       }
       const users = await getCollection('users');
       const userData = await users.findOne({ id: user.id }, { projection: { password: 0 } });
-      // === Rilascio 0: token valido ma utente eliminato → 401 ===
-      // Impedisce che una vecchia sessione tenga aperta una pagina riservata
-      // se l'utente è stato rimosso o disabilitato dal DB.
+      // === Rilascio 0: pilotAuthorized enforcement ===
+      // Un token può essere valido ma l'account può essere stato:
+      //  - cancellato dal DB → 401
+      //  - revocato dal pilot (`pilotAuthorized !== true`) → 401
+      // Entrambi i casi chiudono la sessione sul primo refresh di `auth/me`.
       if (!userData) {
         return NextResponse.json({ error: 'Account non trovato o non più autorizzato' }, { status: 401, headers: corsHeaders });
+      }
+      if (userData.pilotAuthorized !== true) {
+        return NextResponse.json(
+          { error: 'Account non autorizzato al pilot', pilotRevoked: true },
+          { status: 401, headers: corsHeaders }
+        );
       }
       return NextResponse.json(userData, { headers: corsHeaders });
     }
@@ -829,15 +837,25 @@ export async function handleAuthPost(path, request, body) {
         return NextResponse.json({ error: 'Email e password richiesti' }, { status: 400, headers: corsHeaders });
       }
 
-      // === Rilascio 0: backdoor admin hardcoded RIMOSSA ===
-      // Il blocco che creava/resettava `info@vetbuddy.it` con `vetbuddy2025!`
-      // è stato eliminato. Non viene più creato alcun account in fase di login.
-      // Gli admin esistenti nel DB continuano ad accedere normalmente con la loro password.
+      // === Rilascio 0 ===
+      // Nessuna scorciatoia di autenticazione a credenziali fisse: ogni login
+      // deve passare dal confronto bcrypt sulla password reale del DB.
 
       const users = await getCollection('users');
       const user = await users.findOne({ email });
       if (!user || !comparePassword(password, user.password)) {
         return NextResponse.json({ error: 'Credenziali non valide' }, { status: 401, headers: corsHeaders });
+      }
+
+      // === Rilascio 0: pilotAuthorized gate ===
+      // Password giusta non basta: l'account deve essere esplicitamente
+      // autorizzato al pilot. Flag assente o `false` → login negato.
+      // Nessuna auto-abilitazione basata sul ruolo.
+      if (user.pilotAuthorized !== true) {
+        return NextResponse.json(
+          { error: 'Account non autorizzato al pilot', pilotRevoked: true },
+          { status: 403, headers: corsHeaders }
+        );
       }
 
       const token = generateToken({ id: user.id, email: user.email, role: user.role });

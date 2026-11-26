@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getUserFromRequest } from '@/lib/auth';
+import { getCollection } from '@/lib/db';
 import { corsHeaders } from './modules/constants';
 import { sendTestEmail } from '@/lib/email';
 
@@ -27,10 +28,86 @@ export async function OPTIONS() {
   return NextResponse.json({}, { headers: corsHeaders });
 }
 
+// ==================== PILOT AUTHORIZATION GUARD (Rilascio 0) ====================
+//
+// If an Authorization: Bearer <token> header is present, verify that the user
+// referenced by the token still exists in the DB AND has `pilotAuthorized: true`.
+// Otherwise reject the request with 401 BEFORE dispatching to any handler.
+//
+// This enforces that revoking `pilotAuthorized` on a user kills their open
+// session at the very next protected API call, not only on `/api/auth/me`.
+//
+// Paths that MUST remain usable without pilot authorization (public
+// unauthenticated flows) are listed below. Login itself is listed because the
+// caller does not send a token; the per-handler login code then enforces
+// pilotAuthorized on the user record after verifying the password.
+//
+const PILOT_GUARD_BYPASS_PATHS = new Set([
+  'health',
+  'auth/login',
+  'auth/register',       // already returns 403 pilotClosed; no auth needed
+  'auth/forgot-password',
+  'auth/reset-password',
+  'auth/verify-email',
+  'auth/resend-verification',
+  'labs/register',       // already returns 403 pilotClosed
+  'email/test',
+  'webhook/stripe',
+]);
+
+function isBypassPath(path) {
+  if (PILOT_GUARD_BYPASS_PATHS.has(path)) return true;
+  // Public lab profile pages (e.g. labs/profile/:slug) remain readable without auth
+  if (path.startsWith('labs/profile/')) return true;
+  if (path.startsWith('labs/directory')) return true;
+  // Public pre-visit / consent flows use their own token-in-query auth
+  if (path.startsWith('previsit/') || path.startsWith('consents/')) return true;
+  // Public invite acceptance landing (auth not yet established)
+  if (path.startsWith('connect/invitations/')) return true;
+  return false;
+}
+
+async function enforcePilotGuard(path, request) {
+  if (isBypassPath(path)) return null;
+  const authHeader = request.headers.get('authorization');
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null; // no token → let per-handler auth decide
+  const payload = getUserFromRequest(request);
+  if (!payload || !payload.id) {
+    return NextResponse.json({ error: 'Token non valido' }, { status: 401, headers: corsHeaders });
+  }
+  try {
+    const users = await getCollection('users');
+    const dbUser = await users.findOne(
+      { id: payload.id },
+      { projection: { pilotAuthorized: 1, role: 1, email: 1 } }
+    );
+    if (!dbUser) {
+      return NextResponse.json(
+        { error: 'Account non trovato o non più autorizzato' },
+        { status: 401, headers: corsHeaders }
+      );
+    }
+    if (dbUser.pilotAuthorized !== true) {
+      return NextResponse.json(
+        { error: 'Account non autorizzato al pilot', pilotRevoked: true },
+        { status: 401, headers: corsHeaders }
+      );
+    }
+    return null; // guard passed
+  } catch (err) {
+    console.error('Pilot guard error:', err);
+    return NextResponse.json({ error: 'Errore di autenticazione' }, { status: 500, headers: corsHeaders });
+  }
+}
+
 // ==================== GET ====================
 export async function GET(request, { params }) {
   const path = params?.path?.join('/') || '';
   try {
+    // Pilot authorization guard (Rilascio 0): rejects revoked/non-authorized sessions
+    const guardRes = await enforcePilotGuard(path, request);
+    if (guardRes) return guardRes;
+
     // Health check
     if (path === 'health') {
       return NextResponse.json({ status: 'ok', timestamp: new Date().toISOString() }, { headers: corsHeaders });
@@ -73,6 +150,10 @@ export async function GET(request, { params }) {
 export async function POST(request, { params }) {
   const path = params?.path?.join('/') || '';
   try {
+    // Pilot authorization guard (Rilascio 0)
+    const guardRes = await enforcePilotGuard(path, request);
+    if (guardRes) return guardRes;
+
     // Webhook routes don't parse JSON body
     if (path === 'webhook/stripe') {
       const result = await handlePaymentsPost(path, request, {});
@@ -125,6 +206,10 @@ export async function POST(request, { params }) {
 export async function PUT(request, { params }) {
   const path = params?.path?.join('/') || '';
   try {
+    // Pilot authorization guard (Rilascio 0)
+    const guardRes = await enforcePilotGuard(path, request);
+    if (guardRes) return guardRes;
+
     const user = getUserFromRequest(request);
     if (!user) {
       return NextResponse.json({ error: 'Non autorizzato' }, { status: 401, headers: corsHeaders });
@@ -165,6 +250,10 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   const path = params?.path?.join('/') || '';
   try {
+    // Pilot authorization guard (Rilascio 0)
+    const guardRes = await enforcePilotGuard(path, request);
+    if (guardRes) return guardRes;
+
     const user = getUserFromRequest(request);
     if (!user) {
       return NextResponse.json({ error: 'Non autorizzato' }, { status: 401, headers: corsHeaders });

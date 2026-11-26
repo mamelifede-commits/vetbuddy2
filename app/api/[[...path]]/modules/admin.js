@@ -24,6 +24,27 @@ export async function handleAdminGet(path, request) {
       return NextResponse.json(list, { headers: corsHeaders });
     }
 
+    // Pilot access list (admin only) — Rilascio 0
+    // Returns minimal info to review pilot authorization without exposing secrets.
+    if (path === 'admin/pilot-access') {
+      const user = verifyAdmin(request);
+      if (!user) return NextResponse.json({ error: 'Accesso negato' }, { status: 403, headers: corsHeaders });
+      const users = await getCollection('users');
+      const list = await users
+        .find({}, { projection: {
+          id: 1, email: 1, name: 1, role: 1, clinicName: 1,
+          labName: 1, pilotAuthorized: 1, createdAt: 1, _id: 0
+        }})
+        .sort({ pilotAuthorized: 1, createdAt: -1 })
+        .toArray();
+      const stats = {
+        total: list.length,
+        authorized: list.filter(u => u.pilotAuthorized === true).length,
+        notAuthorized: list.filter(u => u.pilotAuthorized !== true).length,
+      };
+      return NextResponse.json({ users: list, stats }, { headers: corsHeaders });
+    }
+
     // Get all appointments (admin only)
     if (path === 'admin/appointments') {
       const user = verifyAdmin(request);
@@ -439,6 +460,48 @@ export async function handleAdminGet(path, request) {
 
 // ==================== ADMIN POST HANDLERS ====================
 export async function handleAdminPost(path, request, body) {
+    // Pilot access toggle (admin only) — Rilascio 0
+    // Body: { userId: string, pilotAuthorized: boolean }
+    // Sets or revokes pilotAuthorized for any user. Never changes role, name,
+    // email or password. Admin cannot revoke their own pilot authorization
+    // (prevents self-lockout).
+    if (path === 'admin/pilot-access') {
+      const caller = verifyAdmin(request);
+      if (!caller) return NextResponse.json({ error: 'Accesso negato' }, { status: 403, headers: corsHeaders });
+
+      const { userId, pilotAuthorized } = body || {};
+      if (!userId || typeof pilotAuthorized !== 'boolean') {
+        return NextResponse.json({ error: 'userId e pilotAuthorized (boolean) richiesti' }, { status: 400, headers: corsHeaders });
+      }
+      if (userId === caller.id && pilotAuthorized === false) {
+        return NextResponse.json({ error: 'Non puoi revocare l\'autorizzazione al tuo stesso account admin (autoprotezione)' }, { status: 400, headers: corsHeaders });
+      }
+
+      const users = await getCollection('users');
+      const target = await users.findOne({ id: userId });
+      if (!target) {
+        return NextResponse.json({ error: 'Utente non trovato' }, { status: 404, headers: corsHeaders });
+      }
+
+      await users.updateOne(
+        { id: userId },
+        {
+          $set: {
+            pilotAuthorized,
+            pilotAuthUpdatedAt: new Date().toISOString(),
+            pilotAuthUpdatedBy: caller.id,
+          }
+        }
+      );
+
+      return NextResponse.json({
+        success: true,
+        userId,
+        pilotAuthorized,
+        message: pilotAuthorized ? 'Utente autorizzato al pilot' : 'Utente revocato dal pilot (sessione terminata al prossimo API call)'
+      }, { headers: corsHeaders });
+    }
+
     // Admin: Update lab billing settings
     if (path.match(/^admin\/labs\/[^/]+\/billing$/)) {
       const user = verifyAdmin(request);
