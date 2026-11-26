@@ -29,18 +29,11 @@ const OwnerDashboard = dynamic(() => import('@/app/components/owner/OwnerDashboa
 // viene più mostrata agli ospiti; l'accesso al pilot è chiuso.
 // Riattivabile in futuro impostando NEXT_PUBLIC_SHOW_MARKETING_LANDING=true.
 function LandingPage({ onLogin }) {
-  const isComingSoon = process.env.NEXT_PUBLIC_COMING_SOON === 'true';
-  if (isComingSoon) return <ComingSoonLanding onLogin={onLogin} />;
-
-  const showMarketing = process.env.NEXT_PUBLIC_SHOW_MARKETING_LANDING === 'true';
-  if (showMarketing) {
-    return (
-      <>
-        <FullLandingPage onLogin={onLogin} />
-        <ChatWidget />
-      </>
-    );
-  }
+  // Rilascio 0: SEMPRE l'Accesso Team per i visitatori non autenticati.
+  // Ignoriamo le variabili NEXT_PUBLIC_COMING_SOON e
+  // NEXT_PUBLIC_SHOW_MARKETING_LANDING: durante il pilot chiuso la landing
+  // pubblica è l'unica esposta. I vecchi componenti (ComingSoonLanding,
+  // FullLandingPage) restano nel codice ma non vengono renderizzati.
   return <TeamAccessLanding onLogin={onLogin} />;
 }
 
