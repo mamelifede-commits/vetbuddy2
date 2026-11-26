@@ -14,9 +14,10 @@ import { LogIn, Lock } from 'lucide-react';
  */
 export default function TeamAccessLanding({ onLogin }) {
   const goLogin = () => {
-    if (typeof onLogin === 'function') {
-      onLogin();
-    } else if (typeof window !== 'undefined') {
+    // Il pulsante "Accedi" deve SEMPRE portare alla pagina di login.
+    // onLogin è pensato per essere invocato DOPO un login riuscito (con userData);
+    // qui ci basta navigare, così l'AuthForm può gestire il flusso.
+    if (typeof window !== 'undefined') {
       window.location.href = '/login';
     }
   };

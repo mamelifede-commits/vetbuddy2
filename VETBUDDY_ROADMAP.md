@@ -182,6 +182,24 @@ per quale animale c'è una terapia, chi l'ha già registrata e quale appuntament
 
 ---
 
+## Riapertura registrazioni post-pilot (requisiti obbligatori)
+
+Quando il pilot sarà chiuso e torneremo ad aprire la registrazione pubblica, prima
+di toccare la landing/UI bisogna avere pronti questi requisiti di sicurezza:
+
+- 🔴 **Verifica email obbligatoria** al momento della registrazione: l'account resta
+  "non verificato" e NON può loggarsi finché l'utente non clicca il link ricevuto per email.
+  Token con scadenza (24h), possibilità di reinvio con cooldown, blocco anti-abuso.
+- 🔴 Verifica email obbligatoria anche per la registrazione del laboratorio (admin del lab).
+- 🔴 Protezione contro registrazioni automatiche: rate limit per IP, honeypot, eventuale
+  captcha solo se spam reale rilevato.
+- 🔴 Mantenere il flag `pilotAuthorized` ma spostarlo da "gate del pilot" a "accesso anticipato":
+  nuovi utenti verificati entrano in lista d'attesa, admin approva.
+- 🔴 Tutte le CTA di registrazione riattivate solo DOPO che backend email-verification è in produzione e testato end-to-end.
+- 🔴 Testing agent: aggiungere scenario di registrazione + verifica email + login prima e dopo verifica.
+
+---
+
 ## Prezzi e pilot (non pubblicare senza conferma)
 
 Modello proposto, da confrontare con i piani attuali già acquistati:
